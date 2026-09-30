@@ -1,0 +1,830 @@
+{
+  "genes": {
+    "ACTA2": {
+      "ensembl_gene_id": "ENSG00000107796.16",
+      "mane_ensembl_transcript": "ENST00000224784.10",
+      "mane_protein": "NP_001604.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001613.4",
+      "ncbi_gene_id": "59",
+      "uniprot": "P62736",
+      "uniprot_name": "Actin, aortic smooth muscle"
+    },
+    "ACTC1": {
+      "ensembl_gene_id": "ENSG00000159251.12",
+      "mane_ensembl_transcript": "ENST00000290378.6",
+      "mane_protein": "NP_005150.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_005159.5",
+      "ncbi_gene_id": "70",
+      "uniprot": "P68032",
+      "uniprot_name": "Actin, alpha cardiac muscle 1"
+    },
+    "ACTN2": {
+      "ensembl_gene_id": "ENSG00000077522.17",
+      "mane_ensembl_transcript": "ENST00000366578.6",
+      "mane_protein": "NP_001094.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001103.4",
+      "ncbi_gene_id": "88",
+      "uniprot": "P35609",
+      "uniprot_name": "Alpha-actinin-2"
+    },
+    "AKAP9": {
+      "ensembl_gene_id": "ENSG00000127914.21",
+      "mane_ensembl_transcript": "ENST00000356239.8",
+      "mane_protein": "NP_005742.4",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_005751.5",
+      "ncbi_gene_id": "10142",
+      "uniprot": "Q99996",
+      "uniprot_name": "A-kinase anchor protein 9"
+    },
+    "ALPK3": {
+      "ensembl_gene_id": "ENSG00000136383.9",
+      "mane_ensembl_transcript": "ENST00000258888.6",
+      "mane_protein": "NP_065829.4",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_020778.5",
+      "ncbi_gene_id": "57538",
+      "uniprot": "Q96L96",
+      "uniprot_name": "Alpha-protein kinase 3"
+    },
+    "ANK2": {
+      "ensembl_gene_id": "ENSG00000145362.23",
+      "mane_ensembl_transcript": "ENST00000357077.9",
+      "mane_protein": "NP_001139.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001148.6",
+      "ncbi_gene_id": "287",
+      "uniprot": "Q01484",
+      "uniprot_name": "Ankyrin-2"
+    },
+    "ANKRD1": {
+      "ensembl_gene_id": "ENSG00000148677.9",
+      "mane_ensembl_transcript": "ENST00000371697.4",
+      "mane_protein": "NP_055206.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_014391.3",
+      "ncbi_gene_id": "27063",
+      "uniprot": "Q15327",
+      "uniprot_name": "Ankyrin repeat domain-containing protein 1"
+    },
+    "BAG3": {
+      "ensembl_gene_id": "ENSG00000151929.12",
+      "mane_ensembl_transcript": "ENST00000369085.8",
+      "mane_protein": "NP_004272.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_004281.4",
+      "ncbi_gene_id": "9531",
+      "uniprot": "O95817",
+      "uniprot_name": "BAG family molecular chaperone regulator 3"
+    },
+    "CACNA1C": {
+      "ensembl_gene_id": "ENSG00000151067.24",
+      "mane_ensembl_transcript": "ENST00000399655.6",
+      "mane_protein": "NP_000710.5",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000719.7",
+      "ncbi_gene_id": "775",
+      "uniprot": "Q13936",
+      "uniprot_name": "Voltage-dependent L-type calcium channel subunit alpha-1C"
+    },
+    "CALM1": {
+      "ensembl_gene_id": "ENSG00000198668.16",
+      "mane_ensembl_transcript": "ENST00000356978.9",
+      "mane_protein": "NP_008819.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_006888.6",
+      "ncbi_gene_id": "801",
+      "uniprot": "P0DP23",
+      "uniprot_name": "Calmodulin-1"
+    },
+    "CALM2": {
+      "ensembl_gene_id": "ENSG00000143933.22",
+      "mane_ensembl_transcript": "ENST00000272298.12",
+      "mane_protein": "NP_001734.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001743.6",
+      "ncbi_gene_id": "805",
+      "uniprot": "P0DP24",
+      "uniprot_name": "Calmodulin-2"
+    },
+    "CALM3": {
+      "ensembl_gene_id": "ENSG00000160014.19",
+      "mane_ensembl_transcript": "ENST00000291295.14",
+      "mane_protein": "NP_005175.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_005184.4",
+      "ncbi_gene_id": "808",
+      "uniprot": "P0DP25",
+      "uniprot_name": "Calmodulin-3"
+    },
+    "CASQ2": {
+      "ensembl_gene_id": "ENSG00000118729.17",
+      "mane_ensembl_transcript": "ENST00000261448.6",
+      "mane_protein": "NP_001223.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001232.4",
+      "ncbi_gene_id": "845",
+      "uniprot": "O14958",
+      "uniprot_name": "Calsequestrin-2"
+    },
+    "CAV3": {
+      "ensembl_gene_id": "ENSG00000182533.8",
+      "mane_ensembl_transcript": "ENST00000343849.3",
+      "mane_protein": "NP_203123.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_033337.3",
+      "ncbi_gene_id": "859",
+      "uniprot": "P56539",
+      "uniprot_name": "Caveolin-3"
+    },
+    "CDH2": {
+      "ensembl_gene_id": "ENSG00000170558.12",
+      "mane_ensembl_transcript": "ENST00000269141.8",
+      "mane_protein": "NP_001783.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001792.5",
+      "ncbi_gene_id": "1000",
+      "uniprot": "P19022",
+      "uniprot_name": "Cadherin-2"
+    },
+    "COL3A1": {
+      "ensembl_gene_id": "ENSG00000168542.20",
+      "mane_ensembl_transcript": "ENST00000304636.9",
+      "mane_protein": "NP_000081.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000090.4",
+      "ncbi_gene_id": "1281",
+      "uniprot": "P02461",
+      "uniprot_name": "Collagen alpha-1(III) chain"
+    },
+    "CRYAB": {
+      "ensembl_gene_id": "ENSG00000109846.11",
+      "mane_ensembl_transcript": "ENST00000650687.2",
+      "mane_protein": "NP_001276737.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001289808.2",
+      "ncbi_gene_id": "1410",
+      "uniprot": "P02511",
+      "uniprot_name": "Alpha-crystallin B chain"
+    },
+    "CSRP3": {
+      "ensembl_gene_id": "ENSG00000129170.12",
+      "mane_ensembl_transcript": "ENST00000265968.9",
+      "mane_protein": "NP_003467.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003476.5",
+      "ncbi_gene_id": "8048",
+      "uniprot": "P50461",
+      "uniprot_name": "Cysteine and glycine-rich protein 3"
+    },
+    "DES": {
+      "ensembl_gene_id": "ENSG00000175084.15",
+      "mane_ensembl_transcript": "ENST00000373960.4",
+      "mane_protein": "NP_001918.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001927.4",
+      "ncbi_gene_id": "1674",
+      "uniprot": "P17661",
+      "uniprot_name": "Desmin"
+    },
+    "DSC2": {
+      "ensembl_gene_id": "ENSG00000134755.21",
+      "mane_ensembl_transcript": "ENST00000280904.11",
+      "mane_protein": "NP_077740.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_024422.6",
+      "ncbi_gene_id": "1824",
+      "uniprot": "Q02487",
+      "uniprot_name": "Desmocollin-2"
+    },
+    "DSG2": {
+      "ensembl_gene_id": "ENSG00000046604.17",
+      "mane_ensembl_transcript": "ENST00000261590.13",
+      "mane_protein": "NP_001934.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001943.5",
+      "ncbi_gene_id": "1829",
+      "uniprot": "Q14126",
+      "uniprot_name": "Desmoglein-2"
+    },
+    "DSP": {
+      "ensembl_gene_id": "ENSG00000096696.18",
+      "mane_ensembl_transcript": "ENST00000379802.8",
+      "mane_protein": "NP_004406.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_004415.4",
+      "ncbi_gene_id": "1832",
+      "uniprot": "P15924",
+      "uniprot_name": "Desmoplakin"
+    },
+    "ELN": {
+      "ensembl_gene_id": "ENSG00000049540.21",
+      "mane_ensembl_transcript": "ENST00000252034.12",
+      "mane_protein": "NP_000492.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000501.4",
+      "ncbi_gene_id": "2006",
+      "uniprot": "P15502",
+      "uniprot_name": "Elastin"
+    },
+    "FBN1": {
+      "ensembl_gene_id": "ENSG00000166147.17",
+      "mane_ensembl_transcript": "ENST00000316623.10",
+      "mane_protein": "NP_000129.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000138.5",
+      "ncbi_gene_id": "2200",
+      "uniprot": "P35555",
+      "uniprot_name": "Fibrillin-1"
+    },
+    "FHOD3": {
+      "ensembl_gene_id": "ENSG00000134775.18",
+      "mane_ensembl_transcript": "ENST00000590592.6",
+      "mane_protein": "NP_001268669.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001281740.3",
+      "ncbi_gene_id": "80206",
+      "uniprot": "Q8IVF7",
+      "uniprot_name": "Formin-like protein 3"
+    },
+    "FLNC": {
+      "ensembl_gene_id": "ENSG00000128591.19",
+      "mane_ensembl_transcript": "ENST00000325888.13",
+      "mane_protein": "NP_001449.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001458.5",
+      "ncbi_gene_id": "2318",
+      "uniprot": "Q14315",
+      "uniprot_name": "Filamin-C"
+    },
+    "GLA": {
+      "ensembl_gene_id": "ENSG00000102393.16",
+      "mane_ensembl_transcript": "ENST00000218516.4",
+      "mane_protein": "NP_000160.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000169.3",
+      "ncbi_gene_id": "2717",
+      "uniprot": "Q9UHE5",
+      "uniprot_name": "N-acetyltransferase 8"
+    },
+    "GPD1L": {
+      "ensembl_gene_id": "ENSG00000152642.13",
+      "mane_ensembl_transcript": "ENST00000282541.10",
+      "mane_protein": "NP_055956.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_015141.4",
+      "ncbi_gene_id": "23171",
+      "uniprot": "Q8N335",
+      "uniprot_name": "Glycerol-3-phosphate dehydrogenase 1-like protein"
+    },
+    "HCN4": {
+      "ensembl_gene_id": "ENSG00000138622.4",
+      "mane_ensembl_transcript": "ENST00000261917.4",
+      "mane_protein": "NP_005468.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_005477.3",
+      "ncbi_gene_id": "10021",
+      "uniprot": "Q9Y3Q4",
+      "uniprot_name": "Potassium/sodium hyperpolarization-activated cyclic nucleotide-gated channel 4"
+    },
+    "JPH2": {
+      "ensembl_gene_id": "ENSG00000149596.9",
+      "mane_ensembl_transcript": "ENST00000372980.4",
+      "mane_protein": "NP_065166.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_020433.5",
+      "ncbi_gene_id": "57158",
+      "uniprot": "Q9BR39",
+      "uniprot_name": "Junctophilin-2"
+    },
+    "JUP": {
+      "ensembl_gene_id": "ENSG00000173801.19",
+      "mane_ensembl_transcript": "ENST00000393931.8",
+      "mane_protein": "NP_002221.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002230.4",
+      "ncbi_gene_id": "3728",
+      "uniprot": "P14923",
+      "uniprot_name": "Junction plakoglobin"
+    },
+    "KCND3": {
+      "ensembl_gene_id": "ENSG00000171385.13",
+      "mane_ensembl_transcript": "ENST00000302127.5",
+      "mane_protein": "NP_001365898.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001378969.1",
+      "ncbi_gene_id": "3752",
+      "uniprot": "Q9UK17",
+      "uniprot_name": "A-type voltage-gated potassium channel KCND3"
+    },
+    "KCNE1": {
+      "ensembl_gene_id": "ENSG00000180509.15",
+      "mane_ensembl_transcript": "ENST00000399286.3",
+      "mane_protein": "NP_000210.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000219.6",
+      "ncbi_gene_id": "3753",
+      "uniprot": "P15382",
+      "uniprot_name": "Potassium voltage-gated channel subfamily E member 1"
+    },
+    "KCNE2": {
+      "ensembl_gene_id": "ENSG00000159197.6",
+      "mane_ensembl_transcript": "ENST00000290310.4",
+      "mane_protein": "NP_751951.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_172201.2",
+      "ncbi_gene_id": "9992",
+      "uniprot": "Q9Y6J6",
+      "uniprot_name": "Potassium voltage-gated channel subfamily E member 2"
+    },
+    "KCNH2": {
+      "ensembl_gene_id": "ENSG00000055118.20",
+      "mane_ensembl_transcript": "ENST00000262186.10",
+      "mane_protein": "NP_000229.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000238.4",
+      "ncbi_gene_id": "3757",
+      "uniprot": "Q12809",
+      "uniprot_name": "Voltage-gated inwardly rectifying potassium channel KCNH2"
+    },
+    "KCNJ2": {
+      "ensembl_gene_id": "ENSG00000123700.7",
+      "mane_ensembl_transcript": "ENST00000243457.4",
+      "mane_protein": "NP_000882.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000891.3",
+      "ncbi_gene_id": "3759",
+      "uniprot": "P63252",
+      "uniprot_name": "Inward rectifier potassium channel 2"
+    },
+    "KCNJ5": {
+      "ensembl_gene_id": "ENSG00000120457.14",
+      "mane_ensembl_transcript": "ENST00000529694.6",
+      "mane_protein": "NP_000881.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000890.5",
+      "ncbi_gene_id": "3762",
+      "uniprot": "P48544",
+      "uniprot_name": "G protein-activated inward rectifier potassium channel 4"
+    },
+    "KCNQ1": {
+      "ensembl_gene_id": "ENSG00000053918.22",
+      "mane_ensembl_transcript": "ENST00000155840.12",
+      "mane_protein": "NP_000209.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000218.3",
+      "ncbi_gene_id": "3784",
+      "uniprot": "P51787",
+      "uniprot_name": "Potassium voltage-gated channel subfamily KQT member 1"
+    },
+    "LAMP2": {
+      "ensembl_gene_id": "ENSG00000005893.19",
+      "mane_ensembl_transcript": "ENST00000200639.9",
+      "mane_protein": "NP_002285.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002294.3",
+      "ncbi_gene_id": "3920",
+      "uniprot": "P13473",
+      "uniprot_name": "Lysosome-associated membrane glycoprotein 2"
+    },
+    "LDB3": {
+      "ensembl_gene_id": "ENSG00000122367.23",
+      "mane_ensembl_transcript": "ENST00000361373.9",
+      "mane_protein": "NP_009009.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_007078.3",
+      "ncbi_gene_id": "11155",
+      "uniprot": "O75112",
+      "uniprot_name": "LIM domain-binding protein 3"
+    },
+    "LMNA": {
+      "ensembl_gene_id": "ENSG00000160789.27",
+      "mane_ensembl_transcript": "ENST00000368300.9",
+      "mane_protein": "NP_733821.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_170707.4",
+      "ncbi_gene_id": "4000",
+      "uniprot": "P02545",
+      "uniprot_name": "Prelamin-A/C"
+    },
+    "LOX": {
+      "ensembl_gene_id": "ENSG00000113083.17",
+      "mane_ensembl_transcript": "ENST00000231004.5",
+      "mane_protein": "NP_002308.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002317.7",
+      "ncbi_gene_id": "4015",
+      "uniprot": "P28300",
+      "uniprot_name": "Protein-lysine 6-oxidase"
+    },
+    "MAT2A": {
+      "ensembl_gene_id": "ENSG00000168906.15",
+      "mane_ensembl_transcript": "ENST00000306434.8",
+      "mane_protein": "NP_005902.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_005911.6",
+      "ncbi_gene_id": "4144",
+      "uniprot": "P31153",
+      "uniprot_name": "S-adenosylmethionine synthase isoform type-2"
+    },
+    "MYBPC3": {
+      "ensembl_gene_id": "ENSG00000134571.12",
+      "mane_ensembl_transcript": "ENST00000545968.6",
+      "mane_protein": "NP_000247.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000256.3",
+      "ncbi_gene_id": "4607",
+      "uniprot": "Q14896",
+      "uniprot_name": "Myosin-binding protein C, cardiac-type"
+    },
+    "MYH11": {
+      "ensembl_gene_id": "ENSG00000133392.21",
+      "mane_ensembl_transcript": "ENST00000300036.6",
+      "mane_protein": "NP_002465.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002474.3",
+      "ncbi_gene_id": "4629",
+      "uniprot": "P35749",
+      "uniprot_name": "Myosin-11"
+    },
+    "MYH6": {
+      "ensembl_gene_id": "ENSG00000197616.15",
+      "mane_ensembl_transcript": "ENST00000405093.9",
+      "mane_protein": "NP_002462.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002471.4",
+      "ncbi_gene_id": "4624",
+      "uniprot": "P13533",
+      "uniprot_name": "Myosin-6"
+    },
+    "MYH7": {
+      "ensembl_gene_id": "ENSG00000092054.16",
+      "mane_ensembl_transcript": "ENST00000355349.4",
+      "mane_protein": "NP_000248.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000257.4",
+      "ncbi_gene_id": "4625",
+      "uniprot": "P12883",
+      "uniprot_name": "Myosin-7"
+    },
+    "MYL2": {
+      "ensembl_gene_id": "ENSG00000111245.20",
+      "mane_ensembl_transcript": "ENST00000228841.15",
+      "mane_protein": "NP_000423.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000432.4",
+      "ncbi_gene_id": "4633",
+      "uniprot": "P10916",
+      "uniprot_name": "Myosin regulatory light chain 2, ventricular/cardiac muscle isoform"
+    },
+    "MYL3": {
+      "ensembl_gene_id": "ENSG00000160808.15",
+      "mane_ensembl_transcript": "ENST00000292327.6",
+      "mane_protein": "NP_000249.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000258.3",
+      "ncbi_gene_id": "4634",
+      "uniprot": "P08590",
+      "uniprot_name": "Myosin light chain 3"
+    },
+    "MYLK": {
+      "ensembl_gene_id": "ENSG00000065534.22",
+      "mane_ensembl_transcript": "ENST00000360304.8",
+      "mane_protein": "NP_444253.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_053025.4",
+      "ncbi_gene_id": "4638",
+      "uniprot": "Q15746",
+      "uniprot_name": "Myosin light chain kinase, smooth muscle"
+    },
+    "MYPN": {
+      "ensembl_gene_id": "ENSG00000138347.17",
+      "mane_ensembl_transcript": "ENST00000358913.10",
+      "mane_protein": "NP_115967.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_032578.4",
+      "ncbi_gene_id": "84665",
+      "uniprot": "Q86TC9",
+      "uniprot_name": "Myopalladin"
+    },
+    "PKP2": {
+      "ensembl_gene_id": "ENSG00000057294.20",
+      "mane_ensembl_transcript": "ENST00000340811.9",
+      "mane_protein": "NP_001005242.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001005242.3",
+      "ncbi_gene_id": "5318",
+      "uniprot": "Q99959",
+      "uniprot_name": "Plakophilin-2"
+    },
+    "PLN": {
+      "ensembl_gene_id": "ENSG00000198523.8",
+      "mane_ensembl_transcript": "ENST00000357525.6",
+      "mane_protein": "NP_002658.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002667.5",
+      "ncbi_gene_id": "5350",
+      "uniprot": "P26678",
+      "uniprot_name": "Phospholamban"
+    },
+    "PRKAG2": {
+      "ensembl_gene_id": "ENSG00000106617.18",
+      "mane_ensembl_transcript": "ENST00000287878.9",
+      "mane_protein": "NP_057287.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_016203.4",
+      "ncbi_gene_id": "51422",
+      "uniprot": "Q9UGJ0",
+      "uniprot_name": "5'-AMP-activated protein kinase subunit gamma-2"
+    },
+    "PRKG1": {
+      "ensembl_gene_id": "ENSG00000185532.21",
+      "mane_ensembl_transcript": "ENST00000373980.11",
+      "mane_protein": "NP_006249.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_006258.4",
+      "ncbi_gene_id": "5592",
+      "uniprot": "Q13976",
+      "uniprot_name": "cGMP-dependent protein kinase 1"
+    },
+    "PTPN11": {
+      "ensembl_gene_id": "ENSG00000179295.21",
+      "mane_ensembl_transcript": "ENST00000351677.7",
+      "mane_protein": "NP_002825.3",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002834.5",
+      "ncbi_gene_id": "5781",
+      "uniprot": "Q06124",
+      "uniprot_name": "Tyrosine-protein phosphatase non-receptor type 11"
+    },
+    "RAF1": {
+      "ensembl_gene_id": "ENSG00000132155.16",
+      "mane_ensembl_transcript": "ENST00000251849.9",
+      "mane_protein": "NP_002871.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_002880.4",
+      "ncbi_gene_id": "5894",
+      "uniprot": "P04049",
+      "uniprot_name": "RAF proto-oncogene serine/threonine-protein kinase"
+    },
+    "RANGRF": {
+      "ensembl_gene_id": "ENSG00000108961.16",
+      "mane_ensembl_transcript": "ENST00000226105.11",
+      "mane_protein": "NP_057576.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_016492.5",
+      "ncbi_gene_id": "29098",
+      "uniprot": "Q9HD47",
+      "uniprot_name": "Ran guanine nucleotide release factor"
+    },
+    "RBM20": {
+      "ensembl_gene_id": "ENSG00000203867.11",
+      "mane_ensembl_transcript": "ENST00000369519.4",
+      "mane_protein": "NP_001127835.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001134363.3",
+      "ncbi_gene_id": "282996",
+      "uniprot": "Q5T481",
+      "uniprot_name": "RNA-binding protein 20"
+    },
+    "RYR2": {
+      "ensembl_gene_id": "ENSG00000198626.19",
+      "mane_ensembl_transcript": "ENST00000366574.7",
+      "mane_protein": "NP_001026.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001035.3",
+      "ncbi_gene_id": "6262",
+      "uniprot": "Q92736",
+      "uniprot_name": "Ryanodine receptor 2"
+    },
+    "SCN1B": {
+      "ensembl_gene_id": "ENSG00000105711.16",
+      "mane_ensembl_transcript": "ENST00000262631.11",
+      "mane_protein": "NP_001028.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001037.5",
+      "ncbi_gene_id": "6324",
+      "uniprot": "Q07699",
+      "uniprot_name": "Sodium channel regulatory subunit beta-1"
+    },
+    "SCN2B": {
+      "ensembl_gene_id": "ENSG00000149575.10",
+      "mane_ensembl_transcript": "ENST00000278947.6",
+      "mane_protein": "NP_004579.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_004588.5",
+      "ncbi_gene_id": "6327",
+      "uniprot": "O60939",
+      "uniprot_name": "Sodium channel regulatory subunit beta-2"
+    },
+    "SCN3B": {
+      "ensembl_gene_id": "ENSG00000166257.12",
+      "mane_ensembl_transcript": "ENST00000299333.8",
+      "mane_protein": "NP_001035241.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001040151.2",
+      "ncbi_gene_id": "55800",
+      "uniprot": "Q9NY72",
+      "uniprot_name": "Sodium channel regulatory subunit beta-3"
+    },
+    "SCN5A": {
+      "ensembl_gene_id": "ENSG00000183873.22",
+      "mane_ensembl_transcript": "ENST00000423572.7",
+      "mane_protein": "NP_000326.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000335.5",
+      "ncbi_gene_id": "6331",
+      "uniprot": "Q14524",
+      "uniprot_name": "Sodium channel protein type 5 subunit alpha"
+    },
+    "SKI": {
+      "ensembl_gene_id": "ENSG00000157933.13",
+      "mane_ensembl_transcript": "ENST00000378536.5",
+      "mane_protein": "NP_003027.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003036.4",
+      "ncbi_gene_id": "6497",
+      "uniprot": "P12755",
+      "uniprot_name": "Ski oncogene"
+    },
+    "SMAD3": {
+      "ensembl_gene_id": "ENSG00000166949.19",
+      "mane_ensembl_transcript": "ENST00000327367.9",
+      "mane_protein": "NP_005893.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_005902.4",
+      "ncbi_gene_id": "4088",
+      "uniprot": "P84022",
+      "uniprot_name": "SMAD family member 3"
+    },
+    "SNTA1": {
+      "ensembl_gene_id": "ENSG00000101400.8",
+      "mane_ensembl_transcript": "ENST00000217381.3",
+      "mane_protein": "NP_003089.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003098.3",
+      "ncbi_gene_id": "6640",
+      "uniprot": "Q13424",
+      "uniprot_name": "Alpha-1-syntrophin"
+    },
+    "TAZ": {
+      "uniprot": "Q9GZV5",
+      "uniprot_name": "WW domain-containing transcription regulator protein 1"
+    },
+    "TCAP": {
+      "ensembl_gene_id": "ENSG00000173991.7",
+      "mane_ensembl_transcript": "ENST00000309889.3",
+      "mane_protein": "NP_003664.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003673.4",
+      "ncbi_gene_id": "8557",
+      "uniprot": "O15273",
+      "uniprot_name": "Telethonin"
+    },
+    "TGFB2": {
+      "ensembl_gene_id": "ENSG00000092969.13",
+      "mane_ensembl_transcript": "ENST00000366930.9",
+      "mane_protein": "NP_003229.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003238.6",
+      "ncbi_gene_id": "7042",
+      "uniprot": "P61812",
+      "uniprot_name": "Transforming growth factor beta-2 proprotein"
+    },
+    "TGFB3": {
+      "ensembl_gene_id": "ENSG00000119699.10",
+      "mane_ensembl_transcript": "ENST00000238682.8",
+      "mane_protein": "NP_003230.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003239.5",
+      "ncbi_gene_id": "7043",
+      "uniprot": "P10600",
+      "uniprot_name": "Transforming growth factor beta-3 proprotein"
+    },
+    "TGFBR1": {
+      "ensembl_gene_id": "ENSG00000106799.17",
+      "mane_ensembl_transcript": "ENST00000374994.9",
+      "mane_protein": "NP_004603.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_004612.4",
+      "ncbi_gene_id": "7046",
+      "uniprot": "P36897",
+      "uniprot_name": "TGF-beta receptor type-1"
+    },
+    "TGFBR2": {
+      "ensembl_gene_id": "ENSG00000163513.22",
+      "mane_ensembl_transcript": "ENST00000295754.10",
+      "mane_protein": "NP_003233.4",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003242.6",
+      "ncbi_gene_id": "7048",
+      "uniprot": "P37173",
+      "uniprot_name": "TGF-beta receptor type-2"
+    },
+    "TMEM43": {
+      "ensembl_gene_id": "ENSG00000170876.11",
+      "mane_ensembl_transcript": "ENST00000306077.5",
+      "mane_protein": "NP_077310.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_024334.3",
+      "ncbi_gene_id": "79188",
+      "uniprot": "Q9BTV4",
+      "uniprot_name": "Transmembrane protein 43"
+    },
+    "TNNC1": {
+      "ensembl_gene_id": "ENSG00000114854.9",
+      "mane_ensembl_transcript": "ENST00000232975.8",
+      "mane_protein": "NP_003271.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_003280.3",
+      "ncbi_gene_id": "7134",
+      "uniprot": "P19429",
+      "uniprot_name": "Troponin I, cardiac muscle"
+    },
+    "TNNI3": {
+      "ensembl_gene_id": "ENSG00000129991.16",
+      "mane_ensembl_transcript": "ENST00000344887.10",
+      "mane_protein": "NP_000354.4",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000363.5",
+      "ncbi_gene_id": "7137",
+      "uniprot": "P19429",
+      "uniprot_name": "Troponin I, cardiac muscle"
+    },
+    "TNNT2": {
+      "ensembl_gene_id": "ENSG00000118194.24",
+      "mane_ensembl_transcript": "ENST00000656932.1",
+      "mane_protein": "NP_001263274.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001276345.2",
+      "ncbi_gene_id": "7139",
+      "uniprot": "P45379",
+      "uniprot_name": "Troponin T, cardiac muscle"
+    },
+    "TPM1": {
+      "ensembl_gene_id": "ENSG00000140416.28",
+      "mane_ensembl_transcript": "ENST00000403994.9",
+      "mane_protein": "NP_001018005.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001018005.2",
+      "ncbi_gene_id": "7168",
+      "uniprot": "P09493",
+      "uniprot_name": "Tropomyosin alpha-1 chain"
+    },
+    "TRDN": {
+      "ensembl_gene_id": "ENSG00000186439.18",
+      "mane_ensembl_transcript": "ENST00000334268.9",
+      "mane_protein": "NP_006064.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_006073.4",
+      "ncbi_gene_id": "10345",
+      "uniprot": "Q13061",
+      "uniprot_name": "Triadin"
+    },
+    "TTN": {
+      "ensembl_gene_id": "ENSG00000155657.30",
+      "mane_ensembl_transcript": "ENST00000589042.5",
+      "mane_protein": "NP_001254479.2",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_001267550.2",
+      "ncbi_gene_id": "7273",
+      "uniprot": "Q8WZ42",
+      "uniprot_name": "Titin"
+    },
+    "TTR": {
+      "ensembl_gene_id": "ENSG00000118271.14",
+      "mane_ensembl_transcript": "ENST00000237014.8",
+      "mane_protein": "NP_000362.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_000371.4",
+      "ncbi_gene_id": "7276",
+      "uniprot": "P02766",
+      "uniprot_name": "Transthyretin"
+    },
+    "VCL": {
+      "ensembl_gene_id": "ENSG00000035403.20",
+      "mane_ensembl_transcript": "ENST00000211998.10",
+      "mane_protein": "NP_054706.1",
+      "mane_status": "mane select",
+      "mane_transcript": "NM_014000.3",
+      "ncbi_gene_id": "7414",
+      "uniprot": "P18206",
+      "uniprot_name": "Vinculin"
+    }
+  },
+  "report": {
+    "mane_plus_clinical": [],
+    "mane_select_resolved": 81,
+    "not_in_mane": [
+      "TAZ"
+    ],
+    "source": "NCBI RefSeq FTP MANE summary (current/)",
+    "source_file": "MANE.GRCh38.v1.5.summary.txt.gz",
+    "source_sha256": "d10ace2720681a3b2e0eefd9da4f551274a6b4141ac9bfd6a2565dfb6e9ad55c",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/current/MANE.GRCh38.v1.5.summary.txt.gz"
+  },
+  "updated": "2026-09-29"
+}
