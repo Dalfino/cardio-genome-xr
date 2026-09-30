@@ -30,6 +30,11 @@ from structure_mapper.features import (
     plddt_map,
     relative_sasa,
 )
+from structure_mapper.fragments import (
+    covering_entry,
+    load_fragment,
+    position_metadata,
+)
 from structure_mapper.hotspots import build_gene_corpora
 from structure_mapper.pdb import Structure, parse_pdb_file
 
@@ -41,6 +46,9 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 def _resolve(path: Path) -> Path:
     return path if path.is_absolute() else REPO_ROOT / path
+
+
+FRAGMENTS_DIR = REPO_ROOT / "data" / "pdb_fragments"
 
 
 def _uniprot_for_gene(gene: str) -> str | None:
@@ -106,11 +114,20 @@ def readyz() -> dict:
     afdb_dir = _resolve(settings.afdb_dir)
     structures = len(list(afdb_dir.glob("*.pdb"))) if afdb_dir.exists() else 0
     tsv = _resolve(settings.clinvar_dir) / "clinvar_panel_variants.tsv"
+    frag_entries = _fragment_count()
     return {
         "ready": True,
         "structures_on_disk": structures,
+        "pdb_fragments": frag_entries,
         "hotspot_corpus_available": tsv.exists(),
     }
+
+
+def _fragment_count() -> int:
+    idx_file = FRAGMENTS_DIR / "fragments_index.json"
+    if not idx_file.exists():
+        return 0
+    return len(json.loads(idx_file.read_text(encoding="utf-8")).get("entries", {}))
 
 
 @app.get("/v1/structure/genes", tags=["structure"])
@@ -147,6 +164,20 @@ def structure_sequence(gene: str, subject: dict = Depends(require_bearer)) -> di
 def features(payload: FeaturesIn, subject: dict = Depends(require_bearer)) -> dict:
     gene = payload.gene.upper()
     st, acc = _load_structure(gene)
+    fragment_meta: dict | None = None
+    experimental = False
+    if st is None and acc is not None:
+        # AFDB cutoff fallback: experimental PDB fragment covering the FIRST
+        # requested position (deterministic pick: resolution, then PDB id).
+        probe_pos = payload.positions[0]
+        choice = covering_entry(FRAGMENTS_DIR, gene, probe_pos)
+        if choice is not None:
+            try:
+                st = load_fragment(FRAGMENTS_DIR, gene, acc, choice)
+                fragment_meta = position_metadata(choice.pdb_id, choice.entry, probe_pos)
+                experimental = True
+            except FileNotFoundError:
+                st = None
     if st is None or acc is None:
         audit.log(
             "features",
@@ -179,10 +210,13 @@ def features(payload: FeaturesIn, subject: dict = Depends(require_bearer)) -> di
             "position": position,
             "in_structure": True,
             "aa": aa_map[position],
-            "plddt": plddt[position],
+            "plddt": None if experimental else plddt[position],
             "relative_sasa": rel_sasa.get(position),
             "domain": None,  # Pfam lands with the UniProt feature fetch (A3 prep)
         }
+        if experimental:
+            row["b_factor"] = plddt[position]  # parsed B-factor, semantics above
+            row["experimental"] = fragment_meta or {}
         if payload.hotspot:
             row["hotspot"] = hotspot_score(st, position, pathogenic, benign)
         out.append(row)
@@ -204,8 +238,15 @@ def features(payload: FeaturesIn, subject: dict = Depends(require_bearer)) -> di
         "structure_available": True,
         "structure": {
             "length": st.length,
-            "mean_plddt": round(st.mean_plddt(), 2),
-            "source": "AlphaFold DB (CC-BY 4.0)",
+            "mean_plddt": None if experimental else round(st.mean_plddt(), 2),
+            "source": (
+                f"PDB experimental ({fragment_meta['structure_source']}) "
+                if experimental
+                else "AlphaFold DB (CC-BY 4.0)"
+            ),
+            "experimental": experimental,
+            "method": (fragment_meta or {}).get("method"),
+            "resolution_angstrom": (fragment_meta or {}).get("resolution_angstrom"),
         },
         "hotspot_corpus": {
             "pathogenic_positions": len(pathogenic),
