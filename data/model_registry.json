@@ -25,7 +25,7 @@
   },
   "esm2_t36_3B_UR50D": {
     "name": "esm2_t36_3B_UR50D",
-    "notes": "PRIMARY ESM-2 model for masked-marginal LLR scoring. fp16 on Kaggle T4 16GB. License: MIT (Meta). Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass.",
+    "notes": "PRIMARY ESM-2 model for masked-marginal LLR scoring. fp16 on Kaggle T4 16GB. License: MIT (Meta). Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass.",
     "registered": "2026-09-30",
     "sha256": "hf-revision:facebook/esm2_t36_3B_UR50D",
     "source": "https://huggingface.co/facebook/esm2_t36_3B_UR50D",

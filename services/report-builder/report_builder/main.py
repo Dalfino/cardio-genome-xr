@@ -1,0 +1,124 @@
+"""report-builder service (port 8208) — deterministic evidence documents.
+
+POST /v1/report/html   -> self-contained HTML evidence pack (byte-deterministic)
+POST /v1/report/fhir   -> FHIR R4 DiagnosticReport + DocumentReference with the
+                          HTML embedded (base64) in presentedForm
+GET  /healthz /readyz
+
+The service never stores patient data; the audit log records report hashes
+(content addressing) and nothing else.
+"""
+
+from __future__ import annotations
+
+import base64
+
+from cgen_core.audit import AuditLogger
+from cgen_core.auth import make_auth_dependency
+from cgen_core.config import Settings
+from cgen_core.fhir import build_diagnostic_report
+from fastapi import Depends, FastAPI
+from pydantic import BaseModel
+
+from .render import RUO_BANNER, render_evidence_report, report_sha256
+
+SERVICE = "report-builder"
+settings = Settings.from_env()
+require_bearer = make_auth_dependency(settings)
+
+app = FastAPI(
+    title="CardioGenome XR — report-builder",
+    version="0.1.0",
+    description=(
+        "Deterministic HTML/FHIR evidence documents. RESEARCH USE ONLY — "
+        "advisory evidence pack, never a diagnosis."
+    ),
+)
+audit = AuditLogger(settings.audit_path, SERVICE)
+
+
+class ReportRequest(BaseModel):
+    variant_id: str | None = None
+    gene: str | None = None
+    hgvs_c: str | None = None
+    condition: str | None = None
+    evidence: list[dict] = []
+    classification_suggestion: dict | None = None
+    esm: dict | None = None
+    structure: dict | None = None
+    splice: dict | None = None
+    frequency: dict | None = None
+    calibrated_probability: dict | None = None
+
+
+@app.get("/healthz", tags=["meta"])
+def healthz() -> dict:
+    return {"status": "ok", "service": SERVICE}
+
+
+@app.get("/readyz", tags=["meta"])
+def readyz() -> dict:
+    return {"ready": True, "renderer": "deterministic-html-v1"}
+
+
+@app.post("/v1/report/html", tags=["report"])
+def report_html(req: ReportRequest, subject: dict = Depends(require_bearer)) -> dict:
+    html = render_evidence_report(req.model_dump())
+    digest = report_sha256(html)
+    audit.log(
+        "report_html",
+        subject=subject.get("subject", "anonymous"),
+        resource=req.hgvs_c or req.gene or "unknown",
+        outcome="ok",
+        detail={"sha256": digest[:16], "n_codes": len(req.evidence)},
+    )
+    return {
+        "content_type": "text/html; charset=utf-8",
+        "sha256": digest,
+        "deterministic": True,
+        "html": html,
+    }
+
+
+@app.post("/v1/report/fhir", tags=["report"])
+def report_fhir(req: ReportRequest, subject: dict = Depends(require_bearer)) -> dict:
+    html = render_evidence_report(req.model_dump())
+    digest = report_sha256(html)
+    verdict = req.classification_suggestion or {}
+    report = build_diagnostic_report(
+        variant_key=req.hgvs_c or req.gene or "unknown",
+        conclusions=[
+            f"Advisory suggestion: {verdict.get('suggestion', 'uncertain_significance')}.",
+            f"Evidence codes: {', '.join(e.get('code', '') for e in req.evidence) or 'none asserted'}.",
+            "Calibrated probability: "
+            + (
+                f"p={(req.calibrated_probability or {}).get('p')}"
+                if (req.calibrated_probability or {}).get("p") is not None
+                else "not yet fitted (Phase A3 pending)."
+            ),
+            RUO_BANNER,
+        ],
+    )
+    report["presentedForm"] = [
+        {
+            "contentType": "text/html; charset=utf-8",
+            "title": "evidence-pack-html",
+            "data": base64.b64encode(html.encode("utf-8")).decode("ascii"),
+            "sha256": digest,
+        }
+    ]
+    doc_ref = {
+        "resourceType": "DocumentReference",
+        "status": "current",
+        "docStatus": "preliminary",
+        "description": "CardioGenome XR evidence pack (research use only)",
+        "content": [{"attachment": report["presentedForm"][0]}],
+    }
+    audit.log(
+        "report_fhir",
+        subject=subject.get("subject", "anonymous"),
+        resource=req.hgvs_c or req.gene or "unknown",
+        outcome="ok",
+        detail={"sha256": digest[:16]},
+    )
+    return {"diagnostic_report": report, "document_reference": doc_ref}

@@ -1,18 +1,20 @@
 {
   "suite": "golden_features",
-  "ts": "2026-09-30T05:13:56+0000",
+  "ts": "2026-09-30T08:46:08+0000",
   "n_variants": 50,
   "coverage": {
     "parsed": 50,
     "splice_classified": 50,
     "missense_resolved": 46,
-    "esm_stub_scored": 0,
-    "esm_real_scored": 40,
+    "esm_stub_scored": 5,
+    "esm_real_scored": 41,
     "frequency_annotated": 37,
-    "structure_features": 42,
-    "hotspot_scored": 42,
-    "structure_unavailable": 5,
-    "position_or_residue_mismatch": 2
+    "structure_features": 43,
+    "structure_features_fragment": 1,
+    "hotspot_scored": 43,
+    "structure_unavailable": 4,
+    "position_or_residue_mismatch": 0,
+    "coordinate_rescues": 1
   },
   "structures_available": [
     "ACTA2",
@@ -95,6 +97,9 @@
     "TTR",
     "VCL"
   ],
+  "fragment_genes": [
+    "FBN1"
+  ],
   "corpora_genes": [
     "ACTC1",
     "ACTN2",
@@ -172,6 +177,7 @@
     "VCL"
   ],
   "esm_stub_policy": "stub LLRs are plumbing-verification only; real Kaggle-pass scores (is_stub=false) are preferred when present and are NEVER mixed with stub rows in a single row",
+  "coordinate_policy": "every missense position is residue-verified on the actual structure sequence; isoform offsets are resolved via cgen_core.seqmap (segmented local mapping) with per-variant provenance, never assumed",
   "failures": 0,
   "beats_sota": null,
   "rows": [
@@ -193,9 +199,13 @@
         "position": 403,
         "mt": "Q"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 403,
+        "position_uniprot": 403,
+        "position_mane": 403,
         "aa": "R",
         "plddt": 85.5,
         "relative_sasa": 0.5074,
@@ -218,7 +228,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 403
       },
       "frequency": {
         "af_total": 6.84045e-07,
@@ -234,7 +245,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -255,9 +268,13 @@
         "position": 502,
         "mt": "W"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 502,
+        "position_uniprot": 502,
+        "position_mane": 502,
         "aa": "R",
         "plddt": 87.75,
         "relative_sasa": 0.5683,
@@ -280,7 +297,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 502
       },
       "frequency": {
         "af_total": 0.00015051,
@@ -296,7 +314,9 @@
           "sas": 2.31863e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -317,9 +337,13 @@
         "position": 341,
         "mt": "V"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 341,
+        "position_uniprot": 341,
+        "position_mane": 341,
         "aa": "A",
         "plddt": 96.62,
         "relative_sasa": 0.4468,
@@ -342,7 +366,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 341
       },
       "frequency": {
         "af_total": 1.57535e-05,
@@ -358,7 +383,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -379,9 +406,13 @@
         "position": 142,
         "mt": "I"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 142,
+        "position_uniprot": 142,
+        "position_mane": 142,
         "aa": "V",
         "plddt": 96.75,
         "relative_sasa": 0.502,
@@ -404,7 +435,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 142
       },
       "frequency": {
         "af_total": 0.000493894,
@@ -420,7 +452,9 @@
           "sas": 0.000127524
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -441,9 +475,13 @@
         "position": 453,
         "mt": "W"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 453,
+        "position_uniprot": 453,
+        "position_mane": 453,
         "aa": "R",
         "plddt": 96.94,
         "relative_sasa": 0.2018,
@@ -466,7 +504,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 453
       },
       "frequency": {
         "af_total": 0.0,
@@ -482,7 +521,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -503,16 +544,23 @@
         "position": 1192,
         "mt": "Q"
       },
+      "coordinate_provenance": {
+        "verified": "seqmap_rescue",
+        "offset": 1,
+        "identity": 1.0,
+        "anchors": 237
+      },
       "structure_available": true,
       "structure": {
-        "position": 1192,
-        "aa": "W",
-        "plddt": 80.06,
-        "relative_sasa": 0.276,
+        "position_uniprot": 1193,
+        "position_mane": 1192,
+        "aa": "R",
+        "plddt": 84.0,
+        "relative_sasa": 0.6002,
         "hotspot": {
-          "score": 2.2236,
-          "pathogenic_density": 4.2964,
-          "benign_density": 0.4203,
+          "score": 1.2789,
+          "pathogenic_density": 4.4896,
+          "benign_density": 1.2136,
           "pathogenic_within_12a": 5,
           "benign_within_12a": 1,
           "sigma_a": 8.0,
@@ -524,10 +572,13 @@
         }
       },
       "esm": {
-        "error": "sequence has W at position 1192, variant claims wt=R",
-        "is_stub": null
+        "llr": -0.27063,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 1193
       },
-      "position_or_residue_mismatch": true,
       "frequency": {
         "af_total": 0.00284878,
         "ac": 4151,
@@ -542,7 +593,9 @@
           "sas": 0.000867974
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -563,9 +616,13 @@
         "position": 628,
         "mt": "S"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 628,
+        "position_uniprot": 628,
+        "position_mane": 628,
         "aa": "G",
         "plddt": 89.12,
         "relative_sasa": 0.6125,
@@ -588,7 +645,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 628
       },
       "frequency": {
         "af_total": 6.84054e-07,
@@ -604,7 +662,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -625,18 +685,22 @@
         "position": 215,
         "mt": "S"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 215,
-        "aa": "F",
-        "plddt": 97.31,
-        "relative_sasa": 0.007,
+        "position_uniprot": 215,
+        "position_mane": 215,
+        "aa": "N",
+        "plddt": 98.44,
+        "relative_sasa": 0.3608,
         "hotspot": {
-          "score": 3.6014,
-          "pathogenic_density": 18.7475,
-          "benign_density": 0.4629,
-          "pathogenic_within_12a": 20,
-          "benign_within_12a": 1,
+          "score": 5.5962,
+          "pathogenic_density": 16.9142,
+          "benign_density": 0.013,
+          "pathogenic_within_12a": 15,
+          "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
             "pathogenic": 305,
@@ -646,10 +710,12 @@
         }
       },
       "esm": {
-        "error": "sequence has F at position 215, variant claims wt=N",
-        "is_stub": null
+        "llr": 1.811765,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 215
       },
-      "position_or_residue_mismatch": true,
       "frequency": {
         "af_total": 3.48666e-05,
         "ac": 38,
@@ -664,7 +730,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -691,7 +759,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -714,8 +784,11 @@
       },
       "structure_available": false,
       "esm": {
-        "error": "no sequence and no real pass",
-        "is_stub": null
+        "llr": 1.882353,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 1989
       },
       "frequency": {
         "af_total": null,
@@ -724,7 +797,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -747,8 +822,11 @@
       },
       "structure_available": false,
       "esm": {
-        "error": "no sequence and no real pass",
-        "is_stub": null
+        "llr": -2.423529,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 2470
       },
       "frequency": {
         "af_total": null,
@@ -757,7 +835,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -778,9 +858,13 @@
         "position": 288,
         "mt": "C"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 288,
+        "position_uniprot": 288,
+        "position_mane": 288,
         "aa": "R",
         "plddt": 50.44,
         "relative_sasa": 0.8083,
@@ -803,7 +887,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 288
       },
       "frequency": {
         "af_total": 0.000522947,
@@ -819,7 +904,9 @@
           "sas": 1.17589e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -840,9 +927,13 @@
         "position": 192,
         "mt": "H"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 192,
+        "position_uniprot": 192,
+        "position_mane": 192,
         "aa": "R",
         "plddt": 68.12,
         "relative_sasa": 0.7312,
@@ -865,7 +956,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 192
       },
       "frequency": {
         "af_total": 6.84095e-07,
@@ -881,7 +973,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -904,8 +998,11 @@
       },
       "structure_available": false,
       "esm": {
-        "error": "no sequence and no real pass",
-        "is_stub": null
+        "llr": -4.682353,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 1470
       },
       "frequency": {
         "af_total": null,
@@ -914,7 +1011,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -941,7 +1040,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -962,9 +1063,13 @@
         "position": 308,
         "mt": "D"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 308,
+        "position_uniprot": 308,
+        "position_mane": 308,
         "aa": "N",
         "plddt": 98.88,
         "relative_sasa": 0.0,
@@ -987,7 +1092,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 308
       },
       "frequency": {
         "af_total": 7.53407e-06,
@@ -1003,7 +1109,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1024,9 +1132,13 @@
         "position": 279,
         "mt": "C"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 279,
+        "position_uniprot": 279,
+        "position_mane": 279,
         "aa": "Y",
         "plddt": 96.94,
         "relative_sasa": 0.0993,
@@ -1049,7 +1161,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 279
       },
       "frequency": {
         "af_total": 6.87525e-07,
@@ -1065,7 +1178,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1086,9 +1201,13 @@
         "position": 62,
         "mt": "D"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 62,
+        "position_uniprot": 62,
+        "position_mane": 62,
         "aa": "Y",
         "plddt": 94.69,
         "relative_sasa": 0.0826,
@@ -1111,7 +1230,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 62
       },
       "frequency": {
         "af_total": 6.84473e-07,
@@ -1127,7 +1247,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1148,9 +1270,13 @@
         "position": 468,
         "mt": "M"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 468,
+        "position_uniprot": 468,
+        "position_mane": 468,
         "aa": "T",
         "plddt": 98.56,
         "relative_sasa": 0.0,
@@ -1173,7 +1299,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 468
       },
       "frequency": {
         "af_total": 4.79215e-06,
@@ -1189,7 +1316,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1210,9 +1339,13 @@
         "position": 63,
         "mt": "C"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 63,
+        "position_uniprot": 63,
+        "position_mane": 63,
         "aa": "Y",
         "plddt": 95.25,
         "relative_sasa": 0.0129,
@@ -1235,7 +1368,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 63
       },
       "frequency": {
         "af_total": 8.21378e-06,
@@ -1251,7 +1385,9 @@
           "sas": 1.15977e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1272,9 +1408,13 @@
         "position": 461,
         "mt": "T"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 461,
+        "position_uniprot": 461,
+        "position_mane": 461,
         "aa": "A",
         "plddt": 97.31,
         "relative_sasa": 0.0,
@@ -1297,7 +1437,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 461
       },
       "frequency": {
         "af_total": null,
@@ -1306,7 +1447,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1327,9 +1470,13 @@
         "position": 464,
         "mt": "A"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 464,
+        "position_uniprot": 464,
+        "position_mane": 464,
         "aa": "G",
         "plddt": 97.38,
         "relative_sasa": 0.0202,
@@ -1352,7 +1499,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 464
       },
       "frequency": {
         "af_total": null,
@@ -1361,7 +1509,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1382,9 +1532,13 @@
         "position": 510,
         "mt": "P"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 510,
+        "position_uniprot": 510,
+        "position_mane": 510,
         "aa": "Q",
         "plddt": 97.31,
         "relative_sasa": 0.0,
@@ -1407,7 +1561,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 510
       },
       "frequency": {
         "af_total": 9.57668e-06,
@@ -1423,7 +1578,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1444,9 +1601,13 @@
         "position": 18,
         "mt": "S"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 18,
+        "position_uniprot": 18,
+        "position_mane": 18,
         "aa": "N",
         "plddt": 96.62,
         "relative_sasa": 0.453,
@@ -1469,7 +1630,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 18
       },
       "frequency": {
         "af_total": 5.95154e-05,
@@ -1485,7 +1647,9 @@
           "sas": 0.000973868
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1506,10 +1670,46 @@
         "position": 67,
         "mt": "R"
       },
-      "structure_available": false,
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 67,
+        "position_mane": 67,
+        "aa": "C",
+        "plddt": null,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 3.1722,
+          "pathogenic_density": 10.1381,
+          "benign_density": 0.377,
+          "pathogenic_within_12a": 13,
+          "benign_within_12a": 1,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 1258,
+            "benign": 63,
+            "leave_one_out": true
+          }
+        },
+        "b_factor": 0.0,
+        "experimental": {
+          "structure_source": "pdb-experimental:2M74",
+          "method": "NMR",
+          "resolution_angstrom": null,
+          "mapping_source": "sifts",
+          "bfactor_semantics": "experimental_b_factor",
+          "edge_caveat": false,
+          "edge_distance_residues": 24
+        }
+      },
       "esm": {
-        "error": "no sequence and no real pass",
-        "is_stub": null
+        "llr": 1.2,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 67
       },
       "frequency": {
         "af_total": null,
@@ -1518,7 +1718,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1552,7 +1754,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1586,7 +1790,9 @@
           "sas": 1.15942e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1607,9 +1813,13 @@
         "position": 257,
         "mt": "L"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 257,
+        "position_uniprot": 257,
+        "position_mane": 257,
         "aa": "S",
         "plddt": 70.38,
         "relative_sasa": 0.6094,
@@ -1632,7 +1842,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 257
       },
       "frequency": {
         "af_total": null,
@@ -1641,7 +1852,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1662,9 +1875,13 @@
         "position": 261,
         "mt": "S"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 261,
+        "position_uniprot": 261,
+        "position_mane": 261,
         "aa": "P",
         "plddt": 72.31,
         "relative_sasa": 0.4708,
@@ -1687,7 +1904,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 261
       },
       "frequency": {
         "af_total": null,
@@ -1696,7 +1914,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1717,9 +1937,13 @@
         "position": 613,
         "mt": "V"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 613,
+        "position_uniprot": 613,
+        "position_mane": 613,
         "aa": "L",
         "plddt": 69.06,
         "relative_sasa": 0.237,
@@ -1742,7 +1966,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 613
       },
       "frequency": {
         "af_total": null,
@@ -1751,7 +1976,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1772,9 +1999,13 @@
         "position": 403,
         "mt": "Q"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 403,
+        "position_uniprot": 403,
+        "position_mane": 403,
         "aa": "R",
         "plddt": 85.5,
         "relative_sasa": 0.5074,
@@ -1797,7 +2028,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 403
       },
       "frequency": {
         "af_total": 6.84045e-07,
@@ -1813,7 +2045,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1834,9 +2068,13 @@
         "position": 453,
         "mt": "C"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 453,
+        "position_uniprot": 453,
+        "position_mane": 453,
         "aa": "R",
         "plddt": 80.31,
         "relative_sasa": 0.4015,
@@ -1859,7 +2097,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 453
       },
       "frequency": {
         "af_total": 3.42023e-06,
@@ -1875,7 +2114,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1896,9 +2137,13 @@
         "position": 584,
         "mt": "R"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 584,
+        "position_uniprot": 584,
+        "position_mane": 584,
         "aa": "G",
         "plddt": 80.06,
         "relative_sasa": 0.2228,
@@ -1921,7 +2166,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 584
       },
       "frequency": {
         "af_total": 4.78831e-06,
@@ -1937,7 +2183,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -1958,9 +2206,13 @@
         "position": 949,
         "mt": "K"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 949,
+        "position_uniprot": 949,
+        "position_mane": 949,
         "aa": "E",
         "plddt": 80.5,
         "relative_sasa": 0.5734,
@@ -1983,7 +2235,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 949
       },
       "frequency": {
         "af_total": 6.84045e-07,
@@ -1999,7 +2252,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2020,9 +2275,13 @@
         "position": 723,
         "mt": "C"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 723,
+        "position_uniprot": 723,
+        "position_mane": 723,
         "aa": "R",
         "plddt": 87.38,
         "relative_sasa": 0.3161,
@@ -2045,7 +2304,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 723
       },
       "frequency": {
         "af_total": 2.25772e-05,
@@ -2061,7 +2321,9 @@
           "sas": 1.15942e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2082,9 +2344,13 @@
         "position": 908,
         "mt": "V"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 908,
+        "position_uniprot": 908,
+        "position_mane": 908,
         "aa": "L",
         "plddt": 77.94,
         "relative_sasa": 0.5012,
@@ -2107,7 +2373,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 908
       },
       "frequency": {
         "af_total": 2.7362e-06,
@@ -2123,7 +2390,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2144,9 +2413,13 @@
         "position": 741,
         "mt": "R"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 741,
+        "position_uniprot": 741,
+        "position_mane": 741,
         "aa": "G",
         "plddt": 85.0,
         "relative_sasa": 0.0,
@@ -2169,7 +2442,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 741
       },
       "frequency": {
         "af_total": 1.3683e-06,
@@ -2185,7 +2459,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2206,9 +2482,13 @@
         "position": 403,
         "mt": "W"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 403,
+        "position_uniprot": 403,
+        "position_mane": 403,
         "aa": "R",
         "plddt": 85.5,
         "relative_sasa": 0.5074,
@@ -2231,7 +2511,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 403
       },
       "frequency": {
         "af_total": 3.42023e-06,
@@ -2247,7 +2528,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2268,9 +2551,13 @@
         "position": 719,
         "mt": "W"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 719,
+        "position_uniprot": 719,
+        "position_mane": 719,
         "aa": "R",
         "plddt": 85.75,
         "relative_sasa": 0.1982,
@@ -2293,7 +2580,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 719
       },
       "frequency": {
         "af_total": 2.73691e-06,
@@ -2309,7 +2597,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2330,9 +2620,13 @@
         "position": 716,
         "mt": "R"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 716,
+        "position_uniprot": 716,
+        "position_mane": 716,
         "aa": "G",
         "plddt": 83.75,
         "relative_sasa": 0.4094,
@@ -2355,7 +2649,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 716
       },
       "frequency": {
         "af_total": null,
@@ -2364,7 +2659,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2385,9 +2682,13 @@
         "position": 719,
         "mt": "Q"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 719,
+        "position_uniprot": 719,
+        "position_mane": 719,
         "aa": "R",
         "plddt": 85.75,
         "relative_sasa": 0.1982,
@@ -2410,7 +2711,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 719
       },
       "frequency": {
         "af_total": null,
@@ -2419,7 +2721,9 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2440,9 +2744,13 @@
         "position": 532,
         "mt": "P"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 532,
+        "position_uniprot": 532,
+        "position_mane": 532,
         "aa": "S",
         "plddt": 86.19,
         "relative_sasa": 0.0918,
@@ -2465,7 +2773,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 532
       },
       "frequency": {
         "af_total": 6.84053e-07,
@@ -2481,7 +2790,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2502,9 +2813,13 @@
         "position": 1712,
         "mt": "W"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 1712,
+        "position_uniprot": 1712,
+        "position_mane": 1712,
         "aa": "R",
         "plddt": 64.75,
         "relative_sasa": 0.6282,
@@ -2527,7 +2842,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 1712
       },
       "frequency": {
         "af_total": 6.15825e-06,
@@ -2543,7 +2859,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2564,9 +2882,13 @@
         "position": 870,
         "mt": "H"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 870,
+        "position_uniprot": 870,
+        "position_mane": 870,
         "aa": "R",
         "plddt": 79.12,
         "relative_sasa": 0.5256,
@@ -2589,7 +2911,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 870
       },
       "frequency": {
         "af_total": 6.84053e-07,
@@ -2605,7 +2928,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2626,9 +2951,13 @@
         "position": 441,
         "mt": "M"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 441,
+        "position_uniprot": 441,
+        "position_mane": 441,
         "aa": "T",
         "plddt": 91.0,
         "relative_sasa": 0.5563,
@@ -2651,7 +2980,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 441
       },
       "frequency": {
         "af_total": 6.63523e-05,
@@ -2667,7 +2997,9 @@
           "sas": 3.47794e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2688,9 +3020,13 @@
         "position": 906,
         "mt": "G"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 906,
+        "position_uniprot": 906,
+        "position_mane": 906,
         "aa": "D",
         "plddt": 74.75,
         "relative_sasa": 0.4639,
@@ -2713,7 +3049,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 906
       },
       "frequency": {
         "af_total": 1.91534e-05,
@@ -2729,7 +3066,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2750,9 +3089,13 @@
         "position": 453,
         "mt": "S"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 453,
+        "position_uniprot": 453,
+        "position_mane": 453,
         "aa": "R",
         "plddt": 80.31,
         "relative_sasa": 0.4015,
@@ -2775,7 +3118,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 453
       },
       "frequency": {
         "af_total": 3.42023e-06,
@@ -2791,7 +3135,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2812,9 +3158,13 @@
         "position": 1053,
         "mt": "Q"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 1053,
+        "position_uniprot": 1053,
+        "position_mane": 1053,
         "aa": "R",
         "plddt": 66.38,
         "relative_sasa": 0.6561,
@@ -2837,7 +3187,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 1053
       },
       "frequency": {
         "af_total": 1.50496e-05,
@@ -2853,7 +3204,9 @@
           "sas": 1.15931e-05
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2874,9 +3227,13 @@
         "position": 619,
         "mt": "K"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 619,
+        "position_uniprot": 619,
+        "position_mane": 619,
         "aa": "E",
         "plddt": 81.88,
         "relative_sasa": 0.5257,
@@ -2899,7 +3256,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 619
       },
       "frequency": {
         "af_total": 0.0,
@@ -2915,7 +3273,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     },
     {
@@ -2936,9 +3296,13 @@
         "position": 5,
         "mt": "R"
       },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
       "structure_available": true,
       "structure": {
-        "position": 5,
+        "position_uniprot": 5,
+        "position_mane": 5,
         "aa": "G",
         "plddt": 50.16,
         "relative_sasa": 0.8943,
@@ -2961,7 +3325,8 @@
         "is_stub": false,
         "backend": "hf-esm2_t36_3B_UR50D",
         "model_version": "facebook/esm2_t36_3B_UR50D",
-        "source": "kaggle-t4-pass"
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 5
       },
       "frequency": {
         "af_total": 0.000867999,
@@ -2977,7 +3342,9 @@
           "sas": 0.0
         },
         "found": true,
-        "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)"
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)"
       }
     }
   ]

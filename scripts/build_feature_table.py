@@ -3,12 +3,16 @@
 
 Pipeline per variant: parse (variant-ingest grammar) -> gene (panel) ->
 protein position (p. notation; ClinVar TSV join for CV entries) ->
-  esm score        (stub backend offline, ALWAYS labeled is_stub;
-                    real pass runs on Kaggle via scripts/kaggle/esm2_pass.py)
-  structure feats  (AlphaFold PDB: pLDDT, relative SASA, 3D hotspot,
-                    leave-one-out; absent structure -> honest null)
-  splice class     (coordinate rules; always computable)
-  frequency        (source-driven; offline -> honest absent note)
+  coordinate truth  (MANE p. position -> UniProt/structure numbering via
+                     numbering_map + cgen_core.seqmap; residue identity
+                     VERIFIED — mismatches are flagged, never guessed)
+  esm score         (real Kaggle-pass scores preferred, stub ALWAYS labeled;
+                     scored on the structure/UniProt sequence numbering)
+  structure feats   (AFDB PDB, or experimental PDB fragment fallback for genes
+                     beyond the AFDB cutoff; pLDDT only for predicted models —
+                     fragments surface b_factor + resolution instead)
+  splice class      (coordinate rules; always computable)
+  frequency         (source-driven; offline -> honest absent note)
 
 Gate (offline-honest):
   FAIL if any variant fails parse/splice classification;
@@ -40,6 +44,7 @@ os.environ.setdefault("CGX_OFFLINE", "1")
 
 from cgen_core.caching import DiskCache  # noqa: E402
 from cgen_core.config import Settings  # noqa: E402
+from cgen_core.seqmap import map_position_segmented  # noqa: E402
 from esm_scorer.scoring import (  # noqa: E402
     DeterministicStubBackend,
     ScoreCache,
@@ -48,32 +53,21 @@ from esm_scorer.scoring import (  # noqa: E402
 )
 from splice_scorer.rules import UnparseablePosition, classify_splice_position  # noqa: E402
 from structure_mapper.features import hotspot_score, plddt_map, relative_sasa  # noqa: E402
+from structure_mapper.fragments import (  # noqa: E402
+    covering_entry,
+    load_fragment,
+    position_metadata,
+)
 from structure_mapper.hotspots import build_gene_corpora  # noqa: E402
 from structure_mapper.pdb import parse_pdb_file  # noqa: E402
 from variant_ingest.parser import parse_hgvs  # noqa: E402
 
 _MISS = re.compile(r"p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$")
 AA3_TO_1 = {
-    "Ala": "A",
-    "Arg": "R",
-    "Asn": "N",
-    "Asp": "D",
-    "Cys": "C",
-    "Gln": "Q",
-    "Glu": "E",
-    "Gly": "G",
-    "His": "H",
-    "Ile": "I",
-    "Leu": "L",
-    "Lys": "K",
-    "Met": "M",
-    "Phe": "F",
-    "Pro": "P",
-    "Ser": "S",
-    "Thr": "T",
-    "Trp": "W",
-    "Tyr": "Y",
-    "Val": "V",
+    "Ala": "A", "Arg": "R", "Asn": "N", "Asp": "D", "Cys": "C", "Gln": "Q",
+    "Glu": "E", "Gly": "G", "His": "H", "Ile": "I", "Leu": "L", "Lys": "K",
+    "Met": "M", "Phe": "F", "Pro": "P", "Ser": "S", "Thr": "T", "Trp": "W",
+    "Tyr": "Y", "Val": "V",
 }
 
 
@@ -119,6 +113,73 @@ def clinvar_protein_join(tsv_path: Path) -> dict[str, str | None]:
     return out
 
 
+class StructureSource:
+    """AFDB-first structure resolution with experimental-fragment fallback."""
+
+    def __init__(self, settings: Settings):
+        self.afdb_dir = REPO_ROOT / settings.afdb_dir
+        self.fragments_dir = REPO_ROOT / "data" / "pdb_fragments"
+        self.uniprot_seq: dict[str, str] = {}
+        self.mane_seq: dict[str, str] = {}
+        self.numbering: dict = {}
+        seq_path = REPO_ROOT / "data/gene_panel/uniprot_sequences.json"
+        mane_path = REPO_ROOT / "data/gene_panel/mane_sequences.json"
+        num_path = REPO_ROOT / "data/gene_panel/numbering_map.json"
+        if seq_path.exists():
+            self.uniprot_seq = json.loads(seq_path.read_text(encoding="utf-8"))
+        if mane_path.exists():
+            self.mane_seq = json.loads(mane_path.read_text(encoding="utf-8"))
+        if num_path.exists():
+            self.numbering = json.loads(num_path.read_text(encoding="utf-8")).get("rows", {})
+
+    def load(self, gene: str, acc: str | None):
+        """(structure, experimental_meta | None) or (None, None)."""
+        if acc:
+            pdb_path = self.afdb_dir / f"{gene}_{acc}.pdb"
+            if pdb_path.exists():
+                return parse_pdb_file(pdb_path, gene=gene, uniprot=acc), None
+        return None, None
+
+    def load_fragment_for(self, gene: str, acc: str | None, position: int):
+        choice = covering_entry(self.fragments_dir, gene, position)
+        if choice is None:
+            return None, None
+        try:
+            st = load_fragment(self.fragments_dir, gene, acc or "", choice)
+        except FileNotFoundError:
+            return None, None
+        meta = position_metadata(choice.pdb_id, choice.entry, position)
+        return st, meta
+
+    def resolve_position(self, gene: str, uniprot_pos_to_check: int, wt: str, st) -> tuple[int | None, dict]:
+        """Verify (position, wt) on the structure sequence; rescue if shifted.
+
+        Returns (resolved_position, provenance). provenance carries either
+        direct verification or the seqmap rescue (offset, identity, anchors).
+        """
+        seq = st.sequence()
+        aa_map = dict(zip(st.ca_resid, st.ca_aa))
+        if uniprot_pos_to_check in aa_map and aa_map[uniprot_pos_to_check] == wt:
+            return uniprot_pos_to_check, {"verified": "direct"}
+        # numbering rescue: MANE protein position -> this sequence's numbering
+        mane = self.mane_seq.get(gene)
+        if not mane:
+            return None, {"verified": "failed", "reason": "no MANE sequence cached"}
+        rep = map_position_segmented(seq, mane, uniprot_pos_to_check)
+        if rep.mapped_position and seq[rep.mapped_position - 1] == wt:
+            return rep.mapped_position, {
+                "verified": "seqmap_rescue",
+                "offset": rep.offset,
+                "identity": rep.identity,
+                "anchors": rep.anchors,
+            }
+        return None, {
+            "verified": "failed",
+            "reason": rep.reason or "rescued position residue mismatch",
+            "attempted_offset": rep.offset,
+        }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--golden", default="eval/golden_sets/golden50.json")
@@ -132,30 +193,39 @@ def main() -> int:
         REPO_ROOT / settings.clinvar_dir / "clinvar_panel_variants.tsv"
     )
     afdb_dir = REPO_ROOT / settings.afdb_dir
+    enrichment = json.loads(
+        (REPO_ROOT / settings.enrichment_path).read_text(encoding="utf-8")
+    )
+    acc_by_gene = {
+        g: (rec or {}).get("uniprot") for g, rec in enrichment.get("genes", {}).items()
+    }
+    src = StructureSource(settings)
     structures: dict[str, object] = {}
+    frag_meta_by_gene: dict[str, dict] = {}
     for pdb in sorted(afdb_dir.glob("*.pdb")):
         gene = pdb.name.split("_")[0]
         structures[gene] = parse_pdb_file(
             pdb, gene=gene, uniprot=pdb.name.split("_")[1].removesuffix(".pdb")
         )
 
-    # enrichment for gene->uniprot is implied by file names; stub backend + caches
     stub = DeterministicStubBackend()
     esm_cache = ScoreCache(DiskCache(REPO_ROOT / settings.cache_root, "esm-scores"))
 
-    # Real ESM scores imported from the Kaggle pass (is_stub=False entries),
-    # indexed by (protein, position, wt, mt). Preferred over the stub; the
-    # two NEVER mix in one row.
+    # Real ESM scores from the Kaggle pass (is_stub=False), keyed by
+    # (protein, position, wt, mt) in UniProt/structure numbering.
     real_esm: dict[tuple, dict] = {}
-    cache_dir = REPO_ROOT / settings.cache_root / "esm-scores"
-    for cf in cache_dir.glob("*.json"):
-        try:
-            payload = json.loads(cf.read_text(encoding="utf-8"))
-            val = payload.get("value") or {}
+    for jsonl in sorted((REPO_ROOT / "eval/exports").glob("esm2_scores*.jsonl")):
+        for line in jsonl.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                val = json.loads(line)
+            except json.JSONDecodeError:
+                continue
             if val.get("is_stub") is False and val.get("llr") is not None:
-                real_esm[(val["protein"], val["position"], val["wt"], val["mt"])] = val
-        except Exception:  # noqa: BLE001 - one corrupt file never breaks the table
-            continue
+                real_esm[
+                    (val["protein"], val["position"], val["wt"], val["mt"])
+                ] = val
 
     # Real gnomAD frequencies from the golden frequency report (if present)
     freq_report_path = REPO_ROOT / "eval/reports/golden_frequencies.json"
@@ -173,9 +243,11 @@ def main() -> int:
         "esm_real_scored": 0,
         "frequency_annotated": 0,
         "structure_features": 0,
+        "structure_features_fragment": 0,
         "hotspot_scored": 0,
         "structure_unavailable": 0,
         "position_or_residue_mismatch": 0,
+        "coordinate_rescues": 0,
     }
 
     for v in golden["variants"]:
@@ -213,50 +285,93 @@ def main() -> int:
         if not protein and v["id"].startswith("CV-"):
             protein = protein_join.get(v["id"].replace("CV-", ""))
         p = parse_protein_change(protein)
-        row["protein_change"] = (
-            p if p["missense"] else {"missense": False, "reason": p.get("reason")}
-        )
+        row["protein_change"] = p if p["missense"] else {"missense": False, "reason": p.get("reason")}
         if p["missense"]:
             coverage["missense_resolved"] += 1
 
         gene = row["gene"]
+        acc = acc_by_gene.get(gene)
         st = structures.get(gene)
+        experimental_meta = None
+        if st is None and p["missense"]:
+            # AFDB cutoff fallback: experimental fragment covering the position
+            st, experimental_meta = src.load_fragment_for(gene, acc, p["position"])
+            if st is not None:
+                frag_meta_by_gene[gene] = experimental_meta
         if st is None:
             row["structure_available"] = False
             coverage["structure_unavailable"] += 1
+            if p["missense"] and acc is None:
+                row["structure_note"] = "no uniprot accession for gene"
 
-        # 4) structure features (any variant with a resolved position)
+        # 4) structure features with coordinate truth (residue VERIFIED)
         if p["missense"] and st is not None:
-            pos = p["position"]
-            if pos in st.ca_resid:
-                plddt = plddt_map(st)
-                rel = relative_sasa(st)
-                corpus = corpora.get(gene, {})
+            claimed_pos, wt_aa = p["position"], p["wt"]
+            resolved, provenance = src.resolve_position(gene, claimed_pos, wt_aa, st)
+            row["coordinate_provenance"] = provenance
+            if provenance.get("verified") == "seqmap_rescue":
+                coverage["coordinate_rescues"] += 1
+            if resolved is None:
                 row["structure_available"] = True
-                row["structure"] = {
-                    "position": pos,
-                    "aa": dict(zip(st.ca_resid, st.ca_aa))[pos],
-                    "plddt": plddt[pos],
-                    "relative_sasa": rel.get(pos),
-                    "hotspot": hotspot_score(
-                        st, pos, corpus.get("pathogenic", []), corpus.get("benign", [])
-                    ),
-                }
-                coverage["structure_features"] += 1
-                if row["structure"]["hotspot"]:
-                    coverage["hotspot_scored"] += 1
-            else:
-                row["structure_available"] = True
-                row["structure_position_in_model"] = False
-                coverage["position_or_residue_mismatch"] += 1
                 row["position_or_residue_mismatch"] = True
+                row["mismatch_detail"] = {
+                    "claimed_position_mane": claimed_pos,
+                    "claimed_wt": wt_aa,
+                    "reason": provenance.get("reason"),
+                }
+                coverage["position_or_residue_mismatch"] += 1
+            else:
+                aa_map = dict(zip(st.ca_resid, st.ca_aa))
+                if resolved not in aa_map:
+                    row["structure_available"] = True
+                    row["structure_position_in_model"] = False
+                    coverage["position_or_residue_mismatch"] += 1
+                    row["position_or_residue_mismatch"] = True
+                else:
+                    plddt = plddt_map(st)
+                    rel = relative_sasa(st)
+                    corpus = corpora.get(gene, {})
+                    sfeat = {
+                        "position_uniprot": resolved,
+                        "position_mane": claimed_pos,
+                        "aa": aa_map[resolved],
+                        "plddt": None if experimental_meta else plddt[resolved],
+                        "relative_sasa": rel.get(resolved),
+                        "hotspot": hotspot_score(
+                            st, resolved, corpus.get("pathogenic", []), corpus.get("benign", [])
+                        ),
+                    }
+                    if experimental_meta:
+                        sfeat["b_factor"] = plddt[resolved]
+                        sfeat["experimental"] = experimental_meta
+                    row["structure_available"] = True
+                    row["structure"] = sfeat
+                    coverage["structure_features"] += 1
+                    if experimental_meta:
+                        coverage["structure_features_fragment"] += 1
+                    if row["structure"]["hotspot"]:
+                        coverage["hotspot_scored"] += 1
         elif st is not None:
             row["structure_available"] = True
 
-        # 5) ESM score (missense only): real Kaggle pass first, stub labeled second
+        # 5) ESM score (missense only): real Kaggle pass first, stub labeled
         if p["missense"]:
-            seq = st.sequence() if st is not None else None
-            real = real_esm.get((f"{gene}|real", p["position"], p["wt"], p["mt"]))
+            # ESM positions are indexed on a FULL-LENGTH sequence; fragments
+            # (43-178 style) must never be used as the scoring sequence.
+            if st is not None and experimental_meta is None:
+                seq = st.sequence()
+            else:
+                seq = src.uniprot_seq.get(acc or "") or (
+                    st.sequence() if st is not None else None
+                )
+            # positions for scoring live in the sequence's own numbering
+            if st is not None and row.get("coordinate_provenance", {}).get("verified") in (
+                "direct", "seqmap_rescue"
+            ):
+                score_pos = row["structure"]["position_uniprot"]
+            else:
+                score_pos = p["position"]
+            real = real_esm.get((f"{gene}|real", score_pos, p["wt"], p["mt"]))
             if real is not None:
                 row["esm"] = {
                     "llr": real["llr"],
@@ -264,6 +379,7 @@ def main() -> int:
                     "backend": real["backend"],
                     "model_version": real["model_version"],
                     "source": "kaggle-t4-pass",
+                    "position_uniprot": score_pos,
                 }
                 coverage["esm_real_scored"] += 1
             elif seq:
@@ -271,7 +387,7 @@ def main() -> int:
                     rec = score_variant(
                         stub,
                         seq,
-                        p["position"],
+                        score_pos,
                         p["wt"],
                         p["mt"],
                         protein=f"{gene}|stub",
@@ -282,18 +398,21 @@ def main() -> int:
                         "is_stub": rec["is_stub"],
                         "backend": rec["backend"],
                         "model_version": rec["model_version"],
+                        "position_uniprot": score_pos,
                     }
                     coverage["esm_stub_scored"] += 1
                     if rec["is_stub"] is not True:  # leakage guard
                         failures += 1
                 except ValidationError as exc:
                     row["esm"] = {"error": str(exc), "is_stub": None}
-                    if st is not None:
-                        # sequence present but position/wt mismatch = honest signal
-                        coverage["position_or_residue_mismatch"] += 1
-                        row["position_or_residue_mismatch"] = True
+                    row["position_or_residue_mismatch"] = True
+                    coverage["position_or_residue_mismatch"] += 1
             else:
-                row["esm"] = {"error": "no sequence and no real pass", "is_stub": None}
+                row["esm"] = {
+                    "error": "no sequence available (structure absent and no "
+                    "uniprot sequence cached); awaiting next ESM pass",
+                    "is_stub": None,
+                }
 
         # 6) frequency: real gnomAD slice if fetched; honest absent otherwise
         g = freq_by_id.get(v["id"], {})
@@ -305,7 +424,9 @@ def main() -> int:
                 "grpmax": g.get("grpmax"),
                 "af_pop": g.get("af_pop") or {},
                 "found": g.get("found"),
-                "source": "gnomad v4.1 exomes (GCS slice, see golden_frequencies.json)",
+                "genomes": g.get("genomes"),
+                "joint_af": g.get("joint_af"),
+                "source": g.get("source") or "gnomad v4.1 exomes (GCS slice)",
             }
             if g.get("found"):
                 coverage["frequency_annotated"] += 1
@@ -322,17 +443,26 @@ def main() -> int:
         "n_variants": len(rows),
         "coverage": coverage,
         "structures_available": sorted(structures),
+        "fragment_genes": sorted(frag_meta_by_gene),
         "corpora_genes": sorted(g for g, c in corpora.items() if c["pathogenic"] and c["benign"]),
-        "esm_stub_policy": "stub LLRs are plumbing-verification only; real "
-        "Kaggle-pass scores (is_stub=false) are preferred when present and are "
-        "NEVER mixed with stub rows in a single row",
+        "esm_stub_policy": (
+            "stub LLRs are plumbing-verification only; real Kaggle-pass scores "
+            "(is_stub=false) are preferred when present and are NEVER mixed "
+            "with stub rows in a single row"
+        ),
+        "coordinate_policy": (
+            "every missense position is residue-verified on the actual "
+            "structure sequence; isoform offsets are resolved via "
+            "cgen_core.seqmap (segmented local mapping) with per-variant "
+            "provenance, never assumed"
+        ),
         "failures": failures,
         "beats_sota": None,
         "rows": rows,
     }
     out_path = REPO_ROOT / args.out
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"feature table: {len(rows)} variants -> {out_path}")
     print(f"  coverage: {json.dumps(coverage, indent=2)}")
     if failures:

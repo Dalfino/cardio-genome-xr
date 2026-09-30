@@ -133,3 +133,43 @@ def test_scn5a_real_case_shape():
     rep = map_position(uniprot, mane, 1192, window=25)
     if rep.mapped_position is not None:
         assert rep.mapped_position in (1192, 1193)
+
+
+class TestSegmentedMapping:
+    def test_two_indel_segments(self):
+        # ref has TWO extra residues (one at 100, one at 500): global consensus
+        # fails, but position 700 maps cleanly with local re-anchoring.
+        import random
+
+        rng = random.Random(11)
+        base = "".join(rng.choice("ACDEFGHIKLMNPQRSTVWY") for _ in range(900))
+        ref = base[:100] + "G" + base[100:500] + "P" + base[500:]
+        qry = base
+        from cgen_core.seqmap import map_position_segmented
+
+        rep = map_position_segmented(ref, qry, 700)
+        assert rep.mapped_position == 702 and rep.offset == 2
+
+    def test_position_before_first_indel(self):
+        import random
+
+        from cgen_core.seqmap import map_position_segmented
+
+        rng = random.Random(12)
+        base = "".join(rng.choice("ACDEFGHIKLMNPQRSTVWY") for _ in range(900))
+        ref = base[:100] + "G" + base[100:500] + "P" + base[500:]
+        rep = map_position_segmented(ref, base, 50)
+        assert rep.mapped_position == 50 and rep.offset == 0
+
+    def test_segmented_respects_identity(self):
+        from cgen_core.seqmap import map_position_segmented
+
+        rng = __import__("random").Random(13)
+        a = "".join(rng.choice("ACDEFGHIKLMNPQRSTVWY") for _ in range(600))
+        b = "".join(rng.choice("ACDEFGHIKLMNPQRSTVWY") for _ in range(600))
+        rep = map_position_segmented(a, b, 300)
+        # either honest failure or a locally-verified map
+        if rep.mapped_position is None:
+            assert rep.reason
+        else:
+            assert rep.identity is not None and rep.identity >= 0.9

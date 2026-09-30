@@ -173,8 +173,9 @@ def evaluate(bundle: dict) -> list[Code]:
                 Code(
                     "PM1_supporting",
                     Strength.MODERATE,
-                    f"leave-one-out 3D clustering z-score {hs:.2f} (≥ 2.0): the residue "
-                    "sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+                    f"leave-one-out 3D pathogenic-density contrast (log-ratio) {hs:.2f} "
+                    "(>= 2.0): the residue sits in a missense hotspot defined by "
+                    "pathogenic ClinVar neighbours",
                     "structure-mapper (AlphaFold coordinates, LOO hotspot)",
                     caveats=(
                         "hotspot defined against ClinVar pathogenic missense; "
