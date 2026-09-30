@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+ven/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data (rebuilt from scripts; manifests + small curated files stay tracked)
+data/clinvar/
+data/uniprot/
+data/afdb/
+data/gnomad/
+data/cache/
+*.gz
+*.zst
+
+# Secrets / env
+.env
+*.pem
+*.key
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+
+# Editors
+.idea/
+.vscode/

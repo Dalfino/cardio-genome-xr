@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    env:
+      CGX_OFFLINE: "1" # CI never touches external APIs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install -e packages/cgen-core
+          python -m pip install -r services/gene-panel/requirements.txt \
+                            -r services/variant-ingest/requirements.txt \
+                            -r requirements-dev.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: python -m pytest -q
+      - name: Golden-set eval gate (offline)
+        run: python scripts/run_eval.py --suite golden_ingest
+
+  # TODO(Phase A2): SBOM generation step (syft) + NOTICE freshness check.
