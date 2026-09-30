@@ -1,0 +1,99 @@
+{
+  "set_id": "CGX-SEED-v1",
+  "version": "1.0.0",
+  "updated": "2026-09-29",
+  "description": "Developer seed fixtures for the ingest pipeline. Hand-entered, confidence-flagged; NOT a curated clinical reference. Correctness is enforced downstream by (a) VariantValidator cross-check when online, (b) MANE transcript-to-gene consistency tests, (c) replacement/expansion by scripts/build_golden_set.py from ClinVar two-star records.",
+  "provenance": "hand curation (bootstrap session); see worklog entry 1",
+  "variants": [
+    {
+      "id": "SEED-001",
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "protein": "p.Arg403Gln",
+      "expected_gene": "MYH7",
+      "condition": "HCM",
+      "confidence": "high",
+      "note": "Classic sarcomeric HCM missense (historical numbering R403Q)."
+    },
+    {
+      "id": "SEED-002",
+      "hgvs": "NM_000256.3:c.1504C>T",
+      "protein": "p.Arg502Trp",
+      "expected_gene": "MYBPC3",
+      "condition": "HCM",
+      "confidence": "high",
+      "note": "Classic MYBPC3 missense."
+    },
+    {
+      "id": "SEED-003",
+      "hgvs": "NM_000218.3:c.1022C>T",
+      "protein": "p.Ala341Val",
+      "expected_gene": "KCNQ1",
+      "condition": "LQT1",
+      "confidence": "high",
+      "note": "Common LQT1 missense (A341V)."
+    },
+    {
+      "id": "SEED-004",
+      "hgvs": "NM_000371.4:c.425G>A",
+      "protein": "p.Val142Ile",
+      "expected_gene": "TTR",
+      "condition": "Hereditary ATTR amyloidosis",
+      "confidence": "medium",
+      "note": "Legacy alias V122I (rs76992529) - numbering includes signal peptide."
+    },
+    {
+      "id": "SEED-005",
+      "hgvs": "NM_170707.4:c.991C>T",
+      "protein": "p.Arg331Ter",
+      "expected_gene": "LMNA",
+      "condition": "LMNA-DCM",
+      "confidence": "medium",
+      "note": "Truncating LMNA, conduction-disease DCM."
+    },
+    {
+      "id": "SEED-006",
+      "hgvs": "NM_000335.5:c.3578G>A",
+      "protein": "p.Arg1193Gln",
+      "expected_gene": "SCN5A",
+      "condition": "LQT3/Brugada overlap",
+      "confidence": "medium",
+      "note": "Well-studied SCN5A missense (R1193Q)."
+    },
+    {
+      "id": "SEED-007",
+      "hgvs": "NM_000238.3:c.1882G>A",
+      "protein": "p.Gly628Ser",
+      "expected_gene": "KCNH2",
+      "condition": "LQT2",
+      "confidence": "medium",
+      "note": "Functional LQT2 pore missense (G628S)."
+    },
+    {
+      "id": "SEED-008",
+      "hgvs": "NM_000169.3:c.644A>G",
+      "protein": "p.Asn215Ser",
+      "expected_gene": "GLA",
+      "condition": "Fabry disease (cardiac variant)",
+      "confidence": "medium",
+      "note": "Late-onset cardiac Fabry variant (N215S)."
+    },
+    {
+      "id": "SEED-009",
+      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "protein": null,
+      "expected_gene": "PKP2",
+      "condition": "ARVC",
+      "confidence": "low",
+      "note": "Splice-acceptor variant class on legacy transcript NM_004572.4; MANE Select is NM_001005242.3 - c. position not yet remapped (VariantValidator remap at Phase A2). Index resolves it as gene_symbol=null by design (honest degradation, no guessing)."
+    },
+    {
+      "id": "SEED-010",
+      "hgvs": "NM_000138.5:c.3587G>A",
+      "protein": "p.Cys1196Tyr",
+      "expected_gene": "FBN1",
+      "condition": "Marfan syndrome",
+      "confidence": "low",
+      "note": "Cysteine-substitution class; exact position to verify via Validator/ClinVar."
+    }
+  ]
+}
