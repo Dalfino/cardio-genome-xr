@@ -63,14 +63,34 @@ def main() -> int:
     }
     rows_out, code_counts = [], {}
     for row in doc.get("rows", []):
+        splice_row = row.get("splice") or {}
+        structure_row = row.get("structure") or {}
+        hotspot = structure_row.get("hotspot") or {}
         bundle = {
             "gene": row.get("gene"),
             "hgvs_c": row.get("hgvs"),
             "inheritance": inheritance_by_gene.get(row.get("gene") or ""),
             "frequency": row.get("frequency") or {},
-            "splice": row.get("splice") or {},
+            # rules.evaluate() contract keys (feature-table shape translated):
+            "splice": {
+                "class": splice_row.get("splice_class"),
+                "rule_evidence": splice_row.get("rule_evidence"),
+            },
             "esm": row.get("esm") if isinstance(row.get("esm"), dict) else {},
-            "structure": row.get("structure") if isinstance(row.get("structure"), dict) else {},
+            "structure": {
+                "position_uniprot": structure_row.get("position_uniprot"),
+                "aa": structure_row.get("aa"),
+                "plddt_at_position": structure_row.get("plddt"),
+                # hotspot.score is a log-density RATIO (pathogenic vs benign
+                # KDE contrast), not a z-score — key kept for calibration
+                # compatibility, semantics documented in rules.py
+                "hotspot_z": hotspot.get("score"),
+                "hotspot_leave_one_out": (hotspot.get("corpus") or {}).get(
+                    "leave_one_out"
+                ),
+                "relative_sasa": structure_row.get("relative_sasa"),
+                "experimental": structure_row.get("experimental"),
+            },
         }
         evidence = evaluate(bundle)
         verdict = classify(evidence)

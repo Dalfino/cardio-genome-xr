@@ -151,6 +151,91 @@ def map_position(
     return report
 
 
+def map_position_segmented(
+    ref: str,
+    qry: str,
+    pos_qry: int,
+    k: int = 9,
+    search: int = 120,
+    window: int = 15,
+    min_identity: float = 0.9,
+) -> MappingReport:
+    """Map a position for multi-indel pairs (no single global offset exists).
+
+    Re-anchors LOCALLY: k-mers from qry[pos-search, pos+search] vote on an
+    offset; the winner needs >= 3 anchors and a verified +-window identity
+    check. This is what makes SCN5A-style pairs (an indel between the N-term
+    and the variant) mappable at the variant even though the whole-protein
+    consensus fails.
+    """
+    if not ref or not qry:
+        return MappingReport(None, None, None, reason="empty sequence")
+    if not (1 <= pos_qry <= len(qry)):
+        return MappingReport(None, None, None, reason="position outside query")
+    lo = max(0, pos_qry - 1 - search)
+    hi = min(len(qry) - k, pos_qry - 1 + search)
+    if hi < lo:
+        return MappingReport(None, None, None, reason="search window too small")
+    idx = _kmer_index(ref, k)
+    votes: Counter[int] = Counter()
+    n_anchors = 0
+    for j in range(lo, hi + 1):
+        km = qry[j : j + k]
+        hits = idx.get(km)
+        if hits and len(hits) == 1:
+            n_anchors += 1
+            votes[hits[0] - j] += 1
+    if not votes:
+        return MappingReport(None, None, None, reason="no local anchors")
+    offset, support = votes.most_common(1)[0]
+    if support < 3:
+        return MappingReport(
+            None,
+            offset,
+            None,
+            anchors=n_anchors,
+            consensus_support=support,
+            reason=f"local anchor support {support} < 3",
+        )
+    pos_ref = pos_qry + offset
+    if not (1 <= pos_ref <= len(ref)):
+        return MappingReport(
+            None,
+            offset,
+            None,
+            anchors=n_anchors,
+            consensus_support=support,
+            reason=f"local offset {offset:+d} lands position {pos_ref} outside reference",
+        )
+    w = min(window, pos_qry - 1, pos_ref - 1, len(qry) - pos_qry, len(ref) - pos_ref)
+    if w < 3:
+        return MappingReport(
+            None,
+            offset,
+            None,
+            anchors=n_anchors,
+            consensus_support=support,
+            reason="insufficient flanking window near a sequence terminus",
+        )
+    ident = span_identity(ref, pos_ref - w - 1, qry, pos_qry - w - 1, 2 * w + 1)
+    local_ok = ident is not None and ident >= min_identity
+    return MappingReport(
+        mapped_position=pos_ref if local_ok else None,
+        offset=offset,
+        identity=round(ident, 4) if ident is not None else None,
+        anchors=n_anchors,
+        consensus_support=support,
+        local_check={"window": 2 * w + 1, "identity": ident, "min_identity": min_identity},
+        reason=""
+        if local_ok
+        else (
+            f"local identity {ident:.2f} below {min_identity} around mapped position"
+            if ident is not None
+            else "local identity could not be computed"
+        ),
+    )
+
+
 def rescue_offset(
     ref: str,
     pos: int,

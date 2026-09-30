@@ -1,14 +1,16 @@
 {
   "suite": "golden_evidence",
-  "ts": "2026-09-30T05:13:56+0000",
+  "ts": "2026-09-30T08:46:37+0000",
   "n_variants": 50,
-  "n_with_evidence": 40,
-  "n_without_evidence": 10,
+  "n_with_evidence": 48,
+  "n_without_evidence": 2,
   "code_counts": {
+    "PM1_supporting": 40,
     "PS3_supporting": 25,
     "PM2_supporting": 13,
     "PP3": 8,
-    "BS1": 1
+    "BS1": 1,
+    "PVS1_supporting": 1
   },
   "suggestion_counts": {
     "uncertain_significance": 50
@@ -20,7 +22,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1208G>A",
       "codes": [
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -28,12 +31,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -3.40 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -3.40332,
+        "hotspot_z": 4.6564,
+        "plddt": 85.5,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "hcm"
@@ -43,7 +54,8 @@
       "gene": "MYBPC3",
       "hgvs": "NM_000256.3:c.1504C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -51,12 +63,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.45 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.26 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.445313,
+        "hotspot_z": 3.2608,
+        "plddt": 87.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "hcm"
@@ -66,7 +86,8 @@
       "gene": "KCNQ1",
       "hgvs": "NM_000218.3:c.1022C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -74,12 +95,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -8.56 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -8.563476,
+        "hotspot_z": 5.6764,
+        "plddt": 96.62,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "lqt1"
@@ -88,12 +117,23 @@
       "id": "SEED-004",
       "gene": "TTR",
       "hgvs": "NM_000371.4:c.424G>A",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.26 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -2.460937,
+        "hotspot_z": 3.262,
+        "plddt": 96.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "hereditary attr amyloidosis (cardiac)"
@@ -103,7 +143,8 @@
       "gene": "LMNA",
       "hgvs": "NM_170707.4:c.1357C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -111,12 +152,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.54 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.57 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.540039,
+        "hotspot_z": 5.5664,
+        "plddt": 96.94,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "lmna cardiolaminopathy (dcm/conduction disease)"
@@ -139,6 +188,9 @@
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
+        "esm_llr": -0.27063,
+        "hotspot_z": 1.2789,
+        "plddt": 84.0,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "lqt3/brugada overlap (contested; clinvar: benign/likely benign)"
@@ -148,7 +200,8 @@
       "gene": "KCNH2",
       "hgvs": "NM_000238.4:c.1882G>A",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -156,12 +209,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -7.24 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.71 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -7.243164,
+        "hotspot_z": 5.7111,
+        "plddt": 89.12,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "lqt2"
@@ -170,11 +231,22 @@
       "id": "SEED-008",
       "gene": "GLA",
       "hgvs": "NM_000169.3:c.644A>G",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.60 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
+        "hotspot_z": 5.5962,
+        "plddt": 98.44,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "fabry disease (cardiac variant)"
@@ -184,7 +256,8 @@
       "gene": "PKP2",
       "hgvs": "NM_004572.4:c.2146-2A>G",
       "codes": [
-        "PM2_supporting"
+        "PM2_supporting",
+        "PVS1_supporting"
       ],
       "evidence": [
         {
@@ -192,12 +265,18 @@
           "strength": "supporting",
           "rationale": "absent from queried gnomAD v4.1 exomes slice",
           "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PVS1_supporting",
+          "strength": "moderate",
+          "rationale": "canonical_acceptor position in PKP2, a gene with established loss-of-function mechanism",
+          "source": "splice-scorer (coordinate rules)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
-        "splice_ordinal": 0.0
+        "splice_ordinal": 3.0
       },
       "clinvar_reference": "arvc"
     },
@@ -250,7 +329,8 @@
       "gene": "TNNT2",
       "hgvs": "NM_001276345.2:c.862C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -258,12 +338,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -7.31 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.18 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -7.3125,
+        "hotspot_z": 3.1827,
+        "plddt": 50.44,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "likely_benign"
@@ -273,7 +361,8 @@
       "gene": "TNNI3",
       "hgvs": "NM_000363.5:c.575G>A",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -281,12 +370,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.01 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.65 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.009765,
+        "hotspot_z": 4.6482,
+        "plddt": 68.12,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -354,6 +451,8 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -4.063477,
+        "hotspot_z": 1.7511,
+        "plddt": 98.88,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -363,7 +462,8 @@
       "gene": "PTPN11",
       "hgvs": "NM_002834.5:c.836A>G",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -371,12 +471,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -8.15 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.14 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -8.146485,
+        "hotspot_z": 4.1361,
+        "plddt": 96.94,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -385,12 +493,23 @@
       "id": "CV-13329",
       "gene": "PTPN11",
       "hgvs": "NM_002834.5:c.184T>G",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.92 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": 0.879395,
+        "hotspot_z": 3.923,
+        "plddt": 94.69,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -400,7 +519,8 @@
       "gene": "PTPN11",
       "hgvs": "NM_002834.5:c.1403C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -408,12 +528,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -7.18 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.72 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -7.181397,
+        "hotspot_z": 2.7226,
+        "plddt": 98.56,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -423,7 +551,8 @@
       "gene": "PTPN11",
       "hgvs": "NM_002834.5:c.188A>G",
       "codes": [
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -431,12 +560,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -3.88 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.42 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -3.880371,
+        "hotspot_z": 4.4152,
+        "plddt": 95.25,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -447,7 +584,8 @@
       "hgvs": "NM_002834.5:c.1381G>A",
       "codes": [
         "PM2_supporting",
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -461,12 +599,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -8.81 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.23 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -8.812989,
+        "hotspot_z": 3.2336,
+        "plddt": 97.31,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -477,7 +623,8 @@
       "hgvs": "NM_002834.5:c.1391G>C",
       "codes": [
         "PM2_supporting",
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -491,12 +638,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -10.15 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.77 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -10.147949,
+        "hotspot_z": 2.7724,
+        "plddt": 97.38,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -506,7 +661,8 @@
       "gene": "PTPN11",
       "hgvs": "NM_002834.5:c.1529A>C",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -514,12 +670,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -10.97 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.54 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -10.969238,
+        "hotspot_z": 2.5397,
+        "plddt": 97.31,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -528,12 +692,23 @@
       "id": "CV-135112",
       "gene": "PTPN11",
       "hgvs": "NM_002834.5:c.53A>G",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.33 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -1.360352,
+        "hotspot_z": 3.3311,
+        "plddt": 96.62,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "benign"
@@ -543,7 +718,8 @@
       "gene": "FBN1",
       "hgvs": "NM_000138.5:c.199T>C",
       "codes": [
-        "PM2_supporting"
+        "PM2_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -551,11 +727,18 @@
           "strength": "supporting",
           "rationale": "absent from queried gnomAD v4.1 exomes slice",
           "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.17 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
+        "hotspot_z": 3.1722,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "likely_pathogenic"
@@ -592,7 +775,8 @@
       "hgvs": "NM_002880.4:c.770C>T",
       "codes": [
         "PM2_supporting",
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -606,12 +790,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -13.99 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.48 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -13.988281,
+        "hotspot_z": 4.4806,
+        "plddt": 70.38,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -622,7 +814,8 @@
       "hgvs": "NM_002880.4:c.781C>T",
       "codes": [
         "PM2_supporting",
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -636,12 +829,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -10.45 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.82 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -10.446289,
+        "hotspot_z": 4.8234,
+        "plddt": 72.31,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -652,7 +853,8 @@
       "hgvs": "NM_002880.4:c.1837C>G",
       "codes": [
         "PM2_supporting",
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -666,12 +868,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -5.78 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.02 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -5.782227,
+        "hotspot_z": 4.0233,
+        "plddt": 69.06,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -681,7 +891,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1208G>A",
       "codes": [
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -689,12 +900,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -3.40 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -3.40332,
+        "hotspot_z": 4.6564,
+        "plddt": 85.5,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -703,12 +922,23 @@
       "id": "CV-14089",
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1357C>T",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.31 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -2.735352,
+        "hotspot_z": 4.3119,
+        "plddt": 80.31,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -718,7 +948,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1750G>C",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -726,12 +957,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -6.89 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.11 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -6.892578,
+        "hotspot_z": 5.1078,
+        "plddt": 80.06,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -741,7 +980,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2845G>A",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -749,12 +989,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -10.56 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.51 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -10.561279,
+        "hotspot_z": 3.5071,
+        "plddt": 80.5,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "likely_pathogenic"
@@ -764,7 +1012,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2167C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -772,12 +1021,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -7.61 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.91 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -7.613281,
+        "hotspot_z": 4.9098,
+        "plddt": 87.38,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -787,7 +1044,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2722C>G",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -795,12 +1053,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.83 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.16 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.827148,
+        "hotspot_z": 4.158,
+        "plddt": 77.94,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -810,7 +1076,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2221G>C",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -818,12 +1085,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.77 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.47 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.773438,
+        "hotspot_z": 5.4735,
+        "plddt": 85.0,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -833,7 +1108,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1207C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -841,12 +1117,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -7.41 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -7.40625,
+        "hotspot_z": 4.6564,
+        "plddt": 85.5,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -856,7 +1140,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2155C>T",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -864,12 +1149,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -11.16 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.48 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -11.164063,
+        "hotspot_z": 5.479,
+        "plddt": 85.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -880,7 +1173,8 @@
       "hgvs": "NM_000257.4:c.2146G>A",
       "codes": [
         "PM2_supporting",
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -894,12 +1188,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -4.78 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.43 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -4.776367,
+        "hotspot_z": 5.4329,
+        "plddt": 83.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -910,7 +1212,8 @@
       "hgvs": "NM_000257.4:c.2156G>A",
       "codes": [
         "PM2_supporting",
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -924,12 +1227,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.20 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.48 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.20166,
+        "hotspot_z": 5.479,
+        "plddt": 85.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -939,7 +1250,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1594T>C",
       "codes": [
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -947,12 +1259,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -5.00 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.44 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -4.998047,
+        "hotspot_z": 5.4449,
+        "plddt": 86.19,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -976,6 +1296,8 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -10.621094,
+        "hotspot_z": 1.3341,
+        "plddt": 64.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "likely_pathogenic"
@@ -985,7 +1307,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2609G>A",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -993,12 +1316,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -9.18 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.78 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.176758,
+        "hotspot_z": 4.7796,
+        "plddt": 79.12,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -1007,12 +1338,23 @@
       "id": "CV-14122",
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1322C>T",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.52 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -2.185547,
+        "hotspot_z": 5.5212,
+        "plddt": 91.0,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "benign"
@@ -1022,7 +1364,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.2717A>G",
       "codes": [
-        "PP3"
+        "PP3",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -1030,12 +1373,20 @@
           "strength": "supporting",
           "rationale": "ESM-2 3B LLR -4.38 indicates moderate depletion",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.78 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -4.375,
+        "hotspot_z": 4.7755,
+        "plddt": 74.75,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -1044,12 +1395,23 @@
       "id": "CV-14129",
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.1357C>A",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.31 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -0.24707,
+        "hotspot_z": 4.3119,
+        "plddt": 80.31,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -1059,7 +1421,8 @@
       "gene": "MYH7",
       "hgvs": "NM_000257.4:c.3158G>A",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -1067,12 +1430,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -12.24 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.49 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -12.23584,
+        "hotspot_z": 4.4883,
+        "plddt": 66.38,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "pathogenic"
@@ -1082,7 +1453,8 @@
       "gene": "MYBPC3",
       "hgvs": "NM_000256.3:c.1855G>A",
       "codes": [
-        "PS3_supporting"
+        "PS3_supporting",
+        "PM1_supporting"
       ],
       "evidence": [
         {
@@ -1090,12 +1462,20 @@
           "strength": "moderate",
           "rationale": "ESM-2 3B masked-marginal LLR -6.19 (\u2264 -6.0; strong depletion)",
           "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.37 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -6.194702,
+        "hotspot_z": 4.3657,
+        "plddt": 81.88,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "likely_benign"
@@ -1104,12 +1484,23 @@
       "id": "CV-161305",
       "gene": "MYBPC3",
       "hgvs": "NM_000256.3:c.13G>C",
-      "codes": [],
-      "evidence": [],
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.83 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
       "suggestion": "uncertain_significance",
       "conflicts": [],
       "features_used": {
         "esm_llr": -1.729492,
+        "hotspot_z": 2.832,
+        "plddt": 50.16,
         "splice_ordinal": 0.0
       },
       "clinvar_reference": "benign"
