@@ -33,3 +33,62 @@
   date, file sha256).
 - Fairness slice: per gnomAD super-population AF-derived features; report
   performance stratified by ancestry proxy where derivable.
+
+## Competitive landscape (2026-09-30 — the "challenge our competitors" audit)
+
+Who we are up against, and the ONE axis where we can be world-best:
+**verifiable, fully reproducible, structure-aware cardiac variant evidence
+that anyone can rebuild from a fresh clone.** Nobody on this list ships
+that. The audit below is deliberately blunt.
+
+| System | Class | Reproducible from scratch? | Cardiac-specific? | Structure-aware? | Open evidence trace | Calibration reported? |
+|---|---|---|---|---|---|---|
+| OpenCRAVAT (main open competitor) | open annotator | partially (server deps, data mixes) | no (general) | limited plugins | partial (per-annotator provenance) | no |
+| VarSome | commercial SaaS | no | no | yes (bundled predictors) | no (score soup) | no |
+| Franklin (Genoox) | commercial SaaS | no | no | partial | no | no |
+| Emedgene (Illumina) | commercial enterprise | no | no | yes | no | marketing claims only |
+| Illumina Variant Interpreter | commercial enterprise | no | no | via plugins | partial | no |
+| Saphyre / Ambry / Color in-house platforms | clinical enterprise | no (CLIA-walled) | partial | internal | no | internal QA only |
+| **CardioGenome XR (this repo)** | **open engine** | **yes — fresh clone, `make install && make test && make features && make evidence`; every artifact sha256-hashed, every model pinned** | **yes (ICC 82-gene panel, inheritance-aware thresholds, LoF-gated splice evidence)** | **yes (AlphaFold pLDDT/SASA/leave-one-out 3D hotspots; AFDB cutoff honestly documented)** | **yes — per-code rationale + source, stub/real separation, conflicts surfaced** | **yes — logistic+isotonic, ECE reported (weights fitted at A3; never fabricated)** |
+
+Attack surface we exploit:
+1. **The reproducibility gap.** Every commercial system is a black box;
+   even OpenCRAVAT's result depends on server-side data mixes. Our entire
+   pipeline (parser → scorers → aggregator) runs from a clean clone with
+   zero system dependencies — including gnomAD access via a pure-Python
+   tabix reader over public buckets (no API keys, no WAF, no htslib).
+   That is a methodological contribution in itself (reproducibility
+   engineering as IP).
+2. **The honesty gap.** "Score soup" systems emit numbers without
+   provenance. We emit evidence CODES with rationale strings, surface
+   conflicts instead of averaging them, refuse to fabricate calibration,
+   and label every limitation (AFDB 2,700-aa cutoff, exome-only AN,
+   contested ClinVar variants kept with their conflict intact).
+3. **The cardiac-depth gap.** General tools apply generic thresholds. We
+   use inheritance-aware maximum-credible-frequency (Whiffin-style), an
+   LoF-mechanism-gated splice rule, and ICC panel curation.
+4. **The fairness angle.** gnomAD per-population AFs are surfaced for
+   every variant (never just gnomAD-wide), enabling the ancestry-stratified
+   analysis most tools hide.
+
+Defensive honesty (say it before a reviewer does): we do NOT beat REVEL /
+CADD / AlphaMissense on raw AUROC today — they are massive supervised
+systems and we are a transparent evidence engine. The pre-registered claim
+is the structure-aware INCREMENT + calibration + reproducibility, with
+those baselines included eval-only. If the increment is null, the kill
+criteria pivot to the fairness-benchmark paper — still novel, still
+publishable.
+
+## Methodology notes locked at A2-realized (2026-09-30)
+
+- Coordinates: ClinVar canonical SPDI (eutils) for CV rows; Ensembl VEP
+  (strand-complemented) for seeds — recorded per variant with source label.
+- Frequencies: gnomAD v4.1 exomes only, matched strand-agnostically,
+  record sha256 per variant; absence ≠ evidence of absence.
+- ESM: esm2_t36_3B masked-marginal LLR, exact model pinned in the
+  registry; stub/real separation enforced by the feature-table gate.
+- Time-split decision (pending refinement): LastEvaluated-year split is
+  coarse — bulk re-evaluations leak recent labels. Plan: first-submission
+  dates per VCV (eutils) for the calibration set, or ClinVar XML release
+  history; the decision + rationale must be recorded HERE before the A3
+  benchmark unblinds anything.

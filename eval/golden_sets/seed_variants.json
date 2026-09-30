@@ -1,9 +1,9 @@
 {
   "set_id": "CGX-SEED-v1",
-  "version": "1.0.0",
-  "updated": "2026-09-29",
-  "description": "Developer seed fixtures for the ingest pipeline. Hand-entered, confidence-flagged; NOT a curated clinical reference. Correctness is enforced downstream by (a) VariantValidator cross-check when online, (b) MANE transcript-to-gene consistency tests, (c) replacement/expansion by scripts/build_golden_set.py from ClinVar two-star records.",
-  "provenance": "hand curation (bootstrap session); see worklog entry 1",
+  "version": "1.1.0",
+  "updated": "2026-09-30",
+  "description": "Developer seed fixtures for the ingest pipeline. Hand-entered, confidence-flagged; NOT a curated clinical reference. Correctness is enforced downstream by (a) VEP/ClinVar cross-check when online, (b) MANE transcript-to-gene consistency tests, (c) replacement/expansion by scripts/build_golden_set.py from ClinVar two-star records. v1.1.0: five seeds repaired after the 2026-09-30 VEP/ClinVar verification pass (see notes).",
+  "provenance": "hand curation (bootstrap session) + 2026-09-30 verification pass (Ensembl VEP + ClinVar eutils esummary); see worklog",
   "variants": [
     {
       "id": "SEED-001",
@@ -34,39 +34,39 @@
     },
     {
       "id": "SEED-004",
-      "hgvs": "NM_000371.4:c.425G>A",
+      "hgvs": "NM_000371.4:c.424G>A",
       "protein": "p.Val142Ile",
       "expected_gene": "TTR",
-      "condition": "Hereditary ATTR amyloidosis",
-      "confidence": "medium",
-      "note": "Legacy alias V122I (rs76992529) - numbering includes signal peptide."
+      "condition": "Hereditary ATTR amyloidosis (cardiac)",
+      "confidence": "high",
+      "note": "REPAIRED 2026-09-30: c.425G>A was an off-by-one (transcript ref at c.425 is not G). Correct form c.424G>A verified by Ensembl VEP (codons Gtc/Atc, p.142) and ClinVar VCV0000013426 (Pathogenic/Likely pathogenic). Legacy alias V142I (rs76992529), numbering includes signal peptide."
     },
     {
       "id": "SEED-005",
-      "hgvs": "NM_170707.4:c.991C>T",
-      "protein": "p.Arg331Ter",
+      "hgvs": "NM_170707.4:c.1357C>T",
+      "protein": "p.Arg453Trp",
       "expected_gene": "LMNA",
-      "condition": "LMNA-DCM",
-      "confidence": "medium",
-      "note": "Truncating LMNA, conduction-disease DCM."
+      "condition": "LMNA cardiolaminopathy (DCM/conduction disease)",
+      "confidence": "high",
+      "note": "REPLACED 2026-09-30: prior entry c.991C>T was labeled p.Arg331Ter, but on NM_170707.4 codon 331 is CGG, so c.991C>T is p.Arg331Trp (ClinVar VCV000245682, conflicting classifications) - not the intended truncating anchor. Replaced with the classic LMNA cardiolaminopathy missense p.Arg453Trp (ClinVar VCV000014478, Pathogenic/Likely pathogenic, multiple submitters no conflicts)."
     },
     {
       "id": "SEED-006",
-      "hgvs": "NM_000335.5:c.3578G>A",
-      "protein": "p.Arg1193Gln",
+      "hgvs": "NM_000335.5:c.3575G>A",
+      "protein": "p.Arg1192Gln",
       "expected_gene": "SCN5A",
-      "condition": "LQT3/Brugada overlap",
+      "condition": "LQT3/Brugada overlap (contested; ClinVar: Benign/Likely benign)",
       "confidence": "medium",
-      "note": "Well-studied SCN5A missense (R1193Q)."
+      "note": "REPAIRED 2026-09-30: literature alias R1193Q uses alternate numbering; on NM_000335.5 the variant is p.Arg1192Gln (ClinVar VCV000009392, Benign/Likely benign - a famous contested founder variant). Kept deliberately as the contested/benign-anchor exemplar; classification tension is part of its teaching value."
     },
     {
       "id": "SEED-007",
-      "hgvs": "NM_000238.3:c.1882G>A",
+      "hgvs": "NM_000238.4:c.1882G>A",
       "protein": "p.Gly628Ser",
       "expected_gene": "KCNH2",
       "condition": "LQT2",
-      "confidence": "medium",
-      "note": "Functional LQT2 pore missense (G628S)."
+      "confidence": "high",
+      "note": "REPAIRED 2026-09-30: transcript version bumped from retired NM_000238.3 to current MANE NM_000238.4 (ClinVar VCV000014427, Pathogenic/Likely pathogenic). c. position unchanged. Functional LQT2 pore missense (G628S)."
     },
     {
       "id": "SEED-008",
@@ -84,16 +84,16 @@
       "expected_gene": "PKP2",
       "condition": "ARVC",
       "confidence": "low",
-      "note": "Splice-acceptor variant class on legacy transcript NM_004572.4; MANE Select is NM_001005242.3 - c. position not yet remapped (VariantValidator remap at Phase A2). Index resolves it as gene_symbol=null by design (honest degradation, no guessing)."
+      "note": "Splice-acceptor variant class on legacy transcript NM_004572.4; MANE Select is NM_001005242.3. VEP resolves it (2026-09-30): chr12:32802558 A/G (minus strand), most_severe_consequence=splice_acceptor_variant - genomic truth is pinned; the MANE c.-position remap remains a Phase A3 transcript-map task. Index resolves it as gene_symbol=null by design (honest degradation, no guessing)."
     },
     {
       "id": "SEED-010",
-      "hgvs": "NM_000138.5:c.3587G>A",
-      "protein": "p.Cys1196Tyr",
+      "hgvs": "NM_000138.5:c.5966G>T",
+      "protein": "p.Cys1989Phe",
       "expected_gene": "FBN1",
       "condition": "Marfan syndrome",
-      "confidence": "low",
-      "note": "Cysteine-substitution class; exact position to verify via Validator/ClinVar."
+      "confidence": "high",
+      "note": "REPLACED 2026-09-30: prior entry c.3587G>A was labeled p.Cys1196Tyr, but codon 1196 on NM_000138.5 encodes Val (the existing variant there is V1196I, VCV0001172320, conflicting) - the labeled variant does not exist in this numbering. Replaced with a canonical expert-panel-reviewed cysteine-substitution missense p.Cys1989Phe (ClinVar VCV000638559, Pathogenic)."
     }
   ]
 }

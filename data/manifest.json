@@ -1,13 +1,88 @@
 {
-  "file_count": 9,
+  "datasets": {
+    "gnomad_v4_1_exomes_slices": {
+      "bucket_base": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/exomes",
+      "description": "golden-set gnomAD v4.1 exome frequency slices (GCS public bucket)",
+      "outputs": {
+        "data/gnomad/frequency_panel.tsv": "59ed5ca2904c8170b9f6487ada959fefcf5af31b268ea0456fb06b5da3ad334f",
+        "eval/reports/golden_frequencies.json": "0d6fccac9474a8aa3a02fe1271ef86372bd8e141d63bff7de898048695deed5e"
+      },
+      "retrieved": "2026-09-30",
+      "tbi_sha256": {
+        "chr1": "72dc82083ae9debf754e61f7fd0328cfc1d6e2d4bb13be7c88cbef075a056a5b",
+        "chr11": "3ada2fdaf589b7802292d5e5d2f2a21ce9b041341a9bd44d004827326683d34c",
+        "chr12": "2928934e114d339ab17ac61dd30836c09a2b63a2d6583ca8d4367a6b05204686",
+        "chr14": "7c75afe0022a8635186c23c8a9ebebede521d56559e91a841861514dc71933c5",
+        "chr15": "66ffca01853781d34dad8ce331fc1cc4a368becdc989817c7a62bdcd3080430e",
+        "chr18": "0739529d1bded5db551dffe1ccaa157649bd5ab8b5614a70f602ab8745eb2ccf",
+        "chr19": "0b661c09e89355aa210e83e12db6d536aad855b15ba3b8e3c45b9bf2bf0b0d74",
+        "chr3": "1b2ebbd0c79f6b97b1408ca76c8e1abb80158d3bc1cba396a1b08479d9d3c69a",
+        "chr7": "11126f26ac8144cd8250530cb1ece359908c8dfa568d4d10ae091664ef4936da",
+        "chrX": "90d9d9684dde8f0c8982d314490d4e36b046d6b76ba4ce534685f0e0a4cbb0f7"
+      }
+    }
+  },
+  "file_count": 22,
   "files": {
+    "data/afdb/GLA_Q9UHE5.pdb": {
+      "bytes": 151550,
+      "sha256": "aabfb923b40eaad43f9895fe1e68d0411ab1c65bbd5dff461522409d7130571f"
+    },
+    "data/afdb/KCNH2_Q12809.pdb": {
+      "bytes": 732806,
+      "sha256": "d5644b21edad1c1ff2a46e92d18d6fe8ebcf4961d991ba95913e56104eb85254"
+    },
+    "data/afdb/KCNQ1_P51787.pdb": {
+      "bytes": 435374,
+      "sha256": "68f48f9a1a13681275231bbeab876d9e6d171f8bfb96165855e8ec1d42354d5f"
+    },
+    "data/afdb/LMNA_P02545.pdb": {
+      "bytes": 429218,
+      "sha256": "ac0ff27505f09f13e4d233df74f3f4bac6e2cd4f9289d312a7522bea0361f808"
+    },
+    "data/afdb/MYBPC3_Q14896.pdb": {
+      "bytes": 814292,
+      "sha256": "f3a2b8bdceb8866ec7dcc2c48f4d8437a07f94bcb4cee3575ba0450ec9e5c731"
+    },
+    "data/afdb/MYH7_P12883.pdb": {
+      "bytes": 1283606,
+      "sha256": "bd8144df189a3db91305b41c6c06967aa977ad300f9ddeed918230458706f986"
+    },
+    "data/afdb/PKP2_Q99959.pdb": {
+      "bytes": 564326,
+      "sha256": "98be0898b33c75b6835fda3211db632ea7deed3fa5b8759ef6f46b93e8ab2ae3"
+    },
+    "data/afdb/PTPN11_Q06124.pdb": {
+      "bytes": 395036,
+      "sha256": "e9a415cf3a3c2c40c253e2b97d81f022d6c9f4d3ec31959a33fdb4131a32debc"
+    },
+    "data/afdb/RAF1_P04049.pdb": {
+      "bytes": 423548,
+      "sha256": "5cf638eb37037d8672fa502d9bcb946b989ba94b9ead0282e77447cc33afb1a9"
+    },
+    "data/afdb/SCN5A_Q14524.pdb": {
+      "bytes": 1308635,
+      "sha256": "a0a3b4090d83680e7d55fda3c4538d4df66de03c58c714975f2e42bb016e6970"
+    },
+    "data/afdb/TNNI3_P19429.pdb": {
+      "bytes": 141749,
+      "sha256": "21fe3557a4b19a3fdc3bb5efe36817c82deb6ffb71ac54f0a3bb60692e5ac512"
+    },
+    "data/afdb/TNNT2_P45379.pdb": {
+      "bytes": 210113,
+      "sha256": "4f1d1e142485fa6448ee6ae6314446e236f22073e5664bdcdbb27151c990675b"
+    },
+    "data/afdb/TTR_P02766.pdb": {
+      "bytes": 95579,
+      "sha256": "448f9f9080cfba27b79d583398fce1c8013594f9dca4d3966fc4f55efea29133"
+    },
     "data/afdb/afdb_index.json": {
-      "bytes": 31425,
-      "sha256": "cea543ce7b1065f55ba59758a4974b4d5378ab5ba6988090ee2681f5a61e75b8"
+      "bytes": 5734,
+      "sha256": "9dc25760bc42cfc88192714b11c164e58057dea42c66328ab2c7c2fc95e7e19d"
     },
     "data/clinvar/clinvar_panel_meta.json": {
       "bytes": 1482,
-      "sha256": "d2b74780aa6532769e5f17f864c1040415f6018252bbe80d458f59efa1bb150d"
+      "sha256": "e3574c4a2c0688205bbbd003280ae5e9a8a6e8ed553463511322bf46c596ca83"
     },
     "data/clinvar/clinvar_panel_variants.tsv": {
       "bytes": 95235134,
@@ -17,10 +92,6 @@
       "bytes": 450706229,
       "sha256": "5dc8016a1cfe9345d38f478757debaf3f07597435682c3d9a9f54b906e0b027a"
     },
-    "data/gene_panel/MANE_summary.txt.gz": {
-      "bytes": 1115288,
-      "sha256": "d10ace2720681a3b2e0eefd9da4f551274a6b4141ac9bfd6a2565dfb6e9ad55c"
-    },
     "data/gene_panel/panel_enrichment.json": {
       "bytes": 28594,
       "sha256": "920826883d55faa6b92e48508d32554a5c4705eb302aeb2adf677b776739b04a"
@@ -28,6 +99,10 @@
     "data/gene_panel/panel_v1.json": {
       "bytes": 14543,
       "sha256": "50c4a941e4e8a57220070479e5639093bf3b85aaa9685309071da25618bab997"
+    },
+    "data/model_registry.json": {
+      "bytes": 2422,
+      "sha256": "9befbc7ce4f100b19e76feddd5b9c8f35f8b322127e61adf3d3945b6f8876b16"
     },
     "eval/golden_sets/golden50.json": {
       "bytes": 20992,
@@ -38,5 +113,5 @@
       "sha256": "37640efc038c2079e72cbb382a349f25ce4c34250507fd869d78cfa916b3eeae"
     }
   },
-  "generated": "2026-09-29T03:21:35+0000"
+  "generated": "2026-09-29T10:43:06+0000"
 }

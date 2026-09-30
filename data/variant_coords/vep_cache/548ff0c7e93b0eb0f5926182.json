@@ -1,0 +1,13 @@
+{
+ "alt": "A",
+ "chrom": "11",
+ "hgvs": "NM_000256.3:c.1504C>T",
+ "most_severe_consequence": "missense_variant",
+ "pos": 47342698,
+ "ref": "G",
+ "resolved": true,
+ "rsid": null,
+ "strand": -1,
+ "strand_complemented": true,
+ "transcript_ref": "C"
+}

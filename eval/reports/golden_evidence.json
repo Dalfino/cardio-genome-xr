@@ -1,0 +1,1118 @@
+{
+  "suite": "golden_evidence",
+  "ts": "2026-09-30T05:13:56+0000",
+  "n_variants": 50,
+  "n_with_evidence": 40,
+  "n_without_evidence": 10,
+  "code_counts": {
+    "PS3_supporting": 25,
+    "PM2_supporting": 13,
+    "PP3": 8,
+    "BS1": 1
+  },
+  "suggestion_counts": {
+    "uncertain_significance": 50
+  },
+  "advisory_note": "suggestions are rule-based, calibration pending the whole-panel ESM pass; counts are a sanity overview, NOT benchmark metrics",
+  "rows": [
+    {
+      "id": "SEED-001",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -3.40 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -3.40332,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "hcm"
+    },
+    {
+      "id": "SEED-002",
+      "gene": "MYBPC3",
+      "hgvs": "NM_000256.3:c.1504C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.45 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.445313,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "hcm"
+    },
+    {
+      "id": "SEED-003",
+      "gene": "KCNQ1",
+      "hgvs": "NM_000218.3:c.1022C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -8.56 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -8.563476,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "lqt1"
+    },
+    {
+      "id": "SEED-004",
+      "gene": "TTR",
+      "hgvs": "NM_000371.4:c.424G>A",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -2.460937,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "hereditary attr amyloidosis (cardiac)"
+    },
+    {
+      "id": "SEED-005",
+      "gene": "LMNA",
+      "hgvs": "NM_170707.4:c.1357C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.54 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.540039,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "lmna cardiolaminopathy (dcm/conduction disease)"
+    },
+    {
+      "id": "SEED-006",
+      "gene": "SCN5A",
+      "hgvs": "NM_000335.5:c.3575G>A",
+      "codes": [
+        "BS1"
+      ],
+      "evidence": [
+        {
+          "code": "BS1",
+          "strength": "strong",
+          "rationale": "allele frequency 0.285% exceeds the maximum credible frequency for an autosomal dominant cardiac condition (>1e-03)",
+          "source": "frequency-annotator; Whiffin-style inheritance-aware MCF"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "lqt3/brugada overlap (contested; clinvar: benign/likely benign)"
+    },
+    {
+      "id": "SEED-007",
+      "gene": "KCNH2",
+      "hgvs": "NM_000238.4:c.1882G>A",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.24 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -7.243164,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "lqt2"
+    },
+    {
+      "id": "SEED-008",
+      "gene": "GLA",
+      "hgvs": "NM_000169.3:c.644A>G",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "fabry disease (cardiac variant)"
+    },
+    {
+      "id": "SEED-009",
+      "gene": "PKP2",
+      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "arvc"
+    },
+    {
+      "id": "SEED-010",
+      "gene": "FBN1",
+      "hgvs": "NM_000138.5:c.5966G>T",
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "marfan syndrome"
+    },
+    {
+      "id": "CV-1098776",
+      "gene": "FBN1",
+      "hgvs": "NM_000138.5:c.7409G>T",
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-12411",
+      "gene": "TNNT2",
+      "hgvs": "NM_001276345.2:c.862C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.31 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -7.3125,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "likely_benign"
+    },
+    {
+      "id": "CV-12424",
+      "gene": "TNNI3",
+      "hgvs": "NM_000363.5:c.575G>A",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.01 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.009765,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-1325422",
+      "gene": "FBN1",
+      "hgvs": "NM_000138.5:c.4409G>A",
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-1325453",
+      "gene": "FBN1",
+      "hgvs": "NM_000138.5:c.7383del",
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13326",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.922A>G",
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -4.06 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -4.063477,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13328",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.836A>G",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -8.15 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -8.146485,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13329",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.184T>G",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": 0.879395,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13331",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.1403C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.18 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -7.181397,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13333",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.188A>G",
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -3.88 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -3.880371,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13342",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.1381G>A",
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -8.81 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -8.812989,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13343",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.1391G>C",
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.15 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -10.147949,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13344",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.1529A>C",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.97 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -10.969238,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-135112",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.53A>G",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -1.360352,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-1380036",
+      "gene": "FBN1",
+      "hgvs": "NM_000138.5:c.199T>C",
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-138391",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1119G>A",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-138843",
+      "gene": "PTPN11",
+      "hgvs": "NM_002834.5:c.1650G>A",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-13957",
+      "gene": "RAF1",
+      "hgvs": "NM_002880.4:c.770C>T",
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -13.99 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -13.988281,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13958",
+      "gene": "RAF1",
+      "hgvs": "NM_002880.4:c.781C>T",
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.45 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -10.446289,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13960",
+      "gene": "RAF1",
+      "hgvs": "NM_002880.4:c.1837C>G",
+      "codes": [
+        "PM2_supporting",
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -5.78 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -5.782227,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14087",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -3.40 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -3.40332,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14089",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1357C>T",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -2.735352,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14090",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1750G>C",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -6.89 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -6.892578,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14093",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2845G>A",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.56 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -10.561279,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-14095",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2167C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.61 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -7.613281,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14097",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2722C>G",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.83 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.827148,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14098",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2221G>C",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.77 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.773438,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14102",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1207C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.41 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -7.40625,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14104",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2155C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -11.16 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -11.164063,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14105",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2146G>A",
+      "codes": [
+        "PM2_supporting",
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -4.78 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -4.776367,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14107",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2156G>A",
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.20 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.20166,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14108",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1594T>C",
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -5.00 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -4.998047,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14118",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.5134C>T",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.62 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -10.621094,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-14120",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2609G>A",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.18 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -9.176758,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14122",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1322C>T",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -2.185547,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-14125",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.2717A>G",
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -4.38 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -4.375,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14129",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.1357C>A",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -0.24707,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-155814",
+      "gene": "MYH7",
+      "hgvs": "NM_000257.4:c.3158G>A",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -12.24 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -12.23584,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-161303",
+      "gene": "MYBPC3",
+      "hgvs": "NM_000256.3:c.1855G>A",
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -6.19 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -6.194702,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "likely_benign"
+    },
+    {
+      "id": "CV-161305",
+      "gene": "MYBPC3",
+      "hgvs": "NM_000256.3:c.13G>C",
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "features_used": {
+        "esm_llr": -1.729492,
+        "splice_ordinal": 0.0
+      },
+      "clinvar_reference": "benign"
+    }
+  ]
+}

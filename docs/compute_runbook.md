@@ -29,3 +29,52 @@ ESM-2 pass per panel protein; ~82 proteins, one forward pass per residue).
 | Week | Resource | Hours | Purpose | Notes |
 |---|---|---|---|---|
 | 2026-W40 | local | ~2 CPU-h | Scaffold + tests | Phase 0/A1, no GPU |
+| 2026-W40 | local | ~3 CPU-h | A2 services + feature table (47s SASA pipeline) | Phase A2, no GPU |
+| 2026-W40 | dev sandbox | ~0.2 CPU-h | Data re-fetch (ClinVar 450MB resumable; AFDB 13 PDB) | sha256 reproduced byte-identical |
+
+## ESM-2 Kaggle pass procedure (A2 tooling — ready)
+
+1. Local: `make export-seq` → `eval/exports/panel_sequences.fasta`
+   (13 proteins / 10,728 residues as of 2026-09-29).
+2. Local: `make esm-plan` → dry-run budget (golden set: 11 proteins,
+   37 positions ≈ **0.92 T4-h**; whole-panel v0 extrapolates to < 15 T4-h).
+3. Upload FASTA + `eval/reports/golden_features.json` as a Kaggle Dataset
+   (e.g. `cgx-sequences`); attach to a T4×2 notebook.
+4. Notebook: `pip install torch transformers`, run
+   `scripts/kaggle/esm2_pass.py --fasta .../panel_sequences.fasta --golden
+   .../golden_features.json --model facebook/esm2_t36_3B_UR50D --out
+   esm2_scores.jsonl` (script also lives in the repo; copy it into the
+   dataset alongside the FASTA).
+5. Download `esm2_scores.jsonl` + `.meta.json`; local:
+   `python scripts/import_esm_scores.py esm2_scores.jsonl` → cache merge +
+   registry revision pin.
+6. Log the pass's `gpu_seconds` in the spend table above (meta file carries it).
+
+## Kaggle ESM-2 pass — actuals + procedure (updated 2026-09-30)
+
+**Spent so far:** 2 passes, 36 GPU-seconds total (0.010 T4-h of the <15
+T4-h project budget). esm2_t36_3B on T4 16 GB fp16 handles the golden
+proteins comfortably; the longest (MYH7 1,935 aa) is not close to the
+context limit.
+
+**Procedure (verified twice end-to-end):**
+1. `make export-seq` → `eval/exports/panel_sequences.fasta`.
+2. Build/re-version the Kaggle dataset `aminurhakim/cgx-sequences`
+   (files: panel_sequences.fasta, golden_features.json, esm2_pass.py;
+   `kaggle datasets version -p <staging> -m "..."`).
+3. Wait for `kaggle datasets status` → ready (60 s is usually enough).
+4. `kaggle kernels push` (script kernel, enable_gpu + enable_internet).
+   NOTE the current dataset mount layout:
+   `/kaggle/input/datasets/<owner>/<slug>/` (legacy
+   `/kaggle/input/<slug>/` is kept as a fallback in kernel.py).
+5. Poll `kaggle kernels status`; on COMPLETE, `kaggle kernels output`.
+6. `python scripts/import_esm_scores.py <scores.jsonl>` → DiskCache (real
+   backend keys; stub entries never overwritten) + registry revision pin.
+7. `make features && make evidence` — the tables now carry real scores.
+
+**Whole-panel pass planning (next):** all 82 proteins, every ClinVar
+missense position in the train split (~15k positions) — estimate ≲ 3.5
+GPU-h at the measured 0.4 s/position (plan says well under the 15 T4-h
+budget; the planner in `esm2_pass.py --dry-run` recomputes it exactly).
+Single kernel run: split into 2-3 kernels by chromosome batch if the
+9-hour interactive limit bites.

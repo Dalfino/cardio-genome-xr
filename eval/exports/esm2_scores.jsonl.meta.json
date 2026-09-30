@@ -1,0 +1,11 @@
+{
+  "model": "facebook/esm2_t36_3B_UR50D",
+  "revision": "facebook/esm2_t36_3B_UR50D",
+  "device": "cuda",
+  "n_scores": 40,
+  "positions": 37,
+  "wall_seconds": 18.1,
+  "gpu_seconds": 18.0,
+  "ts": "2026-09-30T04:17:50+0000",
+  "budget_note": "0.005 T4-hours spent this pass (project budget <15)"
+}
