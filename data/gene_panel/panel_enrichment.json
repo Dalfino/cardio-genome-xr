@@ -1,4 +1,12 @@
 {
+  "accession_audit": {
+    "backup": "panel_enrichment.json.bak",
+    "repaired": [
+      "TNNC1",
+      "FHOD3",
+      "GLA"
+    ]
+  },
   "genes": {
     "ACTA2": {
       "ensembl_gene_id": "ENSG00000107796.16",
@@ -247,8 +255,9 @@
       "mane_status": "mane select",
       "mane_transcript": "NM_001281740.3",
       "ncbi_gene_id": "80206",
-      "uniprot": "Q8IVF7",
-      "uniprot_name": "Formin-like protein 3"
+      "uniprot": "Q2V2M9",
+      "uniprot_name": "Formin-like protein 3",
+      "uniprot_repaired": "2026-09-30"
     },
     "FLNC": {
       "ensembl_gene_id": "ENSG00000128591.19",
@@ -267,8 +276,9 @@
       "mane_status": "mane select",
       "mane_transcript": "NM_000169.3",
       "ncbi_gene_id": "2717",
-      "uniprot": "Q9UHE5",
-      "uniprot_name": "N-acetyltransferase 8"
+      "uniprot": "P06280",
+      "uniprot_name": "N-acetyltransferase 8",
+      "uniprot_repaired": "2026-09-30"
     },
     "GPD1L": {
       "ensembl_gene_id": "ENSG00000152642.13",
@@ -671,8 +681,11 @@
       "uniprot_name": "Alpha-1-syntrophin"
     },
     "TAZ": {
-      "uniprot": "Q9GZV5",
-      "uniprot_name": "WW domain-containing transcription regulator protein 1"
+      "uniprot": "Q16635",
+      "uniprot_name": "Tafazzin",
+      "uniprot_primary_symbol": "TAFAZZIN",
+      "uniprot_repaired": "2026-09-30",
+      "uniprot_resolution": "manual_review_hgnc_equals_uniprot_primary_name"
     },
     "TCAP": {
       "ensembl_gene_id": "ENSG00000173991.7",
@@ -741,8 +754,9 @@
       "mane_status": "mane select",
       "mane_transcript": "NM_003280.3",
       "ncbi_gene_id": "7134",
-      "uniprot": "P19429",
-      "uniprot_name": "Troponin I, cardiac muscle"
+      "uniprot": "P63316",
+      "uniprot_name": "Troponin I, cardiac muscle",
+      "uniprot_repaired": "2026-09-30"
     },
     "TNNI3": {
       "ensembl_gene_id": "ENSG00000129991.16",
@@ -815,16 +829,9 @@
       "uniprot_name": "Vinculin"
     }
   },
-  "report": {
-    "mane_plus_clinical": [],
-    "mane_select_resolved": 81,
-    "not_in_mane": [
-      "TAZ"
-    ],
-    "source": "NCBI RefSeq FTP MANE summary (current/)",
-    "source_file": "MANE.GRCh38.v1.5.summary.txt.gz",
-    "source_sha256": "d10ace2720681a3b2e0eefd9da4f551274a6b4141ac9bfd6a2565dfb6e9ad55c",
-    "source_url": "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/current/MANE.GRCh38.v1.5.summary.txt.gz"
+  "uniprot_report": {
+    "failed": [],
+    "resolved": 82
   },
-  "updated": "2026-09-29"
+  "updated": "2026-09-30"
 }

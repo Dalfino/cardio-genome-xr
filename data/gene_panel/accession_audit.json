@@ -1,0 +1,1634 @@
+{
+  "audited": 82,
+  "changed": [
+    {
+      "gene": "TNNC1",
+      "now": "P63316",
+      "reason": "primary-symbol match",
+      "was": "P19429"
+    },
+    {
+      "gene": "FHOD3",
+      "now": "Q2V2M9",
+      "reason": "primary-symbol match",
+      "was": "Q8IVF7"
+    },
+    {
+      "gene": "GLA",
+      "now": "P06280",
+      "reason": "primary-symbol match",
+      "was": "Q9UHE5"
+    }
+  ],
+  "method": "UniProt reviewed human, gene_exact search; the correct entry must carry the query symbol as its PRIMARY gene name (synonym matches like NAT8/alias-GLA are rejected)",
+  "n_needs_review": 1,
+  "n_wrong": 3,
+  "needs_review": [],
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "P12883",
+          "length": 1935,
+          "primary_symbol": "MYH7",
+          "symbols": [
+            "MYH7",
+            "MYHCB"
+          ]
+        }
+      ],
+      "correct_accession": "P12883",
+      "correct_length": 1935,
+      "gene": "MYH7",
+      "primary_symbol_seen": "MYH7",
+      "stored_accession": "P12883",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q14896",
+          "length": 1274,
+          "primary_symbol": "MYBPC3",
+          "symbols": [
+            "MYBPC3"
+          ]
+        }
+      ],
+      "correct_accession": "Q14896",
+      "correct_length": 1274,
+      "gene": "MYBPC3",
+      "primary_symbol_seen": "MYBPC3",
+      "stored_accession": "Q14896",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P45379",
+          "length": 298,
+          "primary_symbol": "TNNT2",
+          "symbols": [
+            "TNNT2"
+          ]
+        }
+      ],
+      "correct_accession": "P45379",
+      "correct_length": 298,
+      "gene": "TNNT2",
+      "primary_symbol_seen": "TNNT2",
+      "stored_accession": "P45379",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P19429",
+          "length": 210,
+          "primary_symbol": "TNNI3",
+          "symbols": [
+            "TNNI3",
+            "TNNC1"
+          ]
+        }
+      ],
+      "correct_accession": "P19429",
+      "correct_length": 210,
+      "gene": "TNNI3",
+      "primary_symbol_seen": "TNNI3",
+      "stored_accession": "P19429",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P09493",
+          "length": 284,
+          "primary_symbol": "TPM1",
+          "symbols": [
+            "TPM1",
+            "C15orf13",
+            "TMSA"
+          ]
+        }
+      ],
+      "correct_accession": "P09493",
+      "correct_length": 284,
+      "gene": "TPM1",
+      "primary_symbol_seen": "TPM1",
+      "stored_accession": "P09493",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P68032",
+          "length": 377,
+          "primary_symbol": "ACTC1",
+          "symbols": [
+            "ACTC1",
+            "ACTC"
+          ]
+        }
+      ],
+      "correct_accession": "P68032",
+      "correct_length": 377,
+      "gene": "ACTC1",
+      "primary_symbol_seen": "ACTC1",
+      "stored_accession": "P68032",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P10916",
+          "length": 166,
+          "primary_symbol": "MYL2",
+          "symbols": [
+            "MYL2",
+            "MLC2"
+          ]
+        }
+      ],
+      "correct_accession": "P10916",
+      "correct_length": 166,
+      "gene": "MYL2",
+      "primary_symbol_seen": "MYL2",
+      "stored_accession": "P10916",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P08590",
+          "length": 195,
+          "primary_symbol": "MYL3",
+          "symbols": [
+            "MYL3"
+          ]
+        }
+      ],
+      "correct_accession": "P08590",
+      "correct_length": 195,
+      "gene": "MYL3",
+      "primary_symbol_seen": "MYL3",
+      "stored_accession": "P08590",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P19429",
+          "length": 210,
+          "primary_symbol": "TNNI3",
+          "symbols": [
+            "TNNI3",
+            "TNNC1"
+          ]
+        },
+        {
+          "accession": "P63316",
+          "length": 161,
+          "primary_symbol": "TNNC1",
+          "symbols": [
+            "TNNC1",
+            "TNNC"
+          ]
+        }
+      ],
+      "correct_accession": "P63316",
+      "correct_length": 161,
+      "gene": "TNNC1",
+      "primary_symbol_seen": "TNNI3",
+      "stored_accession": "P19429",
+      "verdict": "wrong_accession"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P13533",
+          "length": 1939,
+          "primary_symbol": "MYH6",
+          "symbols": [
+            "MYH6",
+            "MYHCA"
+          ]
+        }
+      ],
+      "correct_accession": "P13533",
+      "correct_length": 1939,
+      "gene": "MYH6",
+      "primary_symbol_seen": "MYH6",
+      "stored_accession": "P13533",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P35609",
+          "length": 894,
+          "primary_symbol": "ACTN2",
+          "symbols": [
+            "ACTN2"
+          ]
+        }
+      ],
+      "correct_accession": "P35609",
+      "correct_length": 894,
+      "gene": "ACTN2",
+      "primary_symbol_seen": "ACTN2",
+      "stored_accession": "P35609",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q96L96",
+          "length": 1705,
+          "primary_symbol": "ALPK3",
+          "symbols": [
+            "ALPK3",
+            "KIAA1330",
+            "MAK"
+          ]
+        }
+      ],
+      "correct_accession": "Q96L96",
+      "correct_length": 1705,
+      "gene": "ALPK3",
+      "primary_symbol_seen": "ALPK3",
+      "stored_accession": "Q96L96",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q8IVF7",
+          "length": 1028,
+          "primary_symbol": "FMNL3",
+          "symbols": [
+            "FMNL3",
+            "FHOD3",
+            "FRL2",
+            "KIAA2014",
+            "WBP3"
+          ]
+        },
+        {
+          "accession": "Q2V2M9",
+          "length": 1422,
+          "primary_symbol": "FHOD3",
+          "symbols": [
+            "FHOD3",
+            "FHOS2",
+            "KIAA1695"
+          ]
+        }
+      ],
+      "correct_accession": "Q2V2M9",
+      "correct_length": 1422,
+      "gene": "FHOD3",
+      "primary_symbol_seen": "FMNL3",
+      "stored_accession": "Q8IVF7",
+      "verdict": "wrong_accession"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9BR39",
+          "length": 696,
+          "primary_symbol": "JPH2",
+          "symbols": [
+            "JPH2",
+            "JP2"
+          ]
+        }
+      ],
+      "correct_accession": "Q9BR39",
+      "correct_length": 696,
+      "gene": "JPH2",
+      "primary_symbol_seen": "JPH2",
+      "stored_accession": "Q9BR39",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q86TC9",
+          "length": 1320,
+          "primary_symbol": "MYPN",
+          "symbols": [
+            "MYPN",
+            "MYOP"
+          ]
+        }
+      ],
+      "correct_accession": "Q86TC9",
+      "correct_length": 1320,
+      "gene": "MYPN",
+      "primary_symbol_seen": "MYPN",
+      "stored_accession": "Q86TC9",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q8WZ42",
+          "length": 34350,
+          "primary_symbol": "TTN",
+          "symbols": [
+            "TTN"
+          ]
+        }
+      ],
+      "correct_accession": "Q8WZ42",
+      "correct_length": 34350,
+      "gene": "TTN",
+      "primary_symbol_seen": "TTN",
+      "stored_accession": "Q8WZ42",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P02545",
+          "length": 664,
+          "primary_symbol": "LMNA",
+          "symbols": [
+            "LMNA",
+            "LMN1"
+          ]
+        }
+      ],
+      "correct_accession": "P02545",
+      "correct_length": 664,
+      "gene": "LMNA",
+      "primary_symbol_seen": "LMNA",
+      "stored_accession": "P02545",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q14315",
+          "length": 2725,
+          "primary_symbol": "FLNC",
+          "symbols": [
+            "FLNC",
+            "ABPL",
+            "FLN2"
+          ]
+        }
+      ],
+      "correct_accession": "Q14315",
+      "correct_length": 2725,
+      "gene": "FLNC",
+      "primary_symbol_seen": "FLNC",
+      "stored_accession": "Q14315",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "O95817",
+          "length": 575,
+          "primary_symbol": "BAG3",
+          "symbols": [
+            "BAG3",
+            "BIS"
+          ]
+        }
+      ],
+      "correct_accession": "O95817",
+      "correct_length": 575,
+      "gene": "BAG3",
+      "primary_symbol_seen": "BAG3",
+      "stored_accession": "O95817",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q5T481",
+          "length": 1227,
+          "primary_symbol": "RBM20",
+          "symbols": [
+            "RBM20"
+          ]
+        }
+      ],
+      "correct_accession": "Q5T481",
+      "correct_length": 1227,
+      "gene": "RBM20",
+      "primary_symbol_seen": "RBM20",
+      "stored_accession": "Q5T481",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P17661",
+          "length": 470,
+          "primary_symbol": "DES",
+          "symbols": [
+            "DES"
+          ]
+        }
+      ],
+      "correct_accession": "P17661",
+      "correct_length": 470,
+      "gene": "DES",
+      "primary_symbol_seen": "DES",
+      "stored_accession": "P17661",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P26678",
+          "length": 52,
+          "primary_symbol": "PLN",
+          "symbols": [
+            "PLN",
+            "PLB"
+          ]
+        }
+      ],
+      "correct_accession": "P26678",
+      "correct_length": 52,
+      "gene": "PLN",
+      "primary_symbol_seen": "PLN",
+      "stored_accession": "P26678",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P02511",
+          "length": 175,
+          "primary_symbol": "CRYAB",
+          "symbols": [
+            "CRYAB",
+            "CRYA2",
+            "HSPB5"
+          ]
+        }
+      ],
+      "correct_accession": "P02511",
+      "correct_length": 175,
+      "gene": "CRYAB",
+      "primary_symbol_seen": "CRYAB",
+      "stored_accession": "P02511",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "O75112",
+          "length": 727,
+          "primary_symbol": "LDB3",
+          "symbols": [
+            "LDB3",
+            "KIAA0613",
+            "ZASP"
+          ]
+        }
+      ],
+      "correct_accession": "O75112",
+      "correct_length": 727,
+      "gene": "LDB3",
+      "primary_symbol_seen": "LDB3",
+      "stored_accession": "O75112",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P18206",
+          "length": 1134,
+          "primary_symbol": "VCL",
+          "symbols": [
+            "VCL"
+          ]
+        }
+      ],
+      "correct_accession": "P18206",
+      "correct_length": 1134,
+      "gene": "VCL",
+      "primary_symbol_seen": "VCL",
+      "stored_accession": "P18206",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q15327",
+          "length": 319,
+          "primary_symbol": "ANKRD1",
+          "symbols": [
+            "ANKRD1",
+            "C193",
+            "CARP",
+            "HA1A2"
+          ]
+        }
+      ],
+      "correct_accession": "Q15327",
+      "correct_length": 319,
+      "gene": "ANKRD1",
+      "primary_symbol_seen": "ANKRD1",
+      "stored_accession": "Q15327",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P50461",
+          "length": 194,
+          "primary_symbol": "CSRP3",
+          "symbols": [
+            "CSRP3",
+            "CLP",
+            "MLP"
+          ]
+        }
+      ],
+      "correct_accession": "P50461",
+      "correct_length": 194,
+      "gene": "CSRP3",
+      "primary_symbol_seen": "CSRP3",
+      "stored_accession": "P50461",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "O15273",
+          "length": 167,
+          "primary_symbol": "TCAP",
+          "symbols": [
+            "TCAP"
+          ]
+        }
+      ],
+      "correct_accession": "O15273",
+      "correct_length": 167,
+      "gene": "TCAP",
+      "primary_symbol_seen": "TCAP",
+      "stored_accession": "O15273",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P02766",
+          "length": 147,
+          "primary_symbol": "TTR",
+          "symbols": [
+            "TTR",
+            "PALB"
+          ]
+        }
+      ],
+      "correct_accession": "P02766",
+      "correct_length": 147,
+      "gene": "TTR",
+      "primary_symbol_seen": "TTR",
+      "stored_accession": "P02766",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q16635",
+          "length": 262,
+          "primary_symbol": "TAFAZZIN",
+          "symbols": [
+            "TAFAZZIN",
+            "EFE2",
+            "G4.5",
+            "TAZ"
+          ]
+        },
+        {
+          "accession": "Q9GZV5",
+          "length": 400,
+          "primary_symbol": "WWTR1",
+          "symbols": [
+            "WWTR1",
+            "TAZ"
+          ]
+        }
+      ],
+      "correct_accession": "Q16635",
+      "correct_length": null,
+      "gene": "TAZ",
+      "note": "HGNC symbol TAZ; UniProt primary gene name is TAFAZZIN (same gene, Xq28)",
+      "primary_symbol_seen": "TAFAZZIN",
+      "stored_accession": "Q9GZV5",
+      "verdict": "manual_review_accepted_Q16635"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q99959",
+          "length": 881,
+          "primary_symbol": "PKP2",
+          "symbols": [
+            "PKP2"
+          ]
+        }
+      ],
+      "correct_accession": "Q99959",
+      "correct_length": 881,
+      "gene": "PKP2",
+      "primary_symbol_seen": "PKP2",
+      "stored_accession": "Q99959",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P15924",
+          "length": 2871,
+          "primary_symbol": "DSP",
+          "symbols": [
+            "DSP"
+          ]
+        }
+      ],
+      "correct_accession": "P15924",
+      "correct_length": 2871,
+      "gene": "DSP",
+      "primary_symbol_seen": "DSP",
+      "stored_accession": "P15924",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q14126",
+          "length": 1118,
+          "primary_symbol": "DSG2",
+          "symbols": [
+            "DSG2",
+            "CDHF5"
+          ]
+        }
+      ],
+      "correct_accession": "Q14126",
+      "correct_length": 1118,
+      "gene": "DSG2",
+      "primary_symbol_seen": "DSG2",
+      "stored_accession": "Q14126",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q02487",
+          "length": 901,
+          "primary_symbol": "DSC2",
+          "symbols": [
+            "DSC2",
+            "CDHF2",
+            "DSC3"
+          ]
+        }
+      ],
+      "correct_accession": "Q02487",
+      "correct_length": 901,
+      "gene": "DSC2",
+      "primary_symbol_seen": "DSC2",
+      "stored_accession": "Q02487",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P14923",
+          "length": 745,
+          "primary_symbol": "JUP",
+          "symbols": [
+            "JUP",
+            "CTNNG",
+            "DP3"
+          ]
+        }
+      ],
+      "correct_accession": "P14923",
+      "correct_length": 745,
+      "gene": "JUP",
+      "primary_symbol_seen": "JUP",
+      "stored_accession": "P14923",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9BTV4",
+          "length": 400,
+          "primary_symbol": "TMEM43",
+          "symbols": [
+            "TMEM43"
+          ]
+        }
+      ],
+      "correct_accession": "Q9BTV4",
+      "correct_length": 400,
+      "gene": "TMEM43",
+      "primary_symbol_seen": "TMEM43",
+      "stored_accession": "Q9BTV4",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P19022",
+          "length": 906,
+          "primary_symbol": "CDH2",
+          "symbols": [
+            "CDH2",
+            "CDHN",
+            "NCAD"
+          ]
+        }
+      ],
+      "correct_accession": "P19022",
+      "correct_length": 906,
+      "gene": "CDH2",
+      "primary_symbol_seen": "CDH2",
+      "stored_accession": "P19022",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q14524",
+          "length": 2016,
+          "primary_symbol": "SCN5A",
+          "symbols": [
+            "SCN5A"
+          ]
+        }
+      ],
+      "correct_accession": "Q14524",
+      "correct_length": 2016,
+      "gene": "SCN5A",
+      "primary_symbol_seen": "SCN5A",
+      "stored_accession": "Q14524",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P51787",
+          "length": 676,
+          "primary_symbol": "KCNQ1",
+          "symbols": [
+            "KCNQ1",
+            "KCNA8",
+            "KCNA9",
+            "KVLQT1"
+          ]
+        }
+      ],
+      "correct_accession": "P51787",
+      "correct_length": 676,
+      "gene": "KCNQ1",
+      "primary_symbol_seen": "KCNQ1",
+      "stored_accession": "P51787",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q12809",
+          "length": 1159,
+          "primary_symbol": "KCNH2",
+          "symbols": [
+            "KCNH2",
+            "ERG",
+            "ERG1",
+            "HERG"
+          ]
+        }
+      ],
+      "correct_accession": "Q12809",
+      "correct_length": 1159,
+      "gene": "KCNH2",
+      "primary_symbol_seen": "KCNH2",
+      "stored_accession": "Q12809",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P15382",
+          "length": 129,
+          "primary_symbol": "KCNE1",
+          "symbols": [
+            "KCNE1"
+          ]
+        }
+      ],
+      "correct_accession": "P15382",
+      "correct_length": 129,
+      "gene": "KCNE1",
+      "primary_symbol_seen": "KCNE1",
+      "stored_accession": "P15382",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9Y6J6",
+          "length": 123,
+          "primary_symbol": "KCNE2",
+          "symbols": [
+            "KCNE2"
+          ]
+        }
+      ],
+      "correct_accession": "Q9Y6J6",
+      "correct_length": 123,
+      "gene": "KCNE2",
+      "primary_symbol_seen": "KCNE2",
+      "stored_accession": "Q9Y6J6",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P63252",
+          "length": 427,
+          "primary_symbol": "KCNJ2",
+          "symbols": [
+            "KCNJ2",
+            "IRK1"
+          ]
+        }
+      ],
+      "correct_accession": "P63252",
+      "correct_length": 427,
+      "gene": "KCNJ2",
+      "primary_symbol_seen": "KCNJ2",
+      "stored_accession": "P63252",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P48544",
+          "length": 419,
+          "primary_symbol": "KCNJ5",
+          "symbols": [
+            "KCNJ5",
+            "GIRK4"
+          ]
+        }
+      ],
+      "correct_accession": "P48544",
+      "correct_length": 419,
+      "gene": "KCNJ5",
+      "primary_symbol_seen": "KCNJ5",
+      "stored_accession": "P48544",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q13936",
+          "length": 2221,
+          "primary_symbol": "CACNA1C",
+          "symbols": [
+            "CACNA1C",
+            "CACH2",
+            "CACN2",
+            "CACNL1A1",
+            "CCHL1A1"
+          ]
+        }
+      ],
+      "correct_accession": "Q13936",
+      "correct_length": 2221,
+      "gene": "CACNA1C",
+      "primary_symbol_seen": "CACNA1C",
+      "stored_accession": "Q13936",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P56539",
+          "length": 151,
+          "primary_symbol": "CAV3",
+          "symbols": [
+            "CAV3"
+          ]
+        }
+      ],
+      "correct_accession": "P56539",
+      "correct_length": 151,
+      "gene": "CAV3",
+      "primary_symbol_seen": "CAV3",
+      "stored_accession": "P56539",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q07699",
+          "length": 218,
+          "primary_symbol": "SCN1B",
+          "symbols": [
+            "SCN1B"
+          ]
+        }
+      ],
+      "correct_accession": "Q07699",
+      "correct_length": 218,
+      "gene": "SCN1B",
+      "primary_symbol_seen": "SCN1B",
+      "stored_accession": "Q07699",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "O60939",
+          "length": 215,
+          "primary_symbol": "SCN2B",
+          "symbols": [
+            "SCN2B"
+          ]
+        }
+      ],
+      "correct_accession": "O60939",
+      "correct_length": 215,
+      "gene": "SCN2B",
+      "primary_symbol_seen": "SCN2B",
+      "stored_accession": "O60939",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9NY72",
+          "length": 215,
+          "primary_symbol": "SCN3B",
+          "symbols": [
+            "SCN3B",
+            "KIAA1158"
+          ]
+        }
+      ],
+      "correct_accession": "Q9NY72",
+      "correct_length": 215,
+      "gene": "SCN3B",
+      "primary_symbol_seen": "SCN3B",
+      "stored_accession": "Q9NY72",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q99996",
+          "length": 3907,
+          "primary_symbol": "AKAP9",
+          "symbols": [
+            "AKAP9",
+            "AKAP350",
+            "AKAP450",
+            "KIAA0803"
+          ]
+        }
+      ],
+      "correct_accession": "Q99996",
+      "correct_length": 3907,
+      "gene": "AKAP9",
+      "primary_symbol_seen": "AKAP9",
+      "stored_accession": "Q99996",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q13424",
+          "length": 505,
+          "primary_symbol": "SNTA1",
+          "symbols": [
+            "SNTA1",
+            "SNT1"
+          ]
+        }
+      ],
+      "correct_accession": "Q13424",
+      "correct_length": 505,
+      "gene": "SNTA1",
+      "primary_symbol_seen": "SNTA1",
+      "stored_accession": "Q13424",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P0DP23",
+          "length": 149,
+          "primary_symbol": "CALM1",
+          "symbols": [
+            "CALM1",
+            "CALM",
+            "CAM",
+            "CAM1"
+          ]
+        }
+      ],
+      "correct_accession": "P0DP23",
+      "correct_length": 149,
+      "gene": "CALM1",
+      "primary_symbol_seen": "CALM1",
+      "stored_accession": "P0DP23",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P0DP24",
+          "length": 149,
+          "primary_symbol": "CALM2",
+          "symbols": [
+            "CALM2",
+            "CAM2",
+            "CAMB"
+          ]
+        }
+      ],
+      "correct_accession": "P0DP24",
+      "correct_length": 149,
+      "gene": "CALM2",
+      "primary_symbol_seen": "CALM2",
+      "stored_accession": "P0DP24",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P0DP25",
+          "length": 149,
+          "primary_symbol": "CALM3",
+          "symbols": [
+            "CALM3",
+            "CALML2",
+            "CAM3",
+            "CAMC",
+            "CAMIII"
+          ]
+        }
+      ],
+      "correct_accession": "P0DP25",
+      "correct_length": 149,
+      "gene": "CALM3",
+      "primary_symbol_seen": "CALM3",
+      "stored_accession": "P0DP25",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q01484",
+          "length": 3957,
+          "primary_symbol": "ANK2",
+          "symbols": [
+            "ANK2",
+            "ANKB"
+          ]
+        }
+      ],
+      "correct_accession": "Q01484",
+      "correct_length": 3957,
+      "gene": "ANK2",
+      "primary_symbol_seen": "ANK2",
+      "stored_accession": "Q01484",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9Y3Q4",
+          "length": 1203,
+          "primary_symbol": "HCN4",
+          "symbols": [
+            "HCN4"
+          ]
+        }
+      ],
+      "correct_accession": "Q9Y3Q4",
+      "correct_length": 1203,
+      "gene": "HCN4",
+      "primary_symbol_seen": "HCN4",
+      "stored_accession": "Q9Y3Q4",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q92736",
+          "length": 4967,
+          "primary_symbol": "RYR2",
+          "symbols": [
+            "RYR2"
+          ]
+        }
+      ],
+      "correct_accession": "Q92736",
+      "correct_length": 4967,
+      "gene": "RYR2",
+      "primary_symbol_seen": "RYR2",
+      "stored_accession": "Q92736",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "O14958",
+          "length": 399,
+          "primary_symbol": "CASQ2",
+          "symbols": [
+            "CASQ2"
+          ]
+        }
+      ],
+      "correct_accession": "O14958",
+      "correct_length": 399,
+      "gene": "CASQ2",
+      "primary_symbol_seen": "CASQ2",
+      "stored_accession": "O14958",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q13061",
+          "length": 729,
+          "primary_symbol": "TRDN",
+          "symbols": [
+            "TRDN"
+          ]
+        }
+      ],
+      "correct_accession": "Q13061",
+      "correct_length": 729,
+      "gene": "TRDN",
+      "primary_symbol_seen": "TRDN",
+      "stored_accession": "Q13061",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9UK17",
+          "length": 655,
+          "primary_symbol": "KCND3",
+          "symbols": [
+            "KCND3"
+          ]
+        }
+      ],
+      "correct_accession": "Q9UK17",
+      "correct_length": 655,
+      "gene": "KCND3",
+      "primary_symbol_seen": "KCND3",
+      "stored_accession": "Q9UK17",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q8N335",
+          "length": 351,
+          "primary_symbol": "GPD1L",
+          "symbols": [
+            "GPD1L",
+            "KIAA0089"
+          ]
+        }
+      ],
+      "correct_accession": "Q8N335",
+      "correct_length": 351,
+      "gene": "GPD1L",
+      "primary_symbol_seen": "GPD1L",
+      "stored_accession": "Q8N335",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9HD47",
+          "length": 186,
+          "primary_symbol": "RANGRF",
+          "symbols": [
+            "RANGRF",
+            "MOG1",
+            "RANGNRF"
+          ]
+        }
+      ],
+      "correct_accession": "Q9HD47",
+      "correct_length": 186,
+      "gene": "RANGRF",
+      "primary_symbol_seen": "RANGRF",
+      "stored_accession": "Q9HD47",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P35555",
+          "length": 2871,
+          "primary_symbol": "FBN1",
+          "symbols": [
+            "FBN1",
+            "FBN"
+          ]
+        }
+      ],
+      "correct_accession": "P35555",
+      "correct_length": 2871,
+      "gene": "FBN1",
+      "primary_symbol_seen": "FBN1",
+      "stored_accession": "P35555",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P36897",
+          "length": 503,
+          "primary_symbol": "TGFBR1",
+          "symbols": [
+            "TGFBR1",
+            "ALK5",
+            "SKR4"
+          ]
+        }
+      ],
+      "correct_accession": "P36897",
+      "correct_length": 503,
+      "gene": "TGFBR1",
+      "primary_symbol_seen": "TGFBR1",
+      "stored_accession": "P36897",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P37173",
+          "length": 567,
+          "primary_symbol": "TGFBR2",
+          "symbols": [
+            "TGFBR2"
+          ]
+        }
+      ],
+      "correct_accession": "P37173",
+      "correct_length": 567,
+      "gene": "TGFBR2",
+      "primary_symbol_seen": "TGFBR2",
+      "stored_accession": "P37173",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P84022",
+          "length": 425,
+          "primary_symbol": "SMAD3",
+          "symbols": [
+            "SMAD3",
+            "MADH3"
+          ]
+        }
+      ],
+      "correct_accession": "P84022",
+      "correct_length": 425,
+      "gene": "SMAD3",
+      "primary_symbol_seen": "SMAD3",
+      "stored_accession": "P84022",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P61812",
+          "length": 414,
+          "primary_symbol": "TGFB2",
+          "symbols": [
+            "TGFB2"
+          ]
+        }
+      ],
+      "correct_accession": "P61812",
+      "correct_length": 414,
+      "gene": "TGFB2",
+      "primary_symbol_seen": "TGFB2",
+      "stored_accession": "P61812",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P10600",
+          "length": 412,
+          "primary_symbol": "TGFB3",
+          "symbols": [
+            "TGFB3"
+          ]
+        }
+      ],
+      "correct_accession": "P10600",
+      "correct_length": 412,
+      "gene": "TGFB3",
+      "primary_symbol_seen": "TGFB3",
+      "stored_accession": "P10600",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P62736",
+          "length": 377,
+          "primary_symbol": "ACTA2",
+          "symbols": [
+            "ACTA2",
+            "ACTSA",
+            "ACTVS"
+          ]
+        }
+      ],
+      "correct_accession": "P62736",
+      "correct_length": 377,
+      "gene": "ACTA2",
+      "primary_symbol_seen": "ACTA2",
+      "stored_accession": "P62736",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P35749",
+          "length": 1972,
+          "primary_symbol": "MYH11",
+          "symbols": [
+            "MYH11",
+            "KIAA0866"
+          ]
+        }
+      ],
+      "correct_accession": "P35749",
+      "correct_length": 1972,
+      "gene": "MYH11",
+      "primary_symbol_seen": "MYH11",
+      "stored_accession": "P35749",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q15746",
+          "length": 1914,
+          "primary_symbol": "MYLK",
+          "symbols": [
+            "MYLK",
+            "MLCK",
+            "MLCK1",
+            "MYLK1"
+          ]
+        }
+      ],
+      "correct_accession": "Q15746",
+      "correct_length": 1914,
+      "gene": "MYLK",
+      "primary_symbol_seen": "MYLK",
+      "stored_accession": "Q15746",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P28300",
+          "length": 417,
+          "primary_symbol": "LOX",
+          "symbols": [
+            "LOX"
+          ]
+        }
+      ],
+      "correct_accession": "P28300",
+      "correct_length": 417,
+      "gene": "LOX",
+      "primary_symbol_seen": "LOX",
+      "stored_accession": "P28300",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q13976",
+          "length": 671,
+          "primary_symbol": "PRKG1",
+          "symbols": [
+            "PRKG1",
+            "PRKG1B",
+            "PRKGR1A",
+            "PRKGR1B"
+          ]
+        }
+      ],
+      "correct_accession": "Q13976",
+      "correct_length": 671,
+      "gene": "PRKG1",
+      "primary_symbol_seen": "PRKG1",
+      "stored_accession": "Q13976",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P02461",
+          "length": 1466,
+          "primary_symbol": "COL3A1",
+          "symbols": [
+            "COL3A1"
+          ]
+        }
+      ],
+      "correct_accession": "P02461",
+      "correct_length": 1466,
+      "gene": "COL3A1",
+      "primary_symbol_seen": "COL3A1",
+      "stored_accession": "P02461",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P15502",
+          "length": 786,
+          "primary_symbol": "ELN",
+          "symbols": [
+            "ELN"
+          ]
+        }
+      ],
+      "correct_accession": "P15502",
+      "correct_length": 786,
+      "gene": "ELN",
+      "primary_symbol_seen": "ELN",
+      "stored_accession": "P15502",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P12755",
+          "length": 728,
+          "primary_symbol": "SKI",
+          "symbols": [
+            "SKI"
+          ]
+        }
+      ],
+      "correct_accession": "P12755",
+      "correct_length": 728,
+      "gene": "SKI",
+      "primary_symbol_seen": "SKI",
+      "stored_accession": "P12755",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P31153",
+          "length": 395,
+          "primary_symbol": "MAT2A",
+          "symbols": [
+            "MAT2A",
+            "AMS2",
+            "MATA2"
+          ]
+        }
+      ],
+      "correct_accession": "P31153",
+      "correct_length": 395,
+      "gene": "MAT2A",
+      "primary_symbol_seen": "MAT2A",
+      "stored_accession": "P31153",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P13473",
+          "length": 410,
+          "primary_symbol": "LAMP2",
+          "symbols": [
+            "LAMP2"
+          ]
+        }
+      ],
+      "correct_accession": "P13473",
+      "correct_length": 410,
+      "gene": "LAMP2",
+      "primary_symbol_seen": "LAMP2",
+      "stored_accession": "P13473",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9UGJ0",
+          "length": 569,
+          "primary_symbol": "PRKAG2",
+          "symbols": [
+            "PRKAG2"
+          ]
+        }
+      ],
+      "correct_accession": "Q9UGJ0",
+      "correct_length": 569,
+      "gene": "PRKAG2",
+      "primary_symbol_seen": "PRKAG2",
+      "stored_accession": "Q9UGJ0",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q9UHE5",
+          "length": 227,
+          "primary_symbol": "NAT8",
+          "symbols": [
+            "NAT8",
+            "CML1",
+            "GLA",
+            "TSC501"
+          ]
+        },
+        {
+          "accession": "P06280",
+          "length": 429,
+          "primary_symbol": "GLA",
+          "symbols": [
+            "GLA"
+          ]
+        }
+      ],
+      "correct_accession": "P06280",
+      "correct_length": 429,
+      "gene": "GLA",
+      "primary_symbol_seen": "NAT8",
+      "stored_accession": "Q9UHE5",
+      "verdict": "wrong_accession"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "Q06124",
+          "length": 593,
+          "primary_symbol": "PTPN11",
+          "symbols": [
+            "PTPN11",
+            "PTP2C",
+            "SHPTP2"
+          ]
+        }
+      ],
+      "correct_accession": "Q06124",
+      "correct_length": 593,
+      "gene": "PTPN11",
+      "primary_symbol_seen": "PTPN11",
+      "stored_accession": "Q06124",
+      "verdict": "primary_match"
+    },
+    {
+      "candidates": [
+        {
+          "accession": "P04049",
+          "length": 648,
+          "primary_symbol": "RAF1",
+          "symbols": [
+            "RAF1",
+            "RAF"
+          ]
+        }
+      ],
+      "correct_accession": "P04049",
+      "correct_length": 648,
+      "gene": "RAF1",
+      "primary_symbol_seen": "RAF1",
+      "stored_accession": "P04049",
+      "verdict": "primary_match"
+    }
+  ]
+}
