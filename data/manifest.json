@@ -1,0 +1,42 @@
+{
+  "file_count": 9,
+  "files": {
+    "data/afdb/afdb_index.json": {
+      "bytes": 31425,
+      "sha256": "cea543ce7b1065f55ba59758a4974b4d5378ab5ba6988090ee2681f5a61e75b8"
+    },
+    "data/clinvar/clinvar_panel_meta.json": {
+      "bytes": 1482,
+      "sha256": "d2b74780aa6532769e5f17f864c1040415f6018252bbe80d458f59efa1bb150d"
+    },
+    "data/clinvar/clinvar_panel_variants.tsv": {
+      "bytes": 95235134,
+      "sha256": "56725e0c52b692cd49c729c37e995bd3af473550575c46fc5bafac58d0b351fd"
+    },
+    "data/clinvar/variant_summary.txt.gz": {
+      "bytes": 450706229,
+      "sha256": "5dc8016a1cfe9345d38f478757debaf3f07597435682c3d9a9f54b906e0b027a"
+    },
+    "data/gene_panel/MANE_summary.txt.gz": {
+      "bytes": 1115288,
+      "sha256": "d10ace2720681a3b2e0eefd9da4f551274a6b4141ac9bfd6a2565dfb6e9ad55c"
+    },
+    "data/gene_panel/panel_enrichment.json": {
+      "bytes": 28594,
+      "sha256": "920826883d55faa6b92e48508d32554a5c4705eb302aeb2adf677b776739b04a"
+    },
+    "data/gene_panel/panel_v1.json": {
+      "bytes": 14543,
+      "sha256": "50c4a941e4e8a57220070479e5639093bf3b85aaa9685309071da25618bab997"
+    },
+    "eval/golden_sets/golden50.json": {
+      "bytes": 20992,
+      "sha256": "45f2469da61f0f0a3fb0ecd77f9c2ddf0467d7a2c60cb003864bf554923cc3e3"
+    },
+    "eval/golden_sets/seed_variants.json": {
+      "bytes": 3379,
+      "sha256": "37640efc038c2079e72cbb382a349f25ce4c34250507fd869d78cfa916b3eeae"
+    }
+  },
+  "generated": "2026-09-29T03:21:35+0000"
+}
