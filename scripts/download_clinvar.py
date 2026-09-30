@@ -43,6 +43,13 @@ COLUMNS = [
     "RCVaccession",
     "ReviewStatus",
     "OriginSimple",
+    # GRCh38 coordinates (primary for CV-* golden variants; the gnomAD
+    # slicer and any VCF-style consumer needs them, ClinVar-native)
+    "Chromosome",
+    "PositionVCF",
+    "ReferenceAlleleVCF",
+    "AlternateAlleleVCF",
+    "ChromosomeAccession",
 ]
 
 _HGVS_IN_NAME = re.compile(r"^(N[MR]_\d+\.\d+)(?:\([^)]+\))?:(c\.\S+?)(?:\s*\(.*\))?$")

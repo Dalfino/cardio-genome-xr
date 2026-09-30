@@ -54,7 +54,13 @@ def main() -> int:
         "--min-plddt", type=float, default=50.0, help="flag structures below this threshold"
     )
     ap.add_argument("--with-files", action="store_true", help="also store PDB files")
+    ap.add_argument(
+        "--genes",
+        default="",
+        help="comma-separated gene symbols to include (default: all panel genes)",
+    )
     args = ap.parse_args()
+    selected = {g.strip().upper() for g in args.genes.split(",") if g.strip()}
 
     enrich_path = REPO_ROOT / args.enrichment
     if not enrich_path.exists():
@@ -65,14 +71,21 @@ def main() -> int:
     af_dir = REPO_ROOT / args.af_dir if not Path(args.af_dir).is_absolute() else Path(args.af_dir)
     af_dir.mkdir(parents=True, exist_ok=True)
 
+    index_path = af_dir / "afdb_index.json"
     index = {
         "updated": time.strftime("%Y-%m-%d"),
         "source": "AlphaFold DB (CC-BY 4.0)",
         "proteins": {},
     }
+    if index_path.exists() and selected:
+        # filtered re-runs merge into the existing index (accumulate, never clobber)
+        old = json.loads(index_path.read_text(encoding="utf-8"))
+        index["proteins"].update(old.get("proteins", {}))
     ok, skipped, failed = 0, 0, []
     for gene in panel["genes"]:
         sym = gene["symbol"]
+        if selected and sym not in selected:
+            continue
         acc = overlay.get("genes", {}).get(sym, {}).get("uniprot")
         if not acc:
             skipped += 1
@@ -107,9 +120,7 @@ def main() -> int:
             failed.append({"symbol": sym, "error": type(exc).__name__})
 
     index["report"] = {"ok": ok, "skipped_no_uniprot": skipped, "failed": failed}
-    (af_dir / "afdb_index.json").write_text(
-        json.dumps(index, indent=2, sort_keys=True), encoding="utf-8"
-    )
+    index_path.write_text(json.dumps(index, indent=2, sort_keys=True), encoding="utf-8")
     print(f"AlphaFold index: {ok} proteins, {skipped} skipped (no UniProt), {len(failed)} failed")
     return 0
 

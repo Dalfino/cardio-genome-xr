@@ -1,12 +1,12 @@
 {
   "suite": "golden_ingest",
-  "ts": "2026-09-29T03:22:39+0000",
+  "ts": "2026-09-30T04:48:45+0000",
   "source": "eval/golden_sets/golden50.json",
   "provenance": {
     "seeds": "eval/golden_sets/seed_variants.json (hand curation)",
     "clinvar": {
-      "retrieved": "2026-09-29",
-      "source_sha256": "5dc8016a1cfe9345d38f478757debaf3f07597435682c3d9a9f54b906e0b027a",
+      "retrieved": "2026-09-30",
+      "source_sha256": "a6a58df4d9049c9187a79a8fb4e70f1f3b5550e1708c6c74b7be0b268f5032da",
       "time_split_rule": "train: LastEvaluated year <= 2023; test: >= 2024 (paper A discipline)"
     }
   },
@@ -45,7 +45,7 @@
     },
     {
       "id": "SEED-004",
-      "hgvs": "NM_000371.4:c.425G>A",
+      "hgvs": "NM_000371.4:c.424G>A",
       "parsed": true,
       "deterministic": true,
       "resolved_gene": "TTR",
@@ -53,7 +53,7 @@
     },
     {
       "id": "SEED-005",
-      "hgvs": "NM_170707.4:c.991C>T",
+      "hgvs": "NM_170707.4:c.1357C>T",
       "parsed": true,
       "deterministic": true,
       "resolved_gene": "LMNA",
@@ -61,7 +61,7 @@
     },
     {
       "id": "SEED-006",
-      "hgvs": "NM_000335.5:c.3578G>A",
+      "hgvs": "NM_000335.5:c.3575G>A",
       "parsed": true,
       "deterministic": true,
       "resolved_gene": "SCN5A",
@@ -69,7 +69,7 @@
     },
     {
       "id": "SEED-007",
-      "hgvs": "NM_000238.3:c.1882G>A",
+      "hgvs": "NM_000238.4:c.1882G>A",
       "parsed": true,
       "deterministic": true,
       "resolved_gene": "KCNH2",
@@ -93,7 +93,7 @@
     },
     {
       "id": "SEED-010",
-      "hgvs": "NM_000138.5:c.3587G>A",
+      "hgvs": "NM_000138.5:c.5966G>T",
       "parsed": true,
       "deterministic": true,
       "resolved_gene": "FBN1",

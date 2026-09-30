@@ -21,19 +21,26 @@ off. No patient data — public open databases only.
 - **Track B — CardioFlow Twin:** FNO surrogates over SimVascular CFD for
   near-real-time transvalvular hemodynamic screening (planned, Phase 18+).
 
-## Quickstart (Phase A1 services)
+## Quickstart (Phase A2 services)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-make install          # installs cgen-core + service requirements
-make test             # full test suite (offline-safe)
-make up-panel         # gene-panel service      → http://localhost:8202
-make up-ingest        # variant-ingest service  → http://localhost:8201
+make install          # installs cgen-core + all service requirements
+make test             # full test suite (offline-safe, 114 tests)
+make up-panel         # gene-panel           → http://localhost:8202
+make up-ingest        # variant-ingest        → http://localhost:8201
+make up-esm           # esm-scorer (stub)     → http://localhost:8203
+make up-structure     # structure-mapper      → http://localhost:8204
+make up-splice        # splice-scorer         → http://localhost:8205
+make up-freq          # frequency-annotator   → http://localhost:8206
 
-# Data spine (optional now, required from A2):
-make fetch-mane       # resolve MANE Select transcripts for the panel (Ensembl)
-make download-uniprot # UniProt accessions + function summaries
-make download-clinvar # ClinVar panel-gene variant summary + hashed manifest
+# Pipeline gate (offline-safe):
+make features         # golden-set feature table → eval/reports/golden_features.json
+make eval-golden      # golden-set parse/normalize gate
+
+# ESM-2 real pass (Kaggle T4 — see docs/compute_runbook.md):
+make export-seq       # panel_sequences.fasta for the notebook
+make esm-plan         # budget dry-run (0.92 T4-h for the golden set)
 ```
 
 Example:
@@ -49,7 +56,7 @@ curl -s -XPOST localhost:8201/v1/ingest/hgvs \
 
 | Path | Purpose |
 |---|---|
-| `services/` | Track A microservices (variant-ingest 8201, gene-panel 8202, more from Phase A2) |
+| `services/` | Track A microservices: variant-ingest 8201, gene-panel 8202, esm-scorer 8203, structure-mapper 8204, splice-scorer 8205, frequency-annotator 8206 (acmg-aggregator 8207 + report-builder 8208 + orchestrator 8280 land A3/A4) |
 | `packages/cgen-core/` | Shared package: config, audit log, auth, model registry, FHIR builders, cache |
 | `data/` | Curated panel + downloaded open datasets; every file hashed in `data/manifest.json` |
 | `scripts/` | Downloaders, MANE resolver, manifest builder, golden-set builder |
@@ -68,10 +75,18 @@ curl -s -XPOST localhost:8201/v1/ingest/hgvs \
 4. **The gene panel v1 is manually curated** — ClinGen gene-disease validity
    ratings and MANE transcripts are fetched by script and marked `null` until
    fetched; `tier` is a curation-confidence label, not a clinical assertion.
-5. **Seed variants in `eval/golden_sets/` are hand-entered** and validated
-   through the pipeline (VariantValidator cross-check where online); they are
+5. **Seed variants in `eval/golden_sets/` are hand-entered** and verified
+   against Ensembl VEP + ClinVar canonical records (seed set v1.1.0 repaired
+   2026-09-30 — five fixes, provenance in the seed file); they remain
    developer fixtures, not a curated clinical reference set.
-6. Track B surrogate errors are **screening-grade** (target ≤ 10% on
+6. **No AlphaFold structure for FBN1/TTN/RYR2** — these exceed the AlphaFold
+   DB ~2,700 aa cutoff (verified live, not transient). Their variants get
+   `structure_available: false`, never fabricated features.
+7. **Allele frequencies are exome-only** (gnomAD v4.1 exomes, AN ≈ 1.46M);
+   the official gnomAD AF merges genomes — never compared apples-to-oranges.
+8. **Calibration probabilities are absent until fitted** — the calibration
+   module ships unfitted on purpose; no fake confidence numbers.
+9. Track B surrogate errors are **screening-grade** (target ≤ 10% on
    transvalvular gradient vs CFD), never final-planning-grade.
 
 ## Conventions

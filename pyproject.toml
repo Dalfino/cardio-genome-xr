@@ -3,6 +3,11 @@ testpaths = [
     "packages/cgen-core/tests",
     "services/gene-panel/tests",
     "services/variant-ingest/tests",
+    "services/esm-scorer/tests",
+    "services/structure-mapper/tests",
+    "services/splice-scorer/tests",
+    "services/frequency-annotator/tests",
+    "services/acmg-aggregator/tests",
     "tests",
 ]
 addopts = "-ra"

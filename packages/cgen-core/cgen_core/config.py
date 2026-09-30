@@ -22,6 +22,11 @@ class Settings:
     enrichment_path: Path = Path("data/gene_panel/panel_enrichment.json")
     golden_set_path: Path = Path("eval/golden_sets/seed_variants.json")
     manifest_path: Path = Path("data/manifest.json")
+    cache_root: Path = Path("data/cache")
+    afdb_dir: Path = Path("data/afdb")
+    clinvar_dir: Path = Path("data/clinvar")
+    gnomad_dir: Path = Path("data/gnomad")
+    model_registry_path: Path = Path("data/model_registry.json")
     api_token: str | None = None
     extra: dict[str, str] = field(default_factory=dict)
 
@@ -40,6 +45,11 @@ class Settings:
                 _env("CGX_GOLDEN_SET_PATH", "eval/golden_sets/seed_variants.json")
             ),
             manifest_path=Path(_env("CGX_MANIFEST_PATH", "data/manifest.json")),
+            cache_root=Path(_env("CGX_CACHE_ROOT", "data/cache")),
+            afdb_dir=Path(_env("CGX_AFDB_DIR", "data/afdb")),
+            clinvar_dir=Path(_env("CGX_CLINVAR_DIR", "data/clinvar")),
+            gnomad_dir=Path(_env("CGX_GNOMAD_DIR", "data/gnomad")),
+            model_registry_path=Path(_env("CGX_MODEL_REGISTRY", "data/model_registry.json")),
             api_token=token if token else None,
         )
 

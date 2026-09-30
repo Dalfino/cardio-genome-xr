@@ -1,0 +1,1404 @@
+{
+  "honesty_notes": [
+    "exomes-only AN (~1.46M); official gnomAD AF merges genomes",
+    "absence in gnomAD is NOT evidence of absence (PM2 needs coverage)"
+  ],
+  "n_absent": 13,
+  "n_found": 37,
+  "n_unresolved": 0,
+  "n_variants": 50,
+  "rows": [
+    {
+      "condition": "HCM",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84045e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99272e-07,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "complement_matched": false,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23429278,
+          "ref": "C"
+        },
+        "record_sha256": "e7fbeb4a318f8262",
+        "rsid": "rs121913624"
+      },
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "id": "SEED-001"
+    },
+    {
+      "condition": "HCM",
+      "gene": "MYBPC3",
+      "gnomad": {
+        "ac": 220,
+        "af": 0.00015051,
+        "af_pop": {
+          "afr": 5.97372e-05,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.000187973,
+          "sas": 2.31863e-05
+        },
+        "an": 1461698,
+        "complement_matched": false,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "A",
+          "chrom": "chr11",
+          "pos": 47342698,
+          "ref": "G"
+        },
+        "record_sha256": "bb7564a222c89402",
+        "rsid": "rs375882485"
+      },
+      "hgvs": "NM_000256.3:c.1504C>T",
+      "id": "SEED-002"
+    },
+    {
+      "condition": "LQT1",
+      "gene": "KCNQ1",
+      "gnomad": {
+        "ac": 23,
+        "af": 1.57535e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.07134e-05,
+          "sas": 0.0
+        },
+        "an": 1459990,
+        "complement_matched": true,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr11",
+          "pos": 2583535,
+          "ref": "C"
+        },
+        "record_sha256": "06cfcb702710a111",
+        "rsid": "rs12720459"
+      },
+      "hgvs": "NM_000218.3:c.1022C>T",
+      "id": "SEED-003"
+    },
+    {
+      "condition": "Hereditary ATTR amyloidosis (cardiac)",
+      "gene": "TTR",
+      "gnomad": {
+        "ac": 722,
+        "af": 0.000493894,
+        "af_pop": {
+          "afr": 0.017503,
+          "amr": 0.000827296,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.6079e-05,
+          "sas": 0.000127524
+        },
+        "an": 1461852,
+        "complement_matched": false,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "afr",
+        "query": {
+          "alt": "A",
+          "chrom": "chr18",
+          "pos": 31598655,
+          "ref": "G"
+        },
+        "record_sha256": "ec3199b375fcaeed",
+        "rsid": "rs76992529"
+      },
+      "hgvs": "NM_000371.4:c.424G>A",
+      "id": "SEED-004"
+    },
+    {
+      "condition": "LMNA cardiolaminopathy (DCM/conduction disease)",
+      "gene": "LMNA",
+      "gnomad": {
+        "ac": 0,
+        "af": 0.0,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "an": 1441368,
+        "complement_matched": true,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": null,
+        "query": {
+          "alt": "T",
+          "chrom": "chr1",
+          "pos": 156136413,
+          "ref": "C"
+        },
+        "record_sha256": "f25102305406d0ef",
+        "rsid": null
+      },
+      "hgvs": "NM_170707.4:c.1357C>T",
+      "id": "SEED-005"
+    },
+    {
+      "condition": "LQT3/Brugada overlap (contested; ClinVar: Benign/Likely benign)",
+      "gene": "SCN5A",
+      "gnomad": {
+        "ac": 4151,
+        "af": 0.00284878,
+        "af_pop": {
+          "afr": 0.000239363,
+          "amr": 0.000407646,
+          "asj": 0.0,
+          "eas": 0.0611218,
+          "nfe": 0.00110453,
+          "sas": 0.000867974
+        },
+        "an": 1457116,
+        "complement_matched": false,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "eas",
+        "query": {
+          "alt": "T",
+          "chrom": "chr3",
+          "pos": 38575385,
+          "ref": "C"
+        },
+        "record_sha256": "c56a49d9ff924e23",
+        "rsid": "rs41261344"
+      },
+      "hgvs": "NM_000335.5:c.3575G>A",
+      "id": "SEED-006"
+    },
+    {
+      "condition": "LQT2",
+      "gene": "KCNH2",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84054e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99276e-07,
+          "sas": 0.0
+        },
+        "an": 1461872,
+        "complement_matched": false,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr7",
+          "pos": 150951511,
+          "ref": "C"
+        },
+        "record_sha256": "47dfc55c279ba16d",
+        "rsid": "rs121912507"
+      },
+      "hgvs": "NM_000238.4:c.1882G>A",
+      "id": "SEED-007"
+    },
+    {
+      "condition": "Fabry disease (cardiac variant)",
+      "gene": "GLA",
+      "gnomad": {
+        "ac": 38,
+        "af": 3.48666e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 4.42916e-05,
+          "sas": 0.0
+        },
+        "an": 1089867,
+        "complement_matched": false,
+        "coord_source": "vep",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "C",
+          "chrom": "chrX",
+          "pos": 101398942,
+          "ref": "T"
+        },
+        "record_sha256": "4bf6077d4ca02787",
+        "rsid": "rs28935197"
+      },
+      "hgvs": "NM_000169.3:c.644A>G",
+      "id": "SEED-008"
+    },
+    {
+      "condition": "ARVC",
+      "gene": "PKP2",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "C",
+          "chrom": "chr12",
+          "coord_source": "vep",
+          "pos": 32802558,
+          "ref": "T"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "id": "SEED-009"
+    },
+    {
+      "condition": "Marfan syndrome",
+      "gene": "FBN1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "A",
+          "chrom": "chr15",
+          "coord_source": "vep",
+          "pos": 48444612,
+          "ref": "C"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000138.5:c.5966G>T",
+      "id": "SEED-010"
+    },
+    {
+      "condition": "Likely pathogenic",
+      "gene": "FBN1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "A",
+          "chrom": "chr15",
+          "coord_source": "clinvar-spdi",
+          "pos": 48425413,
+          "ref": "C"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000138.5:c.7409G>T",
+      "id": "CV-1098776"
+    },
+    {
+      "condition": "Likely benign",
+      "gene": "TNNT2",
+      "gnomad": {
+        "ac": 763,
+        "af": 0.000522947,
+        "af_pop": {
+          "afr": 0.000119546,
+          "amr": 0.000337853,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.000641646,
+          "sas": 1.17589e-05
+        },
+        "an": 1459038,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "A",
+          "chrom": "chr1",
+          "pos": 201359245,
+          "ref": "G"
+        },
+        "record_sha256": "0f042ba0f9d8044e",
+        "rsid": "rs121964857"
+      },
+      "hgvs": "NM_001276345.2:c.862C>T",
+      "id": "CV-12411"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "TNNI3",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84095e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99319e-07,
+          "sas": 0.0
+        },
+        "an": 1461786,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr19",
+          "pos": 55151892,
+          "ref": "C"
+        },
+        "record_sha256": "9bf69bdbccd2e879",
+        "rsid": "rs104894729"
+      },
+      "hgvs": "NM_000363.5:c.575G>A",
+      "id": "CV-12424"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "FBN1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "T",
+          "chrom": "chr15",
+          "coord_source": "clinvar-spdi",
+          "pos": 48470684,
+          "ref": "C"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000138.5:c.4409G>A",
+      "id": "CV-1325422"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "FBN1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "-",
+          "chrom": "chr15",
+          "coord_source": "clinvar-spdi",
+          "pos": 48425439,
+          "ref": "G"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000138.5:c.7383del",
+      "id": "CV-1325453"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 11,
+        "af": 7.53407e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 7.65638e-05,
+          "eas": 0.0,
+          "nfe": 3.6025e-06,
+          "sas": 0.0
+        },
+        "an": 1460034,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "G",
+          "chrom": "chr12",
+          "pos": 112477719,
+          "ref": "A"
+        },
+        "record_sha256": "4bc8e4c5ba31b67a",
+        "rsid": "rs28933386"
+      },
+      "hgvs": "NM_002834.5:c.922A>G",
+      "id": "CV-13326"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.87525e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 9.04506e-07,
+          "sas": 0.0
+        },
+        "an": 1454492,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "G",
+          "chrom": "chr12",
+          "pos": 112473023,
+          "ref": "A"
+        },
+        "record_sha256": "22397bebd434b30a",
+        "rsid": "rs121918456"
+      },
+      "hgvs": "NM_002834.5:c.836A>G",
+      "id": "CV-13328"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84473e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99891e-07,
+          "sas": 0.0
+        },
+        "an": 1460978,
+        "complement_matched": true,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "G",
+          "chrom": "chr12",
+          "pos": 112450364,
+          "ref": "T"
+        },
+        "record_sha256": "7bdfce129d666f71",
+        "rsid": null
+      },
+      "hgvs": "NM_002834.5:c.184T>G",
+      "id": "CV-13329"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 7,
+        "af": 4.79215e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 6.30071e-06,
+          "sas": 0.0
+        },
+        "an": 1460722,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr12",
+          "pos": 112488466,
+          "ref": "C"
+        },
+        "record_sha256": "336e6f92a926cce2",
+        "rsid": "rs121918457"
+      },
+      "hgvs": "NM_002834.5:c.1403C>T",
+      "id": "CV-13331"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 12,
+        "af": 8.21378e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23654e-05,
+          "asj": 0.0,
+          "eas": 2.51953e-05,
+          "nfe": 8.09919e-06,
+          "sas": 1.15977e-05
+        },
+        "an": 1460960,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "eas",
+        "query": {
+          "alt": "G",
+          "chrom": "chr12",
+          "pos": 112450368,
+          "ref": "A"
+        },
+        "record_sha256": "e60153b82faabf64",
+        "rsid": "rs121918459"
+      },
+      "hgvs": "NM_002834.5:c.188A>G",
+      "id": "CV-13333"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "A",
+          "chrom": "chr12",
+          "coord_source": "clinvar-spdi",
+          "pos": 112488444,
+          "ref": "G"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_002834.5:c.1381G>A",
+      "id": "CV-13342"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "C",
+          "chrom": "chr12",
+          "coord_source": "clinvar-spdi",
+          "pos": 112488454,
+          "ref": "G"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_002834.5:c.1391G>C",
+      "id": "CV-13343"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 14,
+        "af": 9.57668e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23594e-05,
+          "asj": 0.0,
+          "eas": 2.51889e-05,
+          "nfe": 1.07913e-05,
+          "sas": 0.0
+        },
+        "an": 1461884,
+        "complement_matched": true,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "eas",
+        "query": {
+          "alt": "C",
+          "chrom": "chr12",
+          "pos": 112489105,
+          "ref": "A"
+        },
+        "record_sha256": "70a5379a518b8f1b",
+        "rsid": "rs121918470"
+      },
+      "hgvs": "NM_002834.5:c.1529A>C",
+      "id": "CV-13344"
+    },
+    {
+      "condition": "Benign",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 87,
+        "af": 5.95154e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.000973868
+        },
+        "an": 1461806,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "sas",
+        "query": {
+          "alt": "G",
+          "chrom": "chr12",
+          "pos": 112446314,
+          "ref": "A"
+        },
+        "record_sha256": "f940119ae57e896c",
+        "rsid": "rs587778635"
+      },
+      "hgvs": "NM_002834.5:c.53A>G",
+      "id": "CV-135112"
+    },
+    {
+      "condition": "Likely pathogenic",
+      "gene": "FBN1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "G",
+          "chrom": "chr15",
+          "coord_source": "clinvar-spdi",
+          "pos": 48613058,
+          "ref": "A"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000138.5:c.199T>C",
+      "id": "CV-1380036"
+    },
+    {
+      "condition": "Benign",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 71,
+        "af": 4.8608e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.00134156,
+          "asj": 0.0,
+          "eas": 0.000100756,
+          "nfe": 4.49639e-06,
+          "sas": 0.0
+        },
+        "an": 1460666,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "amr",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23429794,
+          "ref": "C"
+        },
+        "record_sha256": "988915aaef0b01b4",
+        "rsid": "rs572672362"
+      },
+      "hgvs": "NM_000257.4:c.1119G>A",
+      "id": "CV-138391"
+    },
+    {
+      "condition": "Benign",
+      "gene": "PTPN11",
+      "gnomad": {
+        "ac": 45,
+        "af": 3.07875e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.000760422,
+          "asj": 0.0,
+          "eas": 2.51902e-05,
+          "nfe": 6.29603e-06,
+          "sas": 1.15942e-05
+        },
+        "an": 1461632,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "amr",
+        "query": {
+          "alt": "A",
+          "chrom": "chr12",
+          "pos": 112502194,
+          "ref": "G"
+        },
+        "record_sha256": "e57ea497e23beca4",
+        "rsid": "rs374896287"
+      },
+      "hgvs": "NM_002834.5:c.1650G>A",
+      "id": "CV-138843"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "RAF1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "A",
+          "chrom": "chr3",
+          "coord_source": "clinvar-spdi",
+          "pos": 12604200,
+          "ref": "G"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_002880.4:c.770C>T",
+      "id": "CV-13957"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "RAF1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "A",
+          "chrom": "chr3",
+          "coord_source": "clinvar-spdi",
+          "pos": 12604189,
+          "ref": "G"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_002880.4:c.781C>T",
+      "id": "CV-13958"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "RAF1",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "C",
+          "chrom": "chr3",
+          "coord_source": "clinvar-spdi",
+          "pos": 12584624,
+          "ref": "G"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_002880.4:c.1837C>G",
+      "id": "CV-13960"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84045e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99272e-07,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23429278,
+          "ref": "C"
+        },
+        "record_sha256": "e7fbeb4a318f8262",
+        "rsid": "rs121913624"
+      },
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "id": "CV-14087"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 5,
+        "af": 3.42023e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 2.51889e-05,
+          "nfe": 3.59709e-06,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "eas",
+        "query": {
+          "alt": "A",
+          "chrom": "chr14",
+          "pos": 23429005,
+          "ref": "G"
+        },
+        "record_sha256": "5342d9c48e3f3d0b",
+        "rsid": "rs121913625"
+      },
+      "hgvs": "NM_000257.4:c.1357C>T",
+      "id": "CV-14089"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 7,
+        "af": 4.78831e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 6.2949e-06,
+          "sas": 0.0
+        },
+        "an": 1461894,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "G",
+          "chrom": "chr14",
+          "pos": 23427723,
+          "ref": "C"
+        },
+        "record_sha256": "4c8e14a7d5d1c37e",
+        "rsid": "rs121913626"
+      },
+      "hgvs": "NM_000257.4:c.1750G>C",
+      "id": "CV-14090"
+    },
+    {
+      "condition": "Likely pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84045e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99271e-07,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23423984,
+          "ref": "C"
+        },
+        "record_sha256": "58b6b0cf5a334120",
+        "rsid": "rs121913629"
+      },
+      "hgvs": "NM_000257.4:c.2845G>A",
+      "id": "CV-14093"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 33,
+        "af": 2.25772e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.78815e-05,
+          "sas": 1.15942e-05
+        },
+        "an": 1461652,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "A",
+          "chrom": "chr14",
+          "pos": 23425814,
+          "ref": "G"
+        },
+        "record_sha256": "c63cbd1224950bb8",
+        "rsid": "rs121913630"
+      },
+      "hgvs": "NM_000257.4:c.2167C>T",
+      "id": "CV-14095"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 4,
+        "af": 2.7362e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 3.59709e-06,
+          "sas": 0.0
+        },
+        "an": 1461882,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "C",
+          "chrom": "chr14",
+          "pos": 23424107,
+          "ref": "G"
+        },
+        "record_sha256": "e389e6a071db1183",
+        "rsid": "rs121913631"
+      },
+      "hgvs": "NM_000257.4:c.2722C>G",
+      "id": "CV-14097"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 2,
+        "af": 1.3683e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99408e-07,
+          "sas": 0.0
+        },
+        "an": 1461672,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "G",
+          "chrom": "chr14",
+          "pos": 23425760,
+          "ref": "C"
+        },
+        "record_sha256": "105d54b8bf26c79b",
+        "rsid": "rs121913632"
+      },
+      "hgvs": "NM_000257.4:c.2221G>C",
+      "id": "CV-14098"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 5,
+        "af": 3.42023e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 4.49636e-06,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "A",
+          "chrom": "chr14",
+          "pos": 23429279,
+          "ref": "G"
+        },
+        "record_sha256": "0c5552a2acfafc02",
+        "rsid": "rs3218714"
+      },
+      "hgvs": "NM_000257.4:c.1207C>T",
+      "id": "CV-14102"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 4,
+        "af": 2.73691e-06,
+        "af_pop": {
+          "afr": 2.98793e-05,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.69782e-06,
+          "sas": 0.0
+        },
+        "an": 1461500,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "afr",
+        "query": {
+          "alt": "A",
+          "chrom": "chr14",
+          "pos": 23425971,
+          "ref": "G"
+        },
+        "record_sha256": "1c07680d0b41b67c",
+        "rsid": "rs121913637"
+      },
+      "hgvs": "NM_000257.4:c.2155C>T",
+      "id": "CV-14104"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "coord_source": "clinvar-spdi",
+          "pos": 23425980,
+          "ref": "C"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000257.4:c.2146G>A",
+      "id": "CV-14105"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "found": false,
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "coord_source": "clinvar-spdi",
+          "pos": 23425970,
+          "ref": "C"
+        },
+        "reason": "no REF/ALT match in gnomAD v4.1 exomes slice"
+      },
+      "hgvs": "NM_000257.4:c.2156G>A",
+      "id": "CV-14107"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84053e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23604e-05,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "an": 1461874,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "amr",
+        "query": {
+          "alt": "G",
+          "chrom": "chr14",
+          "pos": 23427879,
+          "ref": "A"
+        },
+        "record_sha256": "f2fd9b0f03aeca1c",
+        "rsid": "rs121913642"
+      },
+      "hgvs": "NM_000257.4:c.1594T>C",
+      "id": "CV-14108"
+    },
+    {
+      "condition": "Likely pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 9,
+        "af": 6.15825e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 7.19424e-06,
+          "sas": 0.0
+        },
+        "an": 1461454,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "A",
+          "chrom": "chr14",
+          "pos": 23415652,
+          "ref": "G"
+        },
+        "record_sha256": "55821f170b252474",
+        "rsid": "rs121913650"
+      },
+      "hgvs": "NM_000257.4:c.5134C>T",
+      "id": "CV-14118"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 1,
+        "af": 6.84053e-07,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99272e-07,
+          "sas": 0.0
+        },
+        "an": 1461876,
+        "complement_matched": true,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23424839,
+          "ref": "C"
+        },
+        "record_sha256": "817d226ac2559fd5",
+        "rsid": "rs36211715"
+      },
+      "hgvs": "NM_000257.4:c.2609G>A",
+      "id": "CV-14120"
+    },
+    {
+      "condition": "Benign",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 97,
+        "af": 6.63523e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23594e-05,
+          "asj": 0.0,
+          "eas": 0.00128463,
+          "nfe": 3.41723e-05,
+          "sas": 3.47794e-05
+        },
+        "an": 1461894,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "eas",
+        "query": {
+          "alt": "A",
+          "chrom": "chr14",
+          "pos": 23429040,
+          "ref": "G"
+        },
+        "record_sha256": "91ecd1a0d9e78da6",
+        "rsid": "rs121913653"
+      },
+      "hgvs": "NM_000257.4:c.1322C>T",
+      "id": "CV-14122"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 28,
+        "af": 1.91534e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.51796e-05,
+          "sas": 0.0
+        },
+        "an": 1461882,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "C",
+          "chrom": "chr14",
+          "pos": 23424112,
+          "ref": "T"
+        },
+        "record_sha256": "ce9caa6eba89c327",
+        "rsid": "rs267606908"
+      },
+      "hgvs": "NM_000257.4:c.2717A>G",
+      "id": "CV-14125"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 5,
+        "af": 3.42023e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 2.51889e-05,
+          "nfe": 3.59709e-06,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "complement_matched": true,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "eas",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23429005,
+          "ref": "G"
+        },
+        "record_sha256": "5342d9c48e3f3d0b",
+        "rsid": "rs121913625"
+      },
+      "hgvs": "NM_000257.4:c.1357C>A",
+      "id": "CV-14129"
+    },
+    {
+      "condition": "Pathogenic",
+      "gene": "MYH7",
+      "gnomad": {
+        "ac": 22,
+        "af": 1.50496e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 1.7986e-06,
+          "sas": 1.15931e-05
+        },
+        "an": 1461832,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "sas",
+        "query": {
+          "alt": "T",
+          "chrom": "chr14",
+          "pos": 23422267,
+          "ref": "C"
+        },
+        "record_sha256": "52405c02960ea230",
+        "rsid": "rs587782962"
+      },
+      "hgvs": "NM_000257.4:c.3158G>A",
+      "id": "CV-155814"
+    },
+    {
+      "condition": "Likely benign",
+      "gene": "MYBPC3",
+      "gnomad": {
+        "ac": 0,
+        "af": 0.0,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "an": 1450042,
+        "complement_matched": true,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": null,
+        "query": {
+          "alt": "T",
+          "chrom": "chr11",
+          "pos": 47341180,
+          "ref": "C"
+        },
+        "record_sha256": "7f6faab3ac5e0e84",
+        "rsid": null
+      },
+      "hgvs": "NM_000256.3:c.1855G>A",
+      "id": "CV-161303"
+    },
+    {
+      "condition": "Benign",
+      "gene": "MYBPC3",
+      "gnomad": {
+        "ac": 1254,
+        "af": 0.000867999,
+        "af_pop": {
+          "afr": 0.000216303,
+          "amr": 7.04953e-05,
+          "asj": 7.81067e-05,
+          "eas": 0.0,
+          "nfe": 0.00107253,
+          "sas": 0.0
+        },
+        "an": 1444702,
+        "complement_matched": false,
+        "coord_source": "clinvar-spdi",
+        "found": true,
+        "grpmax": "nfe",
+        "query": {
+          "alt": "G",
+          "chrom": "chr11",
+          "pos": 47352635,
+          "ref": "C"
+        },
+        "record_sha256": "f342c29e139ffb7a",
+        "rsid": "rs201278114"
+      },
+      "hgvs": "NM_000256.3:c.13G>C",
+      "id": "CV-161305"
+    }
+  ],
+  "source": {
+    "bucket_base": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/exomes",
+    "contig_index_sha256": {
+      "chr1": "72dc82083ae9debf754e61f7fd0328cfc1d6e2d4bb13be7c88cbef075a056a5b",
+      "chr11": "3ada2fdaf589b7802292d5e5d2f2a21ce9b041341a9bd44d004827326683d34c",
+      "chr12": "2928934e114d339ab17ac61dd30836c09a2b63a2d6583ca8d4367a6b05204686",
+      "chr14": "7c75afe0022a8635186c23c8a9ebebede521d56559e91a841861514dc71933c5",
+      "chr15": "66ffca01853781d34dad8ce331fc1cc4a368becdc989817c7a62bdcd3080430e",
+      "chr18": "0739529d1bded5db551dffe1ccaa157649bd5ab8b5614a70f602ab8745eb2ccf",
+      "chr19": "0b661c09e89355aa210e83e12db6d536aad855b15ba3b8e3c45b9bf2bf0b0d74",
+      "chr3": "1b2ebbd0c79f6b97b1408ca76c8e1abb80158d3bc1cba396a1b08479d9d3c69a",
+      "chr7": "11126f26ac8144cd8250530cb1ece359908c8dfa568d4d10ae091664ef4936da",
+      "chrX": "90d9d9684dde8f0c8982d314490d4e36b046d6b76ba4ce534685f0e0a4cbb0f7"
+    },
+    "coordinates": {
+      "cv_variants": "ClinVar canonical SPDI via NCBI eutils (primary)",
+      "seeds": "Ensembl VEP REST /vep/human/hgvs (strand-complemented)"
+    },
+    "dataset": "gnomAD v4.1 exomes sites (public GCS bucket)",
+    "license": "free for research; see docs/LICENSE_AUDIT.md",
+    "reader": "cgen_core.tabix_remote (pure Python, range requests)"
+  },
+  "suite": "golden_frequencies",
+  "ts": "2026-09-30T04:58:51+0000"
+}
