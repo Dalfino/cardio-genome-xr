@@ -21,18 +21,23 @@ off. No patient data — public open databases only.
 - **Track B — CardioFlow Twin:** FNO surrogates over SimVascular CFD for
   near-real-time transvalvular hemodynamic screening (planned, Phase 18+).
 
-## Quickstart (Phase A2 services)
+## Quickstart (all 9 services shipped)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 make install          # installs cgen-core + all service requirements
-make test             # full test suite (offline-safe, 114 tests)
+make test             # full test suite (offline-safe, 201 tests)
+make restore-data     # re-fetch gitignored data assets (afdb/clinvar; hash-verified vs manifest)
+make demo             # ONE COMMAND: golden 50 -> evidence + HTML report packs (eval/reports/)
 make up-panel         # gene-panel           → http://localhost:8202
 make up-ingest        # variant-ingest        → http://localhost:8201
 make up-esm           # esm-scorer (stub)     → http://localhost:8203
 make up-structure     # structure-mapper      → http://localhost:8204
 make up-splice        # splice-scorer         → http://localhost:8205
 make up-freq          # frequency-annotator   → http://localhost:8206
+make up-acmg          # acmg-aggregator       → http://localhost:8207
+make up-report        # report-builder        → http://localhost:8208
+make up-orchestrator  # orchestrator (E2E)    → http://localhost:8280
 
 # Pipeline gate (offline-safe):
 make features         # golden-set feature table → eval/reports/golden_features.json

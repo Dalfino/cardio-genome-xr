@@ -244,3 +244,77 @@ Makefile/CI updates.
 
 **Blockers/needs:** none technical. Next: whole-panel ESM pass (~15 T4-h)
 → fit_calibration.py → time-split refine → A4 report-builder+orchestrator.
+
+---
+
+## Entry 5 — 2026-10-01 · Task ID A4-1 + AUDIT-1 · Main agent (Super Z)
+
+**Task:** User asked for the honest holistic verdict (commercial-standard %,
+clinical green light, blind spots across security / AI governance / smoothness
+/ social impact / efficiency). Standing directive: work non-stop, be holistic,
+challenge competitors, never fake readiness.
+
+**What was done:**
+
+1. **Verification first** (no verdict from memory): 176/176 tests green at
+   session start; evidence table 48/50 with codes; 8/9 services shipped;
+   ruff clean. Then ran every CLAIMED path and found the gaps below.
+
+2. **Blind spots found by execution (all fixed):**
+   - Makefile recipes were SPACES not TABs — every `make *` target failed;
+     the documented fresh-clone recovery had never actually been run.
+   - 25 tests silently uncollected (report-builder + orchestrator dirs
+     missing from testpaths) — "176 green" was an undercount of the suite.
+   - data/afdb was EMPTY in this environment (gitignored by design) and the
+    ClinVar panel TSV missing — no restore path existed. Built
+     `scripts/restore_manifest_data.py` (+ `make restore-data`): AFDB URLs
+     resolved via the API (v4 file URLs are sunset — current release v6-era),
+     ClinVar panel TSV rebuilt from the re-downloaded 450MB snapshot. All
+     13 golden-gene structures restored BYTE-IDENTICAL to the manifest.
+   - **GLA poisoned-file event**: the manifest-pinned GLA_Q9UHE5.pdb was the
+     WRONG PROTEIN (NAT8, 227 aa). Surfaced by the new parity test (SEED-008
+     lost PM1). Re-fetched AF-P06280 (429 aa, Asn215 verified direct);
+     added an accession-verified structure loader that SKIPS mismatched
+     files with a warning. Manifest re-pinned; features/evidence rebuilt
+     (43 structure features, 0 mismatches, 48/50 with codes, PM1 40).
+   - Stale manifest entries for ClinVar (09-29 entries vs the 09-30 snapshot
+     actually in use) — re-pinned after verifying row counts unchanged.
+   - report-builder lint debt (E501s) fixed with byte-identical rendering.
+
+3. **Orchestrator (8280) — the 9th service, A4 mesh:** in-process wiring of
+   all eight services; POST /v1/pipeline/run + /v1/pipeline/report + plan;
+   honest offline frequency notes; live gnomAD via coords when online;
+   golden-parity drift-guard test (codes+suggestions must equal the gate
+   scripts on all 50 — serving path == eval path, forever).
+
+4. **One-command demo (`make demo`):** golden 50 → evidence + 50
+   deterministic HTML evidence packs + browsable index. 50/50 parsed,
+   48 with ≥1 ACMG code, 112 s offline. Demo artifacts committed (index +
+   summary), regenerable packs gitignored.
+
+5. **Security + governance hardening:** CI gains gitleaks (full history) +
+   pip-audit jobs; coverage/install matrix extended to all 9 services;
+   docs/MODEL_CARD_ESM2.md (NIST-AI-RMF-style record);
+   docs/DEPLOYMENT_READINESS.md (the quantified verdict, committed in-repo).
+
+6. **Final state:** **201/201 tests** (2:18), ruff check+format clean,
+   `make demo` green, evidence table rebuilt and parity-locked.
+
+**Honest verdict delivered (docs/DEPLOYMENT_READINESS.md):**
+- Commercial-standard software quality: **~62%** (weighted scorecard).
+- In-house clinical deployment readiness: **~30% — NO green light**
+  (calibration unfitted, benchmark unrun, gnomAD research-only licensing,
+  no QMS/pen-test/fairness audit). Green-light checklist = 8 concrete items.
+- Remote NOT pushed: GitHub PAT intentionally never stored (ephemeral-URL
+  policy); commits ready locally, procedure in compute_runbook.
+
+**Decisions:**
+- Parity-over-refactor: the orchestrator imports the gate scripts as the
+  single source of truth; drift is a tested kill-switch, not a convention.
+- Data-restore is now a first-class make target; fresh-clone recovery
+  includes it (gitignored-but-manifested assets are recoverable + verified).
+- Version bumped 0.3.0-a4mesh; A4 mesh gate marked met in STATE.
+
+**Next:** push v0.3.0 (needs PAT re-supply) → whole-panel ESM pass (chunked
+Kaggle sessions, ~15 T4-h) → fit_calibration + ECE → time-split refinement
+→ FHIR end-to-end wiring → fairness audit design.

@@ -116,15 +116,11 @@ def main() -> int:
     enrich = json.loads((REPO_ROOT / args.enrichment).read_text(encoding="utf-8"))
     seq_cache_path = REPO_ROOT / args.seq_cache
     seq_cache = (
-        json.loads(seq_cache_path.read_text(encoding="utf-8"))
-        if seq_cache_path.exists()
-        else {}
+        json.loads(seq_cache_path.read_text(encoding="utf-8")) if seq_cache_path.exists() else {}
     )
     mane_cache_path = REPO_ROOT / args.mane_cache
     mane_cache = (
-        json.loads(mane_cache_path.read_text(encoding="utf-8"))
-        if mane_cache_path.exists()
-        else {}
+        json.loads(mane_cache_path.read_text(encoding="utf-8")) if mane_cache_path.exists() else {}
     )
 
     rows, n_identical, n_offset, n_review, n_missing = {}, 0, 0, 0, 0
@@ -135,9 +131,7 @@ def main() -> int:
     }
     print(f"fetching {len(targets)} MANE proteins (batched POST) ...")
     try:
-        mane_seqs = mane_proteins_batch(
-            [r["mane_ensembl_transcript"] for r in targets.values()]
-        )
+        mane_seqs = mane_proteins_batch([r["mane_ensembl_transcript"] for r in targets.values()])
     except Exception as exc:  # noqa: BLE001
         print(f"Ensembl batch fetch failed ({exc}); falling back to per-gene")
         mane_seqs = {}

@@ -13,12 +13,13 @@
 | `splice-scorer` | 8205 | A2 ✅ | Deterministic coordinate rules (canonical donor/acceptor, splice region ±3–8, deep-intron cutoff); SpliceAI backend interface ships, weights integrate later — no delta fabricated. |
 | `frequency-annotator` | 8206 | A2 ✅ | Swappable `FrequencySource` (null / local TSV / gnomAD API); inheritance-aware max-credible-AF (Whiffin-style); BA1/BS1/PM2_supporting with coverage honesty; ancestry breakdown always surfaced. |
 | `acmg-aggregator` | 8207 | **A3 SHIPPED (core)** | Rules engine → ACMG/AMP codes; calibrated confidence (logistic on ClinVar, isotonic, ECE reported); advisory suggestion only. Calibration weights honestly pending the whole-panel ESM pass. |
-| `report-builder` | 8208 | A4 | JSON/PDF evidence pack + FHIR Genomics bundle. |
-| `orchestrator` | 8280 | A4 | `POST /v1/variant/full` fan-out, `?skip=` partial pipelines. |
+| `report-builder` | 8208 | **A4 SHIPPED** | Deterministic HTML evidence pack + FHIR R4 DiagnosticReport (presentedForm embed); byte-identical output; report hashes audit-logged. |
+| `orchestrator` | 8280 | **A4 SHIPPED** | One-call end-to-end pipeline: `POST /v1/pipeline/run` (variant list → feature rows + ACMG codes), `POST /v1/pipeline/report` (single-variant evidence pack); in-process wiring of all eight services (offline-safe); live gnomAD via coords when online; golden-parity drift-guard test pins it to the gate scripts. |
 
 All services: FastAPI, healthz/readyz, OpenAPI, bearer auth via `cgen-core`
 (disabled when `CGX_API_TOKEN` unset), audit JSONL per request, Dockerfile
-(repo-root build context).
+(repo-root build context). One-command demo: `make demo` (golden 50 →
+evidence + 50 HTML packs in `eval/reports/`).
 
 ## Data flow (Phase A2 shipped; later phases dashed)
 

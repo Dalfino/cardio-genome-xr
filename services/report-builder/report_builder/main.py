@@ -85,11 +85,12 @@ def report_fhir(req: ReportRequest, subject: dict = Depends(require_bearer)) -> 
     html = render_evidence_report(req.model_dump())
     digest = report_sha256(html)
     verdict = req.classification_suggestion or {}
+    codes_line = ", ".join(e.get("code", "") for e in req.evidence) or "none asserted"
     report = build_diagnostic_report(
         variant_key=req.hgvs_c or req.gene or "unknown",
         conclusions=[
             f"Advisory suggestion: {verdict.get('suggestion', 'uncertain_significance')}.",
-            f"Evidence codes: {', '.join(e.get('code', '') for e in req.evidence) or 'none asserted'}.",
+            f"Evidence codes: {codes_line}.",
             "Calibrated probability: "
             + (
                 f"p={(req.calibrated_probability or {}).get('p')}"
