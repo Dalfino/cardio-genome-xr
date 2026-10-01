@@ -82,14 +82,35 @@ Single kernel run: split into 2-3 kernels by chromosome batch if the
 ## Remote push procedure (PAT never stored)
 
 The GitHub PAT is supplied by the user per session and used ONLY in an
-ephemeral push URL (never written to git config, files, or logs). With the
-PAT in hand:
+ephemeral push URL (never written to git config, files, or logs).
+
+**IMPORTANT (2026-10-01):** the local git toplevel is the WORKSPACE
+(/home/z/my-project), and this project lives under
+`download/cardio-genome-xr/` — so a plain `git push main` would push the
+whole workspace (old projects included) and MUST NOT be used. The remote
+(Dalfino/cardio-genome-xr) is a standalone repo whose root is the XR root.
+
+Procedure with the PAT in hand (from the workspace root):
 
 ```bash
-git remote add cardio https://<PAT>@github.com/Dalfino/cardio-genome-xr.git  # or use a one-off URL:
-git push https://<PAT>@github.com/Dalfino/cardio-genome-xr.git main
-git remote remove cardio  # if added
+# 1) verify the remote state first (never blind-force):
+git ls-remote https://<PAT>@github.com/Dalfino/cardio-genome-xr.git
+
+# 2) build a standalone history for the XR subtree:
+git subtree split -P download/cardio-genome-xr -b cgx-standalone
+
+# 3) push it (use --force-with-lease ONLY if ls-remote shows the remote
+#    matches the previous session's state, i.e. no foreign commits):
+git push https://<PAT>@github.com/Dalfino/cardio-genome-xr.git cgx-standalone:main
+
+# 4) cleanup:
+git branch -D cgx-standalone
 ```
 
-v0.3.0 (2026-10-01) is committed locally and ready to push; CI (tests +
-coverage gate + SBOM + gitleaks + pip-audit) runs on push.
+Note: subtree-split rewrites SHAs (different parent history), so the remote
+history will be replaced by an equivalent-content one. If preserving the
+original remote SHAs matters, instead clone the remote, copy the working
+tree over it, and commit there.
+
+v0.3.0 (commit 1ebbc7a, workspace repo) is ready; CI (tests + coverage
+gate + SBOM + gitleaks + pip-audit) runs on push.
