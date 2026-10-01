@@ -1,6 +1,6 @@
 {
   "suite": "golden_ingest",
-  "ts": "2026-09-30T04:48:45+0000",
+  "ts": "2026-10-01T05:02:18+0000",
   "source": "eval/golden_sets/golden50.json",
   "provenance": {
     "seeds": "eval/golden_sets/seed_variants.json (hand curation)",

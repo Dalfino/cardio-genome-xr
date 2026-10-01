@@ -1,0 +1,4149 @@
+{
+  "suite": "orchestrator_e2e",
+  "n_variants": 50,
+  "n_parsed": 50,
+  "n_with_evidence": 48,
+  "code_counts": {
+    "PM1_supporting": 40,
+    "PS3_supporting": 25,
+    "PM2_supporting": 13,
+    "PP3": 8,
+    "BS1": 1,
+    "PVS1_supporting": 1
+  },
+  "suggestion_counts": {
+    "uncertain_significance": 50
+  },
+  "advisory_note": "rule-based suggestions; calibrated probabilities pending the whole-panel ESM pass (Phase A3). RESEARCH USE ONLY \u2014 advisory evidence, never a diagnosis.",
+  "rows": [
+    {
+      "id": "SEED-001",
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "gene": "MYH7",
+      "condition": "HCM",
+      "parsed": true,
+      "change": "1208G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 403,
+        "mt": "Q"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 403,
+        "position_mane": 403,
+        "aa": "R",
+        "plddt": 85.5,
+        "relative_sasa": 0.5074,
+        "hotspot": {
+          "score": 4.6564,
+          "pathogenic_density": 9.7323,
+          "benign_density": 0.0429,
+          "pathogenic_within_12a": 10,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -3.40332,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 403
+      },
+      "frequency": {
+        "af_total": 6.84045e-07,
+        "ac": 1,
+        "an": 1461892,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99272e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -3.40 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "hcm"
+    },
+    {
+      "id": "SEED-002",
+      "hgvs": "NM_000256.3:c.1504C>T",
+      "gene": "MYBPC3",
+      "condition": "HCM",
+      "parsed": true,
+      "change": "1504C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 502,
+        "mt": "W"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 502,
+        "position_mane": 502,
+        "aa": "R",
+        "plddt": 87.75,
+        "relative_sasa": 0.5683,
+        "hotspot": {
+          "score": 3.2608,
+          "pathogenic_density": 5.2132,
+          "benign_density": 0.1519,
+          "pathogenic_within_12a": 6,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 391,
+            "benign": 35,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.445313,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 502
+      },
+      "frequency": {
+        "af_total": 0.00015051,
+        "ac": 220,
+        "an": 1461698,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 5.97372e-05,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.000187973,
+          "sas": 2.31863e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.45 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.26 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "hcm"
+    },
+    {
+      "id": "SEED-003",
+      "hgvs": "NM_000218.3:c.1022C>T",
+      "gene": "KCNQ1",
+      "condition": "LQT1",
+      "parsed": true,
+      "change": "1022C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "A",
+        "position": 341,
+        "mt": "V"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 341,
+        "position_mane": 341,
+        "aa": "A",
+        "plddt": 96.62,
+        "relative_sasa": 0.4468,
+        "hotspot": {
+          "score": 5.6764,
+          "pathogenic_density": 14.5488,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 16,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 234,
+            "benign": 13,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -8.563476,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 341
+      },
+      "frequency": {
+        "af_total": 1.57535e-05,
+        "ac": 23,
+        "an": 1459990,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.07134e-05,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -8.56 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "lqt1"
+    },
+    {
+      "id": "SEED-004",
+      "hgvs": "NM_000371.4:c.424G>A",
+      "gene": "TTR",
+      "condition": "Hereditary ATTR amyloidosis (cardiac)",
+      "parsed": true,
+      "change": "424G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "V",
+        "position": 142,
+        "mt": "I"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 142,
+        "position_mane": 142,
+        "aa": "V",
+        "plddt": 96.75,
+        "relative_sasa": 0.502,
+        "hotspot": {
+          "score": 3.262,
+          "pathogenic_density": 10.7402,
+          "benign_density": 0.3634,
+          "pathogenic_within_12a": 12,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 73,
+            "benign": 3,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -2.460937,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 142
+      },
+      "frequency": {
+        "af_total": 0.000493894,
+        "ac": 722,
+        "an": 1461852,
+        "grpmax": "afr",
+        "af_pop": {
+          "afr": 0.017503,
+          "amr": 0.000827296,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.6079e-05,
+          "sas": 0.000127524
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.26 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "hereditary attr amyloidosis (cardiac)"
+    },
+    {
+      "id": "SEED-005",
+      "hgvs": "NM_170707.4:c.1357C>T",
+      "gene": "LMNA",
+      "condition": "LMNA cardiolaminopathy (DCM/conduction disease)",
+      "parsed": true,
+      "change": "1357C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 453,
+        "mt": "W"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 453,
+        "position_mane": 453,
+        "aa": "R",
+        "plddt": 96.94,
+        "relative_sasa": 0.2018,
+        "hotspot": {
+          "score": 5.5664,
+          "pathogenic_density": 13.0243,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 16,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 258,
+            "benign": 3,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.540039,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 453
+      },
+      "frequency": {
+        "af_total": 0.0,
+        "ac": 0,
+        "an": 1441368,
+        "grpmax": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.54 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.57 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "lmna cardiolaminopathy (dcm/conduction disease)"
+    },
+    {
+      "id": "SEED-006",
+      "hgvs": "NM_000335.5:c.3575G>A",
+      "gene": "SCN5A",
+      "condition": "LQT3/Brugada overlap (contested; ClinVar: Benign/Likely benign)",
+      "parsed": true,
+      "change": "3575G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 1192,
+        "mt": "Q"
+      },
+      "coordinate_provenance": {
+        "verified": "seqmap_rescue",
+        "offset": 1,
+        "identity": 1.0,
+        "anchors": 237
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 1193,
+        "position_mane": 1192,
+        "aa": "R",
+        "plddt": 84.0,
+        "relative_sasa": 0.6002,
+        "hotspot": {
+          "score": 1.2789,
+          "pathogenic_density": 4.4896,
+          "benign_density": 1.2136,
+          "pathogenic_within_12a": 5,
+          "benign_within_12a": 1,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 421,
+            "benign": 30,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -0.27063,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 1193
+      },
+      "frequency": {
+        "af_total": 0.00284878,
+        "ac": 4151,
+        "an": 1457116,
+        "grpmax": "eas",
+        "af_pop": {
+          "afr": 0.000239363,
+          "amr": 0.000407646,
+          "asj": 0.0,
+          "eas": 0.0611218,
+          "nfe": 0.00110453,
+          "sas": 0.000867974
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "BS1"
+      ],
+      "evidence": [
+        {
+          "code": "BS1",
+          "strength": "strong",
+          "rationale": "allele frequency 0.285% exceeds the maximum credible frequency for an autosomal dominant cardiac condition (>1e-03)",
+          "source": "frequency-annotator; Whiffin-style inheritance-aware MCF"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "lqt3/brugada overlap (contested; clinvar: benign/likely benign)"
+    },
+    {
+      "id": "SEED-007",
+      "hgvs": "NM_000238.4:c.1882G>A",
+      "gene": "KCNH2",
+      "condition": "LQT2",
+      "parsed": true,
+      "change": "1882G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "G",
+        "position": 628,
+        "mt": "S"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 628,
+        "position_mane": 628,
+        "aa": "G",
+        "plddt": 89.12,
+        "relative_sasa": 0.6125,
+        "hotspot": {
+          "score": 5.7111,
+          "pathogenic_density": 15.0736,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 17,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 327,
+            "benign": 13,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -7.243164,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 628
+      },
+      "frequency": {
+        "af_total": 6.84054e-07,
+        "ac": 1,
+        "an": 1461872,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99276e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.24 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.71 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "lqt2"
+    },
+    {
+      "id": "SEED-008",
+      "hgvs": "NM_000169.3:c.644A>G",
+      "gene": "GLA",
+      "condition": "Fabry disease (cardiac variant)",
+      "parsed": true,
+      "change": "644A>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "N",
+        "position": 215,
+        "mt": "S"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 215,
+        "position_mane": 215,
+        "aa": "N",
+        "plddt": 98.44,
+        "relative_sasa": 0.3608,
+        "hotspot": {
+          "score": 5.5962,
+          "pathogenic_density": 16.9142,
+          "benign_density": 0.013,
+          "pathogenic_within_12a": 15,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 305,
+            "benign": 5,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": 1.811765,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 215
+      },
+      "frequency": {
+        "af_total": 3.48666e-05,
+        "ac": 38,
+        "an": 1089867,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 4.42916e-05,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.60 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "fabry disease (cardiac variant)"
+    },
+    {
+      "id": "SEED-009",
+      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "gene": "PKP2",
+      "condition": "ARVC",
+      "parsed": true,
+      "change": "2146-2A>G",
+      "splice": {
+        "splice_class": "canonical_acceptor",
+        "rule_evidence": "canonical_splice_disrupted"
+      },
+      "protein_change": {
+        "missense": false,
+        "reason": "no p. notation"
+      },
+      "structure_available": true,
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PVS1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PVS1_supporting",
+          "strength": "moderate",
+          "rationale": "canonical_acceptor position in PKP2, a gene with established loss-of-function mechanism",
+          "source": "splice-scorer (coordinate rules)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "arvc"
+    },
+    {
+      "id": "SEED-010",
+      "hgvs": "NM_000138.5:c.5966G>T",
+      "gene": "FBN1",
+      "condition": "Marfan syndrome",
+      "parsed": true,
+      "change": "5966G>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "C",
+        "position": 1989,
+        "mt": "F"
+      },
+      "structure_available": false,
+      "esm": {
+        "llr": 1.882353,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 1989
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "marfan syndrome"
+    },
+    {
+      "id": "CV-1098776",
+      "hgvs": "NM_000138.5:c.7409G>T",
+      "gene": "FBN1",
+      "condition": "Likely pathogenic",
+      "parsed": true,
+      "change": "7409G>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "C",
+        "position": 2470,
+        "mt": "F"
+      },
+      "structure_available": false,
+      "esm": {
+        "llr": -2.423529,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 2470
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-12411",
+      "hgvs": "NM_001276345.2:c.862C>T",
+      "gene": "TNNT2",
+      "condition": "Likely benign",
+      "parsed": true,
+      "change": "862C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 288,
+        "mt": "C"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 288,
+        "position_mane": 288,
+        "aa": "R",
+        "plddt": 50.44,
+        "relative_sasa": 0.8083,
+        "hotspot": {
+          "score": 3.1827,
+          "pathogenic_density": 1.1566,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 2,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 76,
+            "benign": 4,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -7.3125,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 288
+      },
+      "frequency": {
+        "af_total": 0.000522947,
+        "ac": 763,
+        "an": 1459038,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.000119546,
+          "amr": 0.000337853,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.000641646,
+          "sas": 1.17589e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.31 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.18 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "likely_benign"
+    },
+    {
+      "id": "CV-12424",
+      "hgvs": "NM_000363.5:c.575G>A",
+      "gene": "TNNI3",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "575G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 192,
+        "mt": "H"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 192,
+        "position_mane": 192,
+        "aa": "R",
+        "plddt": 68.12,
+        "relative_sasa": 0.7312,
+        "hotspot": {
+          "score": 4.6482,
+          "pathogenic_density": 5.17,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 5,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 70,
+            "benign": 2,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.009765,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 192
+      },
+      "frequency": {
+        "af_total": 6.84095e-07,
+        "ac": 1,
+        "an": 1461786,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99319e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.01 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.65 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-1325422",
+      "hgvs": "NM_000138.5:c.4409G>A",
+      "gene": "FBN1",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "4409G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "C",
+        "position": 1470,
+        "mt": "Y"
+      },
+      "structure_available": false,
+      "esm": {
+        "llr": -4.682353,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 1470
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-1325453",
+      "hgvs": "NM_000138.5:c.7383del",
+      "gene": "FBN1",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "7383del",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": false,
+        "reason": "not a clean missense: p.Asn2461fs"
+      },
+      "structure_available": false,
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13326",
+      "hgvs": "NM_002834.5:c.922A>G",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "922A>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "N",
+        "position": 308,
+        "mt": "D"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 308,
+        "position_mane": 308,
+        "aa": "N",
+        "plddt": 98.88,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 1.7511,
+          "pathogenic_density": 11.6751,
+          "benign_density": 1.9854,
+          "pathogenic_within_12a": 14,
+          "benign_within_12a": 2,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -4.063477,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 308
+      },
+      "frequency": {
+        "af_total": 7.53407e-06,
+        "ac": 11,
+        "an": 1460034,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 7.65638e-05,
+          "eas": 0.0,
+          "nfe": 3.6025e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PP3"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -4.06 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13328",
+      "hgvs": "NM_002834.5:c.836A>G",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "836A>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "Y",
+        "position": 279,
+        "mt": "C"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 279,
+        "position_mane": 279,
+        "aa": "Y",
+        "plddt": 96.94,
+        "relative_sasa": 0.0993,
+        "hotspot": {
+          "score": 4.1361,
+          "pathogenic_density": 13.4703,
+          "benign_density": 0.1661,
+          "pathogenic_within_12a": 14,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -8.146485,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 279
+      },
+      "frequency": {
+        "af_total": 6.87525e-07,
+        "ac": 1,
+        "an": 1454492,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 9.04506e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -8.15 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.14 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13329",
+      "hgvs": "NM_002834.5:c.184T>G",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "184T>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "Y",
+        "position": 62,
+        "mt": "D"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 62,
+        "position_mane": 62,
+        "aa": "Y",
+        "plddt": 94.69,
+        "relative_sasa": 0.0826,
+        "hotspot": {
+          "score": 3.923,
+          "pathogenic_density": 20.3673,
+          "benign_density": 0.3539,
+          "pathogenic_within_12a": 26,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": 0.879395,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 62
+      },
+      "frequency": {
+        "af_total": 6.84473e-07,
+        "ac": 1,
+        "an": 1460978,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99891e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.92 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13331",
+      "hgvs": "NM_002834.5:c.1403C>T",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1403C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "T",
+        "position": 468,
+        "mt": "M"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 468,
+        "position_mane": 468,
+        "aa": "T",
+        "plddt": 98.56,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 2.7226,
+          "pathogenic_density": 13.4125,
+          "benign_density": 0.8345,
+          "pathogenic_within_12a": 16,
+          "benign_within_12a": 1,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -7.181397,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 468
+      },
+      "frequency": {
+        "af_total": 4.79215e-06,
+        "ac": 7,
+        "an": 1460722,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 6.30071e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.18 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.72 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13333",
+      "hgvs": "NM_002834.5:c.188A>G",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "188A>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "Y",
+        "position": 63,
+        "mt": "C"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 63,
+        "position_mane": 63,
+        "aa": "Y",
+        "plddt": 95.25,
+        "relative_sasa": 0.0129,
+        "hotspot": {
+          "score": 4.4152,
+          "pathogenic_density": 18.6532,
+          "benign_density": 0.1762,
+          "pathogenic_within_12a": 23,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -3.880371,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 63
+      },
+      "frequency": {
+        "af_total": 8.21378e-06,
+        "ac": 12,
+        "an": 1460960,
+        "grpmax": "eas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23654e-05,
+          "asj": 0.0,
+          "eas": 2.51953e-05,
+          "nfe": 8.09919e-06,
+          "sas": 1.15977e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -3.88 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.42 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13342",
+      "hgvs": "NM_002834.5:c.1381G>A",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1381G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "A",
+        "position": 461,
+        "mt": "T"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 461,
+        "position_mane": 461,
+        "aa": "A",
+        "plddt": 97.31,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 3.2336,
+          "pathogenic_density": 17.327,
+          "benign_density": 0.6349,
+          "pathogenic_within_12a": 21,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -8.812989,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 461
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -8.81 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.23 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13343",
+      "hgvs": "NM_002834.5:c.1391G>C",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1391G>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "G",
+        "position": 464,
+        "mt": "A"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 464,
+        "position_mane": 464,
+        "aa": "G",
+        "plddt": 97.38,
+        "relative_sasa": 0.0202,
+        "hotspot": {
+          "score": 2.7724,
+          "pathogenic_density": 19.4108,
+          "benign_density": 1.1666,
+          "pathogenic_within_12a": 27,
+          "benign_within_12a": 1,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -10.147949,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 464
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.15 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.77 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13344",
+      "hgvs": "NM_002834.5:c.1529A>C",
+      "gene": "PTPN11",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1529A>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "Q",
+        "position": 510,
+        "mt": "P"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 510,
+        "position_mane": 510,
+        "aa": "Q",
+        "plddt": 97.31,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 2.5397,
+          "pathogenic_density": 12.9244,
+          "benign_density": 0.9735,
+          "pathogenic_within_12a": 14,
+          "benign_within_12a": 1,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -10.969238,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 510
+      },
+      "frequency": {
+        "af_total": 9.57668e-06,
+        "ac": 14,
+        "an": 1461884,
+        "grpmax": "eas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23594e-05,
+          "asj": 0.0,
+          "eas": 2.51889e-05,
+          "nfe": 1.07913e-05,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.97 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.54 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-135112",
+      "hgvs": "NM_002834.5:c.53A>G",
+      "gene": "PTPN11",
+      "condition": "Benign",
+      "parsed": true,
+      "change": "53A>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "N",
+        "position": 18,
+        "mt": "S"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 18,
+        "position_mane": 18,
+        "aa": "N",
+        "plddt": 96.62,
+        "relative_sasa": 0.453,
+        "hotspot": {
+          "score": 3.3311,
+          "pathogenic_density": 1.3489,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 0,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 97,
+            "benign": 12,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -1.360352,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 18
+      },
+      "frequency": {
+        "af_total": 5.95154e-05,
+        "ac": 87,
+        "an": 1461806,
+        "grpmax": "sas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.000973868
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.33 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-1380036",
+      "hgvs": "NM_000138.5:c.199T>C",
+      "gene": "FBN1",
+      "condition": "Likely pathogenic",
+      "parsed": true,
+      "change": "199T>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "C",
+        "position": 67,
+        "mt": "R"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 67,
+        "position_mane": 67,
+        "aa": "C",
+        "plddt": null,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 3.1722,
+          "pathogenic_density": 10.1381,
+          "benign_density": 0.377,
+          "pathogenic_within_12a": 13,
+          "benign_within_12a": 1,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 1258,
+            "benign": 63,
+            "leave_one_out": true
+          }
+        },
+        "b_factor": 0.0,
+        "experimental": {
+          "structure_source": "pdb-experimental:2M74",
+          "method": "NMR",
+          "resolution_angstrom": null,
+          "mapping_source": "sifts",
+          "bfactor_semantics": "experimental_b_factor",
+          "edge_caveat": false,
+          "edge_distance_residues": 24
+        }
+      },
+      "esm": {
+        "llr": 1.2,
+        "is_stub": true,
+        "backend": "deterministic-stub",
+        "model_version": "stub-v1",
+        "position_uniprot": 67
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.17 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-138391",
+      "hgvs": "NM_000257.4:c.1119G>A",
+      "gene": "MYH7",
+      "condition": "Benign",
+      "parsed": true,
+      "change": "1119G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": false,
+        "reason": "no p. notation"
+      },
+      "structure_available": true,
+      "frequency": {
+        "af_total": 4.8608e-05,
+        "ac": 71,
+        "an": 1460666,
+        "grpmax": "amr",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.00134156,
+          "asj": 0.0,
+          "eas": 0.000100756,
+          "nfe": 4.49639e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-138843",
+      "hgvs": "NM_002834.5:c.1650G>A",
+      "gene": "PTPN11",
+      "condition": "Benign",
+      "parsed": true,
+      "change": "1650G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": false,
+        "reason": "no p. notation"
+      },
+      "structure_available": true,
+      "frequency": {
+        "af_total": 3.07875e-05,
+        "ac": 45,
+        "an": 1461632,
+        "grpmax": "amr",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.000760422,
+          "asj": 0.0,
+          "eas": 2.51902e-05,
+          "nfe": 6.29603e-06,
+          "sas": 1.15942e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [],
+      "evidence": [],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-13957",
+      "hgvs": "NM_002880.4:c.770C>T",
+      "gene": "RAF1",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "770C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "S",
+        "position": 257,
+        "mt": "L"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 257,
+        "position_mane": 257,
+        "aa": "S",
+        "plddt": 70.38,
+        "relative_sasa": 0.6094,
+        "hotspot": {
+          "score": 4.4806,
+          "pathogenic_density": 4.5452,
+          "benign_density": 0.002,
+          "pathogenic_within_12a": 5,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 66,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -13.988281,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 257
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -13.99 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.48 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13958",
+      "hgvs": "NM_002880.4:c.781C>T",
+      "gene": "RAF1",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "781C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "P",
+        "position": 261,
+        "mt": "S"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 261,
+        "position_mane": 261,
+        "aa": "P",
+        "plddt": 72.31,
+        "relative_sasa": 0.4708,
+        "hotspot": {
+          "score": 4.8234,
+          "pathogenic_density": 6.2669,
+          "benign_density": 0.0008,
+          "pathogenic_within_12a": 7,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 66,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -10.446289,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 261
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.45 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.82 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-13960",
+      "hgvs": "NM_002880.4:c.1837C>G",
+      "gene": "RAF1",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1837C>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "L",
+        "position": 613,
+        "mt": "V"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 613,
+        "position_mane": 613,
+        "aa": "L",
+        "plddt": 69.06,
+        "relative_sasa": 0.237,
+        "hotspot": {
+          "score": 4.0233,
+          "pathogenic_density": 2.8379,
+          "benign_density": 0.0017,
+          "pathogenic_within_12a": 2,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 66,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -5.782227,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 613
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -5.78 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.02 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14087",
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1208G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 403,
+        "mt": "Q"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 403,
+        "position_mane": 403,
+        "aa": "R",
+        "plddt": 85.5,
+        "relative_sasa": 0.5074,
+        "hotspot": {
+          "score": 4.6564,
+          "pathogenic_density": 9.7323,
+          "benign_density": 0.0429,
+          "pathogenic_within_12a": 10,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -3.40332,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 403
+      },
+      "frequency": {
+        "af_total": 6.84045e-07,
+        "ac": 1,
+        "an": 1461892,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99272e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -3.40 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14089",
+      "hgvs": "NM_000257.4:c.1357C>T",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1357C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 453,
+        "mt": "C"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 453,
+        "position_mane": 453,
+        "aa": "R",
+        "plddt": 80.31,
+        "relative_sasa": 0.4015,
+        "hotspot": {
+          "score": 4.3119,
+          "pathogenic_density": 9.9602,
+          "benign_density": 0.0842,
+          "pathogenic_within_12a": 10,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -2.735352,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 453
+      },
+      "frequency": {
+        "af_total": 3.42023e-06,
+        "ac": 5,
+        "an": 1461892,
+        "grpmax": "eas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 2.51889e-05,
+          "nfe": 3.59709e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.31 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14090",
+      "hgvs": "NM_000257.4:c.1750G>C",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1750G>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "G",
+        "position": 584,
+        "mt": "R"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 584,
+        "position_mane": 584,
+        "aa": "G",
+        "plddt": 80.06,
+        "relative_sasa": 0.2228,
+        "hotspot": {
+          "score": 5.1078,
+          "pathogenic_density": 9.8565,
+          "benign_density": 0.0099,
+          "pathogenic_within_12a": 10,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -6.892578,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 584
+      },
+      "frequency": {
+        "af_total": 4.78831e-06,
+        "ac": 7,
+        "an": 1461894,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 6.2949e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -6.89 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.11 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14093",
+      "hgvs": "NM_000257.4:c.2845G>A",
+      "gene": "MYH7",
+      "condition": "Likely pathogenic",
+      "parsed": true,
+      "change": "2845G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "E",
+        "position": 949,
+        "mt": "K"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 949,
+        "position_mane": 949,
+        "aa": "E",
+        "plddt": 80.5,
+        "relative_sasa": 0.5734,
+        "hotspot": {
+          "score": 3.5071,
+          "pathogenic_density": 1.6178,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 2,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -10.561279,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 949
+      },
+      "frequency": {
+        "af_total": 6.84045e-07,
+        "ac": 1,
+        "an": 1461892,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99271e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.56 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 3.51 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-14095",
+      "hgvs": "NM_000257.4:c.2167C>T",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2167C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 723,
+        "mt": "C"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 723,
+        "position_mane": 723,
+        "aa": "R",
+        "plddt": 87.38,
+        "relative_sasa": 0.3161,
+        "hotspot": {
+          "score": 4.9098,
+          "pathogenic_density": 13.9446,
+          "benign_density": 0.0532,
+          "pathogenic_within_12a": 19,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -7.613281,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 723
+      },
+      "frequency": {
+        "af_total": 2.25772e-05,
+        "ac": 33,
+        "an": 1461652,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.78815e-05,
+          "sas": 1.15942e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.61 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.91 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14097",
+      "hgvs": "NM_000257.4:c.2722C>G",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2722C>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "L",
+        "position": 908,
+        "mt": "V"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 908,
+        "position_mane": 908,
+        "aa": "L",
+        "plddt": 77.94,
+        "relative_sasa": 0.5012,
+        "hotspot": {
+          "score": 4.158,
+          "pathogenic_density": 7.0419,
+          "benign_density": 0.0609,
+          "pathogenic_within_12a": 7,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.827148,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 908
+      },
+      "frequency": {
+        "af_total": 2.7362e-06,
+        "ac": 4,
+        "an": 1461882,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 3.59709e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.83 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.16 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14098",
+      "hgvs": "NM_000257.4:c.2221G>C",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2221G>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "G",
+        "position": 741,
+        "mt": "R"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 741,
+        "position_mane": 741,
+        "aa": "G",
+        "plddt": 85.0,
+        "relative_sasa": 0.0,
+        "hotspot": {
+          "score": 5.4735,
+          "pathogenic_density": 12.397,
+          "benign_density": 0.0022,
+          "pathogenic_within_12a": 18,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.773438,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 741
+      },
+      "frequency": {
+        "af_total": 1.3683e-06,
+        "ac": 2,
+        "an": 1461672,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99408e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.77 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.47 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14102",
+      "hgvs": "NM_000257.4:c.1207C>T",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1207C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 403,
+        "mt": "W"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 403,
+        "position_mane": 403,
+        "aa": "R",
+        "plddt": 85.5,
+        "relative_sasa": 0.5074,
+        "hotspot": {
+          "score": 4.6564,
+          "pathogenic_density": 9.7323,
+          "benign_density": 0.0429,
+          "pathogenic_within_12a": 10,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -7.40625,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 403
+      },
+      "frequency": {
+        "af_total": 3.42023e-06,
+        "ac": 5,
+        "an": 1461892,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 4.49636e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -7.41 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14104",
+      "hgvs": "NM_000257.4:c.2155C>T",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2155C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 719,
+        "mt": "W"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 719,
+        "position_mane": 719,
+        "aa": "R",
+        "plddt": 85.75,
+        "relative_sasa": 0.1982,
+        "hotspot": {
+          "score": 5.479,
+          "pathogenic_density": 14.8818,
+          "benign_density": 0.0123,
+          "pathogenic_within_12a": 17,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -11.164063,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 719
+      },
+      "frequency": {
+        "af_total": 2.73691e-06,
+        "ac": 4,
+        "an": 1461500,
+        "grpmax": "afr",
+        "af_pop": {
+          "afr": 2.98793e-05,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.69782e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -11.16 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.48 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14105",
+      "hgvs": "NM_000257.4:c.2146G>A",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2146G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "G",
+        "position": 716,
+        "mt": "R"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 716,
+        "position_mane": 716,
+        "aa": "G",
+        "plddt": 83.75,
+        "relative_sasa": 0.4094,
+        "hotspot": {
+          "score": 5.4329,
+          "pathogenic_density": 12.211,
+          "benign_density": 0.0036,
+          "pathogenic_within_12a": 14,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -4.776367,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 716
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -4.78 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.43 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14107",
+      "hgvs": "NM_000257.4:c.2156G>A",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2156G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 719,
+        "mt": "Q"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 719,
+        "position_mane": 719,
+        "aa": "R",
+        "plddt": 85.75,
+        "relative_sasa": 0.1982,
+        "hotspot": {
+          "score": 5.479,
+          "pathogenic_density": 14.8818,
+          "benign_density": 0.0123,
+          "pathogenic_within_12a": 17,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.20166,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 719
+      },
+      "frequency": {
+        "af_total": null,
+        "ac": null,
+        "an": null,
+        "grpmax": null,
+        "af_pop": {},
+        "found": false,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM2_supporting",
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM2_supporting",
+          "strength": "supporting",
+          "rationale": "absent from queried gnomAD v4.1 exomes slice",
+          "source": "frequency-annotator (gnomAD v4.1 exomes slice)"
+        },
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.20 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.48 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14108",
+      "hgvs": "NM_000257.4:c.1594T>C",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1594T>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "S",
+        "position": 532,
+        "mt": "P"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 532,
+        "position_mane": 532,
+        "aa": "S",
+        "plddt": 86.19,
+        "relative_sasa": 0.0918,
+        "hotspot": {
+          "score": 5.4449,
+          "pathogenic_density": 11.9553,
+          "benign_density": 0.0018,
+          "pathogenic_within_12a": 15,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -4.998047,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 532
+      },
+      "frequency": {
+        "af_total": 6.84053e-07,
+        "ac": 1,
+        "an": 1461874,
+        "grpmax": "amr",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23604e-05,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -5.00 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.44 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14118",
+      "hgvs": "NM_000257.4:c.5134C>T",
+      "gene": "MYH7",
+      "condition": "Likely pathogenic",
+      "parsed": true,
+      "change": "5134C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 1712,
+        "mt": "W"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 1712,
+        "position_mane": 1712,
+        "aa": "R",
+        "plddt": 64.75,
+        "relative_sasa": 0.6282,
+        "hotspot": {
+          "score": 1.3341,
+          "pathogenic_density": 0.1555,
+          "benign_density": 0.0041,
+          "pathogenic_within_12a": 0,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -10.621094,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 1712
+      },
+      "frequency": {
+        "af_total": 6.15825e-06,
+        "ac": 9,
+        "an": 1461454,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 7.19424e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -10.62 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "likely_pathogenic"
+    },
+    {
+      "id": "CV-14120",
+      "hgvs": "NM_000257.4:c.2609G>A",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2609G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 870,
+        "mt": "H"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 870,
+        "position_mane": 870,
+        "aa": "R",
+        "plddt": 79.12,
+        "relative_sasa": 0.5256,
+        "hotspot": {
+          "score": 4.7796,
+          "pathogenic_density": 5.9458,
+          "benign_density": 0.0004,
+          "pathogenic_within_12a": 6,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -9.176758,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 870
+      },
+      "frequency": {
+        "af_total": 6.84053e-07,
+        "ac": 1,
+        "an": 1461876,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.99272e-07,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -9.18 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.78 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14122",
+      "hgvs": "NM_000257.4:c.1322C>T",
+      "gene": "MYH7",
+      "condition": "Benign",
+      "parsed": true,
+      "change": "1322C>T",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "T",
+        "position": 441,
+        "mt": "M"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 441,
+        "position_mane": 441,
+        "aa": "T",
+        "plddt": 91.0,
+        "relative_sasa": 0.5563,
+        "hotspot": {
+          "score": 5.5212,
+          "pathogenic_density": 12.9112,
+          "benign_density": 0.0019,
+          "pathogenic_within_12a": 11,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -2.185547,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 441
+      },
+      "frequency": {
+        "af_total": 6.63523e-05,
+        "ac": 97,
+        "an": 1461894,
+        "grpmax": "eas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.23594e-05,
+          "asj": 0.0,
+          "eas": 0.00128463,
+          "nfe": 3.41723e-05,
+          "sas": 3.47794e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.52 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "benign"
+    },
+    {
+      "id": "CV-14125",
+      "hgvs": "NM_000257.4:c.2717A>G",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "2717A>G",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "D",
+        "position": 906,
+        "mt": "G"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 906,
+        "position_mane": 906,
+        "aa": "D",
+        "plddt": 74.75,
+        "relative_sasa": 0.4639,
+        "hotspot": {
+          "score": 4.7755,
+          "pathogenic_density": 7.134,
+          "benign_density": 0.0106,
+          "pathogenic_within_12a": 8,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -4.375,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 906
+      },
+      "frequency": {
+        "af_total": 1.91534e-05,
+        "ac": 28,
+        "an": 1461882,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.51796e-05,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PP3",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PP3",
+          "strength": "supporting",
+          "rationale": "ESM-2 3B LLR -4.38 indicates moderate depletion",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.78 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-14129",
+      "hgvs": "NM_000257.4:c.1357C>A",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "1357C>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 453,
+        "mt": "S"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 453,
+        "position_mane": 453,
+        "aa": "R",
+        "plddt": 80.31,
+        "relative_sasa": 0.4015,
+        "hotspot": {
+          "score": 4.3119,
+          "pathogenic_density": 9.9602,
+          "benign_density": 0.0842,
+          "pathogenic_within_12a": 10,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -0.24707,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 453
+      },
+      "frequency": {
+        "af_total": 3.42023e-06,
+        "ac": 5,
+        "an": 1461892,
+        "grpmax": "eas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 2.51889e-05,
+          "nfe": 3.59709e-06,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.31 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-155814",
+      "hgvs": "NM_000257.4:c.3158G>A",
+      "gene": "MYH7",
+      "condition": "Pathogenic",
+      "parsed": true,
+      "change": "3158G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "R",
+        "position": 1053,
+        "mt": "Q"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 1053,
+        "position_mane": 1053,
+        "aa": "R",
+        "plddt": 66.38,
+        "relative_sasa": 0.6561,
+        "hotspot": {
+          "score": 4.4883,
+          "pathogenic_density": 4.3985,
+          "benign_density": 0.0,
+          "pathogenic_within_12a": 6,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 484,
+            "benign": 21,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -12.23584,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 1053
+      },
+      "frequency": {
+        "af_total": 1.50496e-05,
+        "ac": 22,
+        "an": 1461832,
+        "grpmax": "sas",
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 1.7986e-06,
+          "sas": 1.15931e-05
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -12.24 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.49 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "pathogenic"
+    },
+    {
+      "id": "CV-161303",
+      "hgvs": "NM_000256.3:c.1855G>A",
+      "gene": "MYBPC3",
+      "condition": "Likely benign",
+      "parsed": true,
+      "change": "1855G>A",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "E",
+        "position": 619,
+        "mt": "K"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 619,
+        "position_mane": 619,
+        "aa": "E",
+        "plddt": 81.88,
+        "relative_sasa": 0.5257,
+        "hotspot": {
+          "score": 4.3657,
+          "pathogenic_density": 4.755,
+          "benign_density": 0.0111,
+          "pathogenic_within_12a": 4,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 391,
+            "benign": 35,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -6.194702,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 619
+      },
+      "frequency": {
+        "af_total": 0.0,
+        "ac": 0,
+        "an": 1450042,
+        "grpmax": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PS3_supporting",
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PS3_supporting",
+          "strength": "moderate",
+          "rationale": "ESM-2 3B masked-marginal LLR -6.19 (\u2264 -6.0; strong depletion)",
+          "source": "esm-scorer (Kaggle T4 pass, real backend)"
+        },
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.37 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "likely_benign"
+    },
+    {
+      "id": "CV-161305",
+      "hgvs": "NM_000256.3:c.13G>C",
+      "gene": "MYBPC3",
+      "condition": "Benign",
+      "parsed": true,
+      "change": "13G>C",
+      "splice": {
+        "splice_class": "exonic",
+        "rule_evidence": null
+      },
+      "protein_change": {
+        "missense": true,
+        "wt": "G",
+        "position": 5,
+        "mt": "R"
+      },
+      "coordinate_provenance": {
+        "verified": "direct"
+      },
+      "structure_available": true,
+      "structure": {
+        "position_uniprot": 5,
+        "position_mane": 5,
+        "aa": "G",
+        "plddt": 50.16,
+        "relative_sasa": 0.8943,
+        "hotspot": {
+          "score": 2.832,
+          "pathogenic_density": 1.2515,
+          "benign_density": 0.0267,
+          "pathogenic_within_12a": 1,
+          "benign_within_12a": 0,
+          "sigma_a": 8.0,
+          "corpus": {
+            "pathogenic": 391,
+            "benign": 35,
+            "leave_one_out": true
+          }
+        }
+      },
+      "esm": {
+        "llr": -1.729492,
+        "is_stub": false,
+        "backend": "hf-esm2_t36_3B_UR50D",
+        "model_version": "facebook/esm2_t36_3B_UR50D",
+        "source": "kaggle-t4-pass",
+        "position_uniprot": 5
+      },
+      "frequency": {
+        "af_total": 0.000867999,
+        "ac": 1254,
+        "an": 1444702,
+        "grpmax": "nfe",
+        "af_pop": {
+          "afr": 0.000216303,
+          "amr": 7.04953e-05,
+          "asj": 7.81067e-05,
+          "eas": 0.0,
+          "nfe": 0.00107253,
+          "sas": 0.0
+        },
+        "found": true,
+        "genomes": null,
+        "joint_af": null,
+        "source": "gnomad v4.1 exomes (GCS slice)",
+        "via": "cached golden fetch"
+      },
+      "codes": [
+        "PM1_supporting"
+      ],
+      "evidence": [
+        {
+          "code": "PM1_supporting",
+          "strength": "moderate",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 2.83 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
+        }
+      ],
+      "suggestion": "uncertain_significance",
+      "conflicts": [],
+      "clinvar_reference": "benign"
+    }
+  ],
+  "elapsed_seconds": 112.26
+}

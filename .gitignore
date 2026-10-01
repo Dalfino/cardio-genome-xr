@@ -34,3 +34,6 @@ logs/
 # Editors
 .idea/
 .vscode/
+
+# Regenerable demo artifacts (make demo)
+eval/reports/demo_reports/

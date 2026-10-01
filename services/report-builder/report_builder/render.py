@@ -19,20 +19,26 @@ RUO_BANNER = (
     "required; this document is not a diagnosis."
 )
 
-_CSS = """body{font-family:ui-sans-serif,system-ui,sans-serif;margin:0;color:#14212b;background:#f7fafc}
-main{max-width:60rem;margin:0 auto;padding:1.5rem}
-.banner{background:#7c2d12;color:#fff;padding:.6rem 1rem;font-weight:600;text-align:center;font-size:.85rem}
-h1{font-size:1.25rem;margin:.5rem 0}
-h2{font-size:1rem;margin:1.4rem 0 .4rem;border-bottom:2px solid #cbd5e1;padding-bottom:.2rem}
-table{width:100%;border-collapse:collapse;font-size:.8rem;background:#fff}
-th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:left;vertical-align:top}
-th{background:#e2e8f0}
-.stub{background:#fef3c7;font-weight:600;padding:0 .25rem}
-.real{background:#dcfce7;font-weight:600;padding:0 .25rem}
-.miss{color:#64748b;font-style:italic}
-.footer{margin-top:1.5rem;font-size:.7rem;color:#475569;border-top:1px solid #cbd5e1;padding-top:.6rem}
-code{background:#e2e8f0;padding:0 .2rem}
-"""
+_CSS = (
+    "body{font-family:ui-sans-serif,system-ui,sans-serif;"
+    "margin:0;color:#14212b;background:#f7fafc}\n"
+    "main{max-width:60rem;margin:0 auto;padding:1.5rem}\n"
+    ".banner{background:#7c2d12;color:#fff;padding:.6rem 1rem;font-weight:600;"
+    "text-align:center;font-size:.85rem}\n"
+    "h1{font-size:1.25rem;margin:.5rem 0}\n"
+    "h2{font-size:1rem;margin:1.4rem 0 .4rem;"
+    "border-bottom:2px solid #cbd5e1;padding-bottom:.2rem}\n"
+    "table{width:100%;border-collapse:collapse;font-size:.8rem;background:#fff}\n"
+    "th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;"
+    "text-align:left;vertical-align:top}\n"
+    "th{background:#e2e8f0}\n"
+    ".stub{background:#fef3c7;font-weight:600;padding:0 .25rem}\n"
+    ".real{background:#dcfce7;font-weight:600;padding:0 .25rem}\n"
+    ".miss{color:#64748b;font-style:italic}\n"
+    ".footer{margin-top:1.5rem;font-size:.7rem;color:#475569;"
+    "border-top:1px solid #cbd5e1;padding-top:.6rem}\n"
+    "code{background:#e2e8f0;padding:0 .2rem}\n"
+)
 
 
 def _esc(s) -> str:
@@ -153,6 +159,13 @@ def render_evidence_report(bundle: dict) -> str:
     if verdict.get("conflicts"):
         conflicts = " Conflicts: " + _esc(", ".join(verdict["conflicts"]))
 
+    splice_cell = _esc(splice.get("class") or splice.get("splice_class") or "n/a")
+    freq_cell = (
+        f"{_fmt_af(frequency.get('af_total'))} "
+        f"(grpmax {_esc(frequency.get('grpmax') or 'n/a')})"
+        f"<br><small>{freq_pop}</small>"
+    )
+
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>CardioGenome XR evidence pack — {_esc(variant_id)} {_esc(gene)}</title>
@@ -172,8 +185,8 @@ def render_evidence_report(bundle: dict) -> str:
 <tr><th>Feature</th><th>Value</th></tr>
 <tr><td>ESM-2 3B masked-marginal</td><td>{esm_row}</td></tr>
 <tr><td>Structure</td><td>{struct_row}</td></tr>
-<tr><td>Splice class</td><td>{_esc(splice.get("class") or splice.get("splice_class") or "n/a")}</td></tr>
-<tr><td>gnomAD v4.1 exomes AF</td><td>{_fmt_af(frequency.get("af_total"))} (grpmax {_esc(frequency.get("grpmax") or "n/a")})<br><small>{freq_pop}</small></td></tr>
+<tr><td>Splice class</td><td>{splice_cell}</td></tr>
+<tr><td>gnomAD v4.1 exomes AF</td><td>{freq_cell}</td></tr>
 <tr><td>Calibrated probability</td><td>{cal_row}</td></tr>
 </table>
 <h2>Verdict basis</h2>

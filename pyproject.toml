@@ -8,6 +8,8 @@ testpaths = [
     "services/splice-scorer/tests",
     "services/frequency-annotator/tests",
     "services/acmg-aggregator/tests",
+    "services/report-builder/tests",
+    "services/orchestrator/tests",
     "tests",
 ]
 addopts = "-ra"

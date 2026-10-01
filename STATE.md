@@ -6,24 +6,25 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.2.0-a2real (Phase A2 REALIZED + A3 core shipped) |
-| Date | 2026-09-30 |
-| Phase | 0 ✅ · A1 ✅ · A2 ✅ (real data) · A3 core ✅ (rules+evidence table) · A3 calibration ⏳ · A4 next |
+| Version | 0.3.0-a4mesh (A4 mesh shipped: orchestrator + report-builder + demo) |
+| Date | 2026-10-01 |
+| Phase | 0 ✅ · A1 ✅ · A2 ✅ (real data) · A3 core ✅ · A3 calibration ⏳ · **A4 mesh ✅ (orchestrator 8280 + demo)** |
 | Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed, CI live |
-| Blockers | none technical — whole-panel ESM pass (≈15 T4-h budget, 0.010 spent) unlocks calibration |
-| Next actions | 1) Whole-panel ESM pass on Kaggle (82 proteins, every ClinVar-missense position — ~15 T4-h) · 2) `scripts/fit_calibration.py` + weights file + ECE report (A3 gate) · 3) Time-split refinement (first-submitted dates; see caveat 1) · 4) A4: report-builder (8208) + orchestrator (8280) + demo |
-| Recovery | Fresh clone → `make install && make test && make features && make evidence` (offline-safe) must be green before anything else |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — **push pending: PAT not present in this environment; commits ready locally** |
+| Blockers | none technical — whole-panel ESM pass (≈15 T4-h, 0.010 spent) unlocks calibration; push needs the user to re-supply the GitHub PAT (ephemeral-URL policy, never stored) |
+| Next actions | 1) Push v0.3.0 (needs PAT) · 2) Whole-panel ESM pass on Kaggle (chunked sessions) · 3) `scripts/fit_calibration.py` + ECE report (A3 gate) · 4) Time-split refinement (first-submission dates) · 5) FHIR end-to-end demo wiring |
+| Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
 
 | Gate | Status |
 |---|---|
-| P0: fresh-clone bootstrap green | ✅ 152/152 tests, ruff clean, CI live (matrix 3.11/3.12, coverage ≥80%, SBOM artifact) |
-| A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; 49/50 gene checks (PKP2 legacy transcript, by design); 0 FAIL — seed set v1.1.0 verified |
-| A2: feature table complete for golden set | ✅ **REAL DATA**: 46 missense resolved; 40 real ESM-2 3B LLRs (0 stubs); 42 structure+hotspot; 37 gnomAD AFs; 50 splice classes; 0 fabricated |
-| A3-partial: evidence table | ✅ golden_evidence.json: 40/50 with ≥1 ACMG code (PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1); conflicts surfaced; all suggestions honest VUS pending calibration |
-| A3-full: benchmark + calibration | ⏳ needs whole-panel ESM pass → fit_calibration → AUROC/ΔAUROC vs sequence-only baselines + ancestry stratification (KILL-CRITERIA CHECKPOINT) |
+| P0: fresh-clone bootstrap green | ✅ **201/201 tests** (was 176 — report-builder + orchestrator tests were silently uncollected; fixed), ruff clean, Makefile recipes repaired (spaces→tabs — `make *` was silently broken), CI now + gitleaks + pip-audit |
+| A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.1.0 verified |
+| A2: feature table complete for golden set | ✅ REAL DATA: 46 missense resolved; **41 real ESM-2 3B LLRs** (0 stubs); 43 structure+hotspot (GLA restored, 0 mismatches); 37 gnomAD AFs; 0 fabricated |
+| A3-partial: evidence table | ✅ golden_evidence.json: 48/50 with ≥1 ACMG code (PM1 40, PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1, PVS1_supporting 1); rebuilt + orchestrator-parity-locked (drift-guard test) |
+| A3-full: benchmark + calibration | ⏳ needs whole-panel ESM pass → fit_calibration → AUROC/ΔAUROC + ancestry stratification (KILL-CRITERIA CHECKPOINT) |
+| **A4: mesh + demo** | ✅ orchestrator (8280) one-call E2E over all 8 services; `make demo` → 50/50 parsed, 48 with codes, 50 deterministic HTML packs in 112 s; golden-parity test pins serving path == eval path |
 
 ## Data spine status (all hashed in data/manifest.json)
 
@@ -56,9 +57,31 @@
 3. Calibration weights deliberately NOT fitted yet — needs whole-panel ESM
    features on the ClinVar train split (no fake probabilities anywhere).
 4. Exome-only AF: gnomAD v4.1 exomes AN ≈ 1.46M; official gnomAD AF merges
-   genomes — documented in every frequency artifact.
+   genomes — documented in every frequency artifact. **Clinical-use
+   licensing of gnomAD data is a deployment blocker** (research-only terms);
+   see docs/DEPLOYMENT_READINESS.md.
 5. AFDB length cutoff: FBN1/TTN/RYR2 have no AlphaFold structure
-   (5 golden rows structure-unavailable, honestly labeled).
+   (FBN1 covered by experimental PDB fragments; 4 golden rows
+   structure-unavailable, honestly labeled). ESMAtlas/ESMFold = documented
+   alternative for TTN/RYR2.
+6. **GLA poisoned-file event (2026-10-01, closed)**: data/afdb/GLA_Q9UHE5.pdb
+   held the WRONG PROTEIN (NAT8, 227 aa) under GLA's name and the manifest
+   faithfully pinned it. Detected via orchestrator parity test; fixed by
+   re-fetching AF-P06280 (429 aa, Asn215 verified direct) + new
+   accession-verified structure loader (silently-mismatched files are now
+   SKIPPED with a warning, never loaded). Manifest re-pinned.
+7. **AFDB v4 sunset**: the old `/files/AF-*-model_v4.pdb` URLs 404; current
+   release is v6 (Aug 2025). The restore path resolves URLs via the API
+   (browser UA required — the API 403s the plain python UA from datacenter
+   egress). All 13 golden-gene files re-fetched BYTE-IDENTICAL to the
+   manifest (the v4-pinned hashes were already v6-era content).
+8. ClinVar snapshot advances daily: the 2026-09-29 manifest entries were
+   stale vs the 2026-09-30 snapshot actually used (STATE's recorded hash
+   a6a58df4…). Manifest re-pinned 2026-10-01 after rebuilding the panel TSV
+   (382,055 rows / 866 two-star — identical to the recorded state).
+9. Remote push pending: the GitHub PAT is intentionally not stored
+   (ephemeral push URLs only). All commits are local and ready; the push
+   command is documented in docs/compute_runbook.md.
 
 ## Kill criteria (signed — from brief §12)
 

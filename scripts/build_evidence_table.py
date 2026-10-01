@@ -85,9 +85,7 @@ def main() -> int:
                 # KDE contrast), not a z-score — key kept for calibration
                 # compatibility, semantics documented in rules.py
                 "hotspot_z": hotspot.get("score"),
-                "hotspot_leave_one_out": (hotspot.get("corpus") or {}).get(
-                    "leave_one_out"
-                ),
+                "hotspot_leave_one_out": (hotspot.get("corpus") or {}).get("leave_one_out"),
                 "relative_sasa": structure_row.get("relative_sasa"),
                 "experimental": structure_row.get("experimental"),
             },

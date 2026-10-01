@@ -4,6 +4,69 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
+## [0.3.0-a4mesh] — 2026-10-01 — Phase A4 mesh shipped + honesty repairs
+
+### Added
+- **`orchestrator` service (8280)** — the ninth and final service: one-call
+  end-to-end pipeline wiring all eight evidence services IN-PROCESS
+  (offline-safe, no HTTP hops). `POST /v1/pipeline/run` (variant list →
+  feature rows + ACMG codes + suggestions), `POST /v1/pipeline/report`
+  (single-variant deterministic HTML evidence pack), `GET /v1/pipeline/plan`.
+  Reuses the gate scripts as the single source of truth (no logic fork).
+- **Golden-parity drift-guard test** — the orchestrator's codes/suggestions
+  must match `golden_evidence.json` exactly on all 50 variants; a divergence
+  between the serving path and the eval path is a kill-switch tier failure.
+- **`scripts/demo_e2e.py` + `make demo`** — one command: golden 50 →
+  evidence table + 50 deterministic HTML evidence packs + browsable index
+  (`eval/reports/demo_evidence.html`); 50/50 parsed, 48 with ≥1 code, 112 s.
+- **`scripts/restore_manifest_data.py` + `make restore-data`** — re-fetch
+  gitignored-but-manifested data assets with sha256 verification; AFDB URLs
+  resolved via the API (v4 file URLs are sunset), ClinVar panel TSV rebuilt
+  from the source snapshot. The honest fresh-clone recovery path.
+- **CI security scans** — gitleaks (full-history secret scan) and pip-audit
+  (dependency CVE scan) jobs; report-builder + orchestrator added to the
+  install/coverage matrix.
+- **`docs/MODEL_CARD_ESM2.md`** — AI-governance record for the ESM-2 3B
+  usage: identity, intended use, quantitative state, limitations, guardrails.
+- **`docs/DEPLOYMENT_READINESS.md`** — quantified deployment scorecard
+  (dimension scores, clinical green-light checklist, blind-spot register,
+  honest competitive position). The answer to "are we commercial-standard".
+
+### Fixed (honesty repairs — all found by actually running the claimed paths)
+- **Makefile was silently broken** (spaces instead of TABs): every `make *`
+  target failed; the documented fresh-clone recovery had never actually run.
+  Recipes repaired; `make` verified working.
+- **25 tests were silently uncollected**: report-builder and orchestrator
+  test dirs were missing from `testpaths` (176 → **201 collected/passed**);
+  a `tests/__init__.py` package-name collision removed.
+- **GLA poisoned-structure file**: `data/afdb/GLA_Q9UHE5.pdb` held the WRONG
+  PROTEIN (NAT8, 227 aa) under GLA's name; the manifest faithfully pinned the
+  bad bytes. Detected via the parity test; re-fetched AF-P06280 (429 aa,
+  Asn215 verified direct). New accession-verified structure loader SKIPS
+  name/accession mismatches with a warning instead of loading them.
+- **AFDB v4 sunset handled**: old file URLs 404; current release is v6-era.
+  All 13 golden-gene structures re-fetched BYTE-IDENTICAL to the manifest.
+- **Stale manifest entries** (ClinVar 2026-09-29 vs the 09-30 snapshot in
+  use): panel TSV rebuilt (382,055 rows / 866 two-star — identical to the
+  recorded state), manifest re-pinned.
+- **Lint debt in report-builder** (E501s that would fail CI): fixed with
+  byte-identical output preserved (implicit string concatenation).
+
+### Changed
+- STATE.md: version 0.3.0; A4 gate row added; caveats 6–9 (GLA event, AFDB
+  v6, manifest re-pin, push-pending note); recovery now includes
+  `make restore-data`.
+- README quickstart: all 9 services + `make demo` + `make restore-data`.
+- Model registry: AFDB entry corrected to v6-era content reality.
+
+### Honest status
+- 201/201 tests green offline (2:18), ruff clean, demo E2E green.
+- **NOT pushed**: the GitHub PAT is not present in this environment
+  (ephemeral-URL policy — it is never stored). Commits are local and ready;
+  push procedure documented in docs/compute_runbook.md.
+- Clinical deployment: **NO green light** (~30% readiness) — see
+  docs/DEPLOYMENT_READINESS.md for the full verdict and unlock path.
+
 ## [0.2.0-a2real] — 2026-09-30 — Phase A2 REALIZED + A3 core shipped
 
 ### Added

@@ -78,3 +78,18 @@ GPU-h at the measured 0.4 s/position (plan says well under the 15 T4-h
 budget; the planner in `esm2_pass.py --dry-run` recomputes it exactly).
 Single kernel run: split into 2-3 kernels by chromosome batch if the
 9-hour interactive limit bites.
+
+## Remote push procedure (PAT never stored)
+
+The GitHub PAT is supplied by the user per session and used ONLY in an
+ephemeral push URL (never written to git config, files, or logs). With the
+PAT in hand:
+
+```bash
+git remote add cardio https://<PAT>@github.com/Dalfino/cardio-genome-xr.git  # or use a one-off URL:
+git push https://<PAT>@github.com/Dalfino/cardio-genome-xr.git main
+git remote remove cardio  # if added
+```
+
+v0.3.0 (2026-10-01) is committed locally and ready to push; CI (tests +
+coverage gate + SBOM + gitleaks + pip-audit) runs on push.

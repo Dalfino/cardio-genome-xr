@@ -64,10 +64,26 @@ from variant_ingest.parser import parse_hgvs  # noqa: E402
 
 _MISS = re.compile(r"p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$")
 AA3_TO_1 = {
-    "Ala": "A", "Arg": "R", "Asn": "N", "Asp": "D", "Cys": "C", "Gln": "Q",
-    "Glu": "E", "Gly": "G", "His": "H", "Ile": "I", "Leu": "L", "Lys": "K",
-    "Met": "M", "Phe": "F", "Pro": "P", "Ser": "S", "Thr": "T", "Trp": "W",
-    "Tyr": "Y", "Val": "V",
+    "Ala": "A",
+    "Arg": "R",
+    "Asn": "N",
+    "Asp": "D",
+    "Cys": "C",
+    "Gln": "Q",
+    "Glu": "E",
+    "Gly": "G",
+    "His": "H",
+    "Ile": "I",
+    "Leu": "L",
+    "Lys": "K",
+    "Met": "M",
+    "Phe": "F",
+    "Pro": "P",
+    "Ser": "S",
+    "Thr": "T",
+    "Trp": "W",
+    "Tyr": "Y",
+    "Val": "V",
 }
 
 
@@ -151,7 +167,9 @@ class StructureSource:
         meta = position_metadata(choice.pdb_id, choice.entry, position)
         return st, meta
 
-    def resolve_position(self, gene: str, uniprot_pos_to_check: int, wt: str, st) -> tuple[int | None, dict]:
+    def resolve_position(
+        self, gene: str, uniprot_pos_to_check: int, wt: str, st
+    ) -> tuple[int | None, dict]:
         """Verify (position, wt) on the structure sequence; rescue if shifted.
 
         Returns (resolved_position, provenance). provenance carries either
@@ -180,6 +198,35 @@ class StructureSource:
         }
 
 
+def load_panel_structures(afdb_dir: Path, acc_by_gene: dict[str, str | None]) -> dict[str, object]:
+    """Preload AFDB structures, REFUSING filename/accession mismatches.
+
+    Guard born from a real event (2026-10-01): data/afdb/GLA_Q9UHE5.pdb held
+    the WRONG PROTEIN (NAT8, 227 aa) under GLA's name — a poisoned-fetch
+    artifact that the manifest faithfully pinned. The accession repair fixed
+    the enrichment map but not the file. Any file whose name-accession
+    disagrees with the enrichment accession for that gene is SKIPPED with a
+    warning (never silently loaded).
+    """
+    out: dict[str, object] = {}
+    for pdb in sorted(afdb_dir.glob("*.pdb")):
+        parts = pdb.name.removesuffix(".pdb").split("_")
+        if len(parts) != 2:
+            print(f"  [structures] SKIP malformed name: {pdb.name}", file=sys.stderr)
+            continue
+        gene, file_acc = parts
+        expected = acc_by_gene.get(gene)
+        if expected and file_acc != expected:
+            print(
+                f"  [structures] SKIP {pdb.name}: accession {file_acc} != "
+                f"enrichment {expected} (possible poisoned fetch)",
+                file=sys.stderr,
+            )
+            continue
+        out[gene] = parse_pdb_file(pdb, gene=gene, uniprot=file_acc)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--golden", default="eval/golden_sets/golden50.json")
@@ -193,20 +240,11 @@ def main() -> int:
         REPO_ROOT / settings.clinvar_dir / "clinvar_panel_variants.tsv"
     )
     afdb_dir = REPO_ROOT / settings.afdb_dir
-    enrichment = json.loads(
-        (REPO_ROOT / settings.enrichment_path).read_text(encoding="utf-8")
-    )
-    acc_by_gene = {
-        g: (rec or {}).get("uniprot") for g, rec in enrichment.get("genes", {}).items()
-    }
+    enrichment = json.loads((REPO_ROOT / settings.enrichment_path).read_text(encoding="utf-8"))
+    acc_by_gene = {g: (rec or {}).get("uniprot") for g, rec in enrichment.get("genes", {}).items()}
     src = StructureSource(settings)
-    structures: dict[str, object] = {}
     frag_meta_by_gene: dict[str, dict] = {}
-    for pdb in sorted(afdb_dir.glob("*.pdb")):
-        gene = pdb.name.split("_")[0]
-        structures[gene] = parse_pdb_file(
-            pdb, gene=gene, uniprot=pdb.name.split("_")[1].removesuffix(".pdb")
-        )
+    structures = load_panel_structures(afdb_dir, acc_by_gene)
 
     stub = DeterministicStubBackend()
     esm_cache = ScoreCache(DiskCache(REPO_ROOT / settings.cache_root, "esm-scores"))
@@ -223,9 +261,7 @@ def main() -> int:
             except json.JSONDecodeError:
                 continue
             if val.get("is_stub") is False and val.get("llr") is not None:
-                real_esm[
-                    (val["protein"], val["position"], val["wt"], val["mt"])
-                ] = val
+                real_esm[(val["protein"], val["position"], val["wt"], val["mt"])] = val
 
     # Real gnomAD frequencies from the golden frequency report (if present)
     freq_report_path = REPO_ROOT / "eval/reports/golden_frequencies.json"
@@ -285,7 +321,9 @@ def main() -> int:
         if not protein and v["id"].startswith("CV-"):
             protein = protein_join.get(v["id"].replace("CV-", ""))
         p = parse_protein_change(protein)
-        row["protein_change"] = p if p["missense"] else {"missense": False, "reason": p.get("reason")}
+        row["protein_change"] = (
+            p if p["missense"] else {"missense": False, "reason": p.get("reason")}
+        )
         if p["missense"]:
             coverage["missense_resolved"] += 1
 
@@ -361,12 +399,11 @@ def main() -> int:
             if st is not None and experimental_meta is None:
                 seq = st.sequence()
             else:
-                seq = src.uniprot_seq.get(acc or "") or (
-                    st.sequence() if st is not None else None
-                )
+                seq = src.uniprot_seq.get(acc or "") or (st.sequence() if st is not None else None)
             # positions for scoring live in the sequence's own numbering
             if st is not None and row.get("coordinate_provenance", {}).get("verified") in (
-                "direct", "seqmap_rescue"
+                "direct",
+                "seqmap_rescue",
             ):
                 score_pos = row["structure"]["position_uniprot"]
             else:
