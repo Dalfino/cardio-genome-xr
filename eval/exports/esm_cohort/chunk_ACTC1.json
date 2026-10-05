@@ -1,0 +1,214 @@
+{
+ "gene": "ACTC1",
+ "variants": [
+  {
+   "variation_id": "18325",
+   "vcv": "VCV000018325",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 297,
+   "wt": "A",
+   "mt": "S",
+   "pos_mane": 297,
+   "two_star": false
+  },
+  {
+   "variation_id": "18327",
+   "vcv": "VCV000018327",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 125,
+   "wt": "M",
+   "mt": "V",
+   "pos_mane": 125,
+   "two_star": false
+  },
+  {
+   "variation_id": "18329",
+   "vcv": "VCV000018329",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 333,
+   "wt": "A",
+   "mt": "P",
+   "pos_mane": 333,
+   "two_star": false
+  },
+  {
+   "variation_id": "18331",
+   "vcv": "VCV000018331",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 101,
+   "wt": "E",
+   "mt": "K",
+   "pos_mane": 101,
+   "two_star": true
+  },
+  {
+   "variation_id": "45183",
+   "vcv": "VCV000045183",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 185,
+   "wt": "R",
+   "mt": "W",
+   "pos_mane": 185,
+   "two_star": false
+  },
+  {
+   "variation_id": "45191",
+   "vcv": "VCV000045191",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 284,
+   "wt": "I",
+   "mt": "F",
+   "pos_mane": 284,
+   "two_star": true
+  },
+  {
+   "variation_id": "177748",
+   "vcv": "VCV000177748",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 128,
+   "wt": "T",
+   "mt": "I",
+   "pos_mane": 128,
+   "two_star": false
+  },
+  {
+   "variation_id": "177886",
+   "vcv": "VCV000177886",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 289,
+   "wt": "I",
+   "mt": "T",
+   "pos_mane": 289,
+   "two_star": false
+  },
+  {
+   "variation_id": "520471",
+   "vcv": "VCV000520471",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 239,
+   "wt": "E",
+   "mt": "Q",
+   "pos_mane": 239,
+   "two_star": false
+  },
+  {
+   "variation_id": "626827",
+   "vcv": "VCV000626827",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 247,
+   "wt": "G",
+   "mt": "D",
+   "pos_mane": 247,
+   "two_star": false
+  },
+  {
+   "variation_id": "1306876",
+   "vcv": "VCV001306876",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 212,
+   "wt": "R",
+   "mt": "P",
+   "pos_mane": 212,
+   "two_star": false
+  },
+  {
+   "variation_id": "1335942",
+   "vcv": "VCV001335942",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 115,
+   "wt": "K",
+   "mt": "R",
+   "pos_mane": 115,
+   "two_star": false
+  },
+  {
+   "variation_id": "1469293",
+   "vcv": "VCV001469293",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 52,
+   "wt": "K",
+   "mt": "T",
+   "pos_mane": 52,
+   "two_star": false
+  },
+  {
+   "variation_id": "2015662",
+   "vcv": "VCV002015662",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 194,
+   "wt": "I",
+   "mt": "N",
+   "pos_mane": 194,
+   "two_star": false
+  },
+  {
+   "variation_id": "2575660",
+   "vcv": "VCV002575660",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 277,
+   "wt": "H",
+   "mt": "R",
+   "pos_mane": 277,
+   "two_star": false
+  },
+  {
+   "variation_id": "2950148",
+   "vcv": "VCV002950148",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 317,
+   "wt": "K",
+   "mt": "N",
+   "pos_mane": 317,
+   "two_star": false
+  },
+  {
+   "variation_id": "4072043",
+   "vcv": "VCV004072043",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 215,
+   "wt": "K",
+   "mt": "E",
+   "pos_mane": 215,
+   "two_star": false
+  },
+  {
+   "variation_id": "4783293",
+   "vcv": "VCV004783293",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 239,
+   "wt": "E",
+   "mt": "V",
+   "pos_mane": 239,
+   "two_star": false
+  },
+  {
+   "variation_id": "4890913",
+   "vcv": "VCV0004890913",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 369,
+   "wt": "P",
+   "mt": "S",
+   "pos_mane": 369,
+   "two_star": false
+  }
+ ]
+}

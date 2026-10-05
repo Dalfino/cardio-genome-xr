@@ -1,0 +1,27 @@
+{
+ "gene": "GPD1L",
+ "variants": [
+  {
+   "variation_id": "190764",
+   "vcv": "VCV000190764",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 220,
+   "wt": "R",
+   "mt": "H",
+   "pos_mane": 220,
+   "two_star": false
+  },
+  {
+   "variation_id": "4265539",
+   "vcv": "VCV004265539",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 136,
+   "wt": "D",
+   "mt": "N",
+   "pos_mane": 136,
+   "two_star": false
+  }
+ ]
+}

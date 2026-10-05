@@ -1,0 +1,236 @@
+{
+ "gene": "CALM2",
+ "variants": [
+  {
+   "variation_id": "96720",
+   "vcv": "VCV000096720",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 98,
+   "wt": "N",
+   "mt": "S",
+   "pos_mane": 98,
+   "two_star": false
+  },
+  {
+   "variation_id": "96721",
+   "vcv": "VCV000096721",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 98,
+   "wt": "N",
+   "mt": "I",
+   "pos_mane": 98,
+   "two_star": false
+  },
+  {
+   "variation_id": "96722",
+   "vcv": "VCV000096722",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 132,
+   "wt": "D",
+   "mt": "E",
+   "pos_mane": 132,
+   "two_star": false
+  },
+  {
+   "variation_id": "96723",
+   "vcv": "VCV000096723",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 134,
+   "wt": "D",
+   "mt": "H",
+   "pos_mane": 134,
+   "two_star": false
+  },
+  {
+   "variation_id": "96724",
+   "vcv": "VCV000096724",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 136,
+   "wt": "Q",
+   "mt": "P",
+   "pos_mane": 136,
+   "two_star": false
+  },
+  {
+   "variation_id": "183233",
+   "vcv": "VCV000183233",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 96,
+   "wt": "D",
+   "mt": "V",
+   "pos_mane": 96,
+   "two_star": false
+  },
+  {
+   "variation_id": "448971",
+   "vcv": "VCV000448971",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 134,
+   "wt": "D",
+   "mt": "N",
+   "pos_mane": 134,
+   "two_star": false
+  },
+  {
+   "variation_id": "488476",
+   "vcv": "VCV000488476",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 138,
+   "wt": "N",
+   "mt": "K",
+   "pos_mane": 138,
+   "two_star": false
+  },
+  {
+   "variation_id": "576319",
+   "vcv": "VCV000576319",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 145,
+   "wt": "M",
+   "mt": "R",
+   "pos_mane": 145,
+   "two_star": false
+  },
+  {
+   "variation_id": "641544",
+   "vcv": "VCV000641544",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 96,
+   "wt": "D",
+   "mt": "Y",
+   "pos_mane": 96,
+   "two_star": false
+  },
+  {
+   "variation_id": "812710",
+   "vcv": "VCV000812710",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 130,
+   "wt": "D",
+   "mt": "G",
+   "pos_mane": 130,
+   "two_star": false
+  },
+  {
+   "variation_id": "955533",
+   "vcv": "VCV000955533",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 132,
+   "wt": "D",
+   "mt": "G",
+   "pos_mane": 132,
+   "two_star": false
+  },
+  {
+   "variation_id": "1067140",
+   "vcv": "VCV001067140",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 133,
+   "wt": "G",
+   "mt": "S",
+   "pos_mane": 133,
+   "two_star": false
+  },
+  {
+   "variation_id": "1327459",
+   "vcv": "VCV001327459",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 114,
+   "wt": "G",
+   "mt": "R",
+   "pos_mane": 114,
+   "two_star": false
+  },
+  {
+   "variation_id": "1398892",
+   "vcv": "VCV001398892",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 130,
+   "wt": "D",
+   "mt": "N",
+   "pos_mane": 130,
+   "two_star": false
+  },
+  {
+   "variation_id": "1456260",
+   "vcv": "VCV001456260",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 132,
+   "wt": "D",
+   "mt": "Y",
+   "pos_mane": 132,
+   "two_star": false
+  },
+  {
+   "variation_id": "1467722",
+   "vcv": "VCV001467722",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 141,
+   "wt": "E",
+   "mt": "D",
+   "pos_mane": 141,
+   "two_star": false
+  },
+  {
+   "variation_id": "2500174",
+   "vcv": "VCV002500174",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 105,
+   "wt": "E",
+   "mt": "Q",
+   "pos_mane": 105,
+   "two_star": false
+  },
+  {
+   "variation_id": "2734184",
+   "vcv": "VCV002734184",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 90,
+   "wt": "F",
+   "mt": "L",
+   "pos_mane": 90,
+   "two_star": false
+  },
+  {
+   "variation_id": "4886950",
+   "vcv": "VCV004886950",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 130,
+   "wt": "D",
+   "mt": "E",
+   "pos_mane": 130,
+   "two_star": false
+  },
+  {
+   "variation_id": "4954929",
+   "vcv": "VCV0004954929",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 133,
+   "wt": "G",
+   "mt": "D",
+   "pos_mane": 133,
+   "two_star": false
+  }
+ ]
+}

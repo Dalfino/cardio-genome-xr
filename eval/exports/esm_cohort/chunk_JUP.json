@@ -1,0 +1,115 @@
+{
+ "gene": "JUP",
+ "variants": [
+  {
+   "variation_id": "21304",
+   "vcv": "VCV000021304",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 697,
+   "wt": "M",
+   "mt": "L",
+   "pos_mane": 697,
+   "two_star": false
+  },
+  {
+   "variation_id": "45844",
+   "vcv": "VCV000045844",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 687,
+   "wt": "I",
+   "mt": "V",
+   "pos_mane": 687,
+   "two_star": false
+  },
+  {
+   "variation_id": "45851",
+   "vcv": "VCV000045851",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 142,
+   "wt": "R",
+   "mt": "H",
+   "pos_mane": 142,
+   "two_star": false
+  },
+  {
+   "variation_id": "163725",
+   "vcv": "VCV000163725",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 176,
+   "wt": "R",
+   "mt": "Q",
+   "pos_mane": 176,
+   "two_star": false
+  },
+  {
+   "variation_id": "178041",
+   "vcv": "VCV000178041",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 637,
+   "wt": "R",
+   "mt": "H",
+   "pos_mane": 637,
+   "two_star": false
+  },
+  {
+   "variation_id": "2935926",
+   "vcv": "VCV002935926",
+   "bucket": "train",
+   "label": "BLB",
+   "pos_uniprot": 390,
+   "wt": "E",
+   "mt": "D",
+   "pos_mane": 390,
+   "two_star": false
+  },
+  {
+   "variation_id": "3531656",
+   "vcv": "VCV003531656",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 716,
+   "wt": "M",
+   "mt": "I",
+   "pos_mane": 716,
+   "two_star": false
+  },
+  {
+   "variation_id": "3862351",
+   "vcv": "VCV003862351",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 442,
+   "wt": "I",
+   "mt": "V",
+   "pos_mane": 442,
+   "two_star": false
+  },
+  {
+   "variation_id": "4040974",
+   "vcv": "VCV004040974",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 405,
+   "wt": "V",
+   "mt": "L",
+   "pos_mane": 405,
+   "two_star": false
+  },
+  {
+   "variation_id": "4040980",
+   "vcv": "VCV004040980",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 675,
+   "wt": "H",
+   "mt": "N",
+   "pos_mane": 675,
+   "two_star": false
+  }
+ ]
+}

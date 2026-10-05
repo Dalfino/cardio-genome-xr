@@ -1,0 +1,115 @@
+{
+ "gene": "TGFB3",
+ "variants": [
+  {
+   "variation_id": "91862",
+   "vcv": "VCV000091862",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 409,
+   "wt": "C",
+   "mt": "Y",
+   "pos_mane": 409,
+   "two_star": false
+  },
+  {
+   "variation_id": "143945",
+   "vcv": "VCV000143945",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 300,
+   "wt": "R",
+   "mt": "Q",
+   "pos_mane": 300,
+   "two_star": false
+  },
+  {
+   "variation_id": "203490",
+   "vcv": "VCV000203490",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 300,
+   "wt": "R",
+   "mt": "W",
+   "pos_mane": 300,
+   "two_star": false
+  },
+  {
+   "variation_id": "239517",
+   "vcv": "VCV000239517",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 60,
+   "wt": "T",
+   "mt": "M",
+   "pos_mane": 60,
+   "two_star": false
+  },
+  {
+   "variation_id": "387923",
+   "vcv": "VCV000387923",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 276,
+   "wt": "P",
+   "mt": "S",
+   "pos_mane": 276,
+   "two_star": false
+  },
+  {
+   "variation_id": "416065",
+   "vcv": "VCV000416065",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 65,
+   "wt": "V",
+   "mt": "I",
+   "pos_mane": 65,
+   "two_star": false
+  },
+  {
+   "variation_id": "1298590",
+   "vcv": "VCV001298590",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 332,
+   "wt": "W",
+   "mt": "C",
+   "pos_mane": 332,
+   "two_star": false
+  },
+  {
+   "variation_id": "2736130",
+   "vcv": "VCV002736130",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 401,
+   "wt": "L",
+   "mt": "P",
+   "pos_mane": 401,
+   "two_star": false
+  },
+  {
+   "variation_id": "3223151",
+   "vcv": "VCV003223151",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 87,
+   "wt": "R",
+   "mt": "K",
+   "pos_mane": 87,
+   "two_star": false
+  },
+  {
+   "variation_id": "4294321",
+   "vcv": "VCV004294321",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 300,
+   "wt": "R",
+   "mt": "G",
+   "pos_mane": 300,
+   "two_star": false
+  }
+ ]
+}

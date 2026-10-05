@@ -1,0 +1,104 @@
+{
+ "gene": "CRYAB",
+ "variants": [
+  {
+   "variation_id": "16953",
+   "vcv": "VCV000016953",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 120,
+   "wt": "R",
+   "mt": "G",
+   "pos_mane": 120,
+   "two_star": false
+  },
+  {
+   "variation_id": "41927",
+   "vcv": "VCV000041927",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 140,
+   "wt": "D",
+   "mt": "N",
+   "pos_mane": 140,
+   "two_star": false
+  },
+  {
+   "variation_id": "41928",
+   "vcv": "VCV000041928",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 20,
+   "wt": "P",
+   "mt": "S",
+   "pos_mane": 20,
+   "two_star": false
+  },
+  {
+   "variation_id": "41930",
+   "vcv": "VCV000041930",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 109,
+   "wt": "D",
+   "mt": "H",
+   "pos_mane": 109,
+   "two_star": false
+  },
+  {
+   "variation_id": "227275",
+   "vcv": "VCV000227275",
+   "bucket": "train",
+   "label": "BLB",
+   "pos_uniprot": 124,
+   "wt": "I",
+   "mt": "V",
+   "pos_mane": 124,
+   "two_star": false
+  },
+  {
+   "variation_id": "265829",
+   "vcv": "VCV000265829",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 109,
+   "wt": "D",
+   "mt": "G",
+   "pos_mane": 109,
+   "two_star": false
+  },
+  {
+   "variation_id": "3497346",
+   "vcv": "VCV003497346",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 152,
+   "wt": "V",
+   "mt": "A",
+   "pos_mane": 152,
+   "two_star": false
+  },
+  {
+   "variation_id": "3497347",
+   "vcv": "VCV003497347",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 132,
+   "wt": "T",
+   "mt": "A",
+   "pos_mane": 132,
+   "two_star": false
+  },
+  {
+   "variation_id": "4709887",
+   "vcv": "VCV004709887",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 20,
+   "wt": "P",
+   "mt": "R",
+   "pos_mane": 20,
+   "two_star": false
+  }
+ ]
+}
