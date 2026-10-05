@@ -1,0 +1,1 @@
+{"key": "deterministic-stub|stub-v1|TEST|4|A|V", "value": {"backend": "deterministic-stub", "cached": false, "is_stub": true, "llr": 4.447059, "model_version": "stub-v1", "mt": "V", "mt_logprob": -2.398782, "position": 4, "protein": "TEST", "wt": "A", "wt_logprob": -6.845841}}

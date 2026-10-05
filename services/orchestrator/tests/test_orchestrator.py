@@ -36,6 +36,22 @@ from orchestrator.pipeline import Orchestrator  # noqa: E402
 GOLDEN = REPO_ROOT / "eval/golden_sets/golden50.json"
 EVIDENCE = REPO_ROOT / "eval/reports/golden_evidence.json"
 
+# The drift-guard suite needs the manifest-restorable data spine (AFDB
+# structures + ClinVar panel TSV), which is deliberately gitignored and
+# fetched by `make restore-data`. A fresh clone without data CANNOT run
+# these tests — skip honestly with the restore instruction instead of
+# failing (CI runs the data-light suite; the full gate runs in the data
+# environment after restore, per docs/compute_runbook.md).
+_SPINE_OK = (REPO_ROOT / "data/clinvar/clinvar_panel_variants.tsv").exists() and len(
+    list((REPO_ROOT / "data/afdb").glob("*.pdb"))
+) >= 13
+
+pytestmark = pytest.mark.skipif(
+    not _SPINE_OK,
+    reason="data spine absent (AFDB/ClinVar) — run `make restore-data` then rerun; "
+    "see docs/compute_runbook.md. CI intentionally runs the data-light suite.",
+)
+
 
 @pytest.fixture(scope="module")
 def orch() -> Orchestrator:
