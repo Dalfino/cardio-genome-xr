@@ -1,0 +1,16 @@
+{
+ "gene": "RANGRF",
+ "variants": [
+  {
+   "variation_id": "1110143",
+   "vcv": "VCV001110143",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 42,
+   "wt": "V",
+   "mt": "L",
+   "pos_mane": 42,
+   "two_star": false
+  }
+ ]
+}

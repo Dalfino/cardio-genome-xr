@@ -1,0 +1,38 @@
+{
+ "gene": "SCN3B",
+ "variants": [
+  {
+   "variation_id": "140598",
+   "vcv": "VCV000140598",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 161,
+   "wt": "M",
+   "mt": "T",
+   "pos_mane": 161,
+   "two_star": false
+  },
+  {
+   "variation_id": "140599",
+   "vcv": "VCV000140599",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 6,
+   "wt": "R",
+   "mt": "K",
+   "pos_mane": 6,
+   "two_star": false
+  },
+  {
+   "variation_id": "1744467",
+   "vcv": "VCV001744467",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 40,
+   "wt": "P",
+   "mt": "T",
+   "pos_mane": 40,
+   "two_star": false
+  }
+ ]
+}

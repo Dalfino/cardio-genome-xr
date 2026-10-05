@@ -1,0 +1,60 @@
+{
+ "gene": "ANKRD1",
+ "variants": [
+  {
+   "variation_id": "45625",
+   "vcv": "VCV000045625",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 50,
+   "wt": "A",
+   "mt": "P",
+   "pos_mane": 50,
+   "two_star": false
+  },
+  {
+   "variation_id": "45627",
+   "vcv": "VCV000045627",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 66,
+   "wt": "R",
+   "mt": "G",
+   "pos_mane": 66,
+   "two_star": false
+  },
+  {
+   "variation_id": "45630",
+   "vcv": "VCV000045630",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 107,
+   "wt": "V",
+   "mt": "L",
+   "pos_mane": 107,
+   "two_star": false
+  },
+  {
+   "variation_id": "3543031",
+   "vcv": "VCV003543031",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 304,
+   "wt": "D",
+   "mt": "E",
+   "pos_mane": 304,
+   "two_star": false
+  },
+  {
+   "variation_id": "3543040",
+   "vcv": "VCV003543040",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 20,
+   "wt": "A",
+   "mt": "V",
+   "pos_mane": 20,
+   "two_star": false
+  }
+ ]
+}

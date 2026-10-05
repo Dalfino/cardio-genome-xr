@@ -131,3 +131,22 @@ unresolved 3,829 (excluded, never guessed).
 Reported analyses: primary metric on v2; sensitivity on v1-strict; the
 v0 row-level view included as the migration matrix. Any future change to
 this rule after unblinding must be labeled post-hoc in the paper.
+
+## Calibration cohort definition (LOCKED 2026-10-05, with the v2 split)
+
+Cohort criteria (scripts/export_calibration_cohort.py, rules in
+cgen_core.cohort): v2 time-split bucket · SNV · true missense
+p.Xxx#Yyy (Xxx != Yyy, neither Ter) · UNAMBIGUOUS label (every RCV row of
+the variant on one PLP or BLB side; VUS / conflicting / not-provided
+excluded, never guessed) · MANE ref-aa verified · MANE->UniProt position
+mapped with ref-aa agreement at both ends (global k-mer consensus mapping,
+segmented local re-anchoring as rescue — the GLA accession lesson applied).
+
+Exported cohort (deterministic from pinned sources; manifest in
+eval/exports/esm_cohort/manifest.json): 8,211 selected -> 7,934 mapped
+(96.6%; 7,318 global + 616 segmented) across 81 genes; 277 honestly
+unmapped (72 MANE ref-aa mismatch — mostly legacy-transcript naming;
+204 unmappable isoform divergence; 1 out-of-range). Buckets: train 3,252 /
+test_reclassified 3,040 / test_new 1,642. Labels: PLP 5,256 / BLB 2,678.
+Estimated whole-cohort ESM-2 3B cost: ~0.66 T4-h at the measured
+~0.3 s/position (4.4% of the 15 T4-h project budget).

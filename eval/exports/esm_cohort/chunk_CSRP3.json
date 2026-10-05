@@ -1,0 +1,60 @@
+{
+ "gene": "CSRP3",
+ "variants": [
+  {
+   "variation_id": "8777",
+   "vcv": "VCV000008777",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 58,
+   "wt": "C",
+   "mt": "G",
+   "pos_mane": 58,
+   "two_star": false
+  },
+  {
+   "variation_id": "201689",
+   "vcv": "VCV000201689",
+   "bucket": "train",
+   "label": "BLB",
+   "pos_uniprot": 155,
+   "wt": "E",
+   "mt": "D",
+   "pos_mane": 155,
+   "two_star": false
+  },
+  {
+   "variation_id": "585275",
+   "vcv": "VCV000585275",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 16,
+   "wt": "T",
+   "mt": "S",
+   "pos_mane": 16,
+   "two_star": false
+  },
+  {
+   "variation_id": "585278",
+   "vcv": "VCV000585278",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 140,
+   "wt": "W",
+   "mt": "C",
+   "pos_mane": 140,
+   "two_star": false
+  },
+  {
+   "variation_id": "974927",
+   "vcv": "VCV000974927",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 145,
+   "wt": "F",
+   "mt": "C",
+   "pos_mane": 145,
+   "two_star": false
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "gene": "KCNE2",
+ "variants": [
+  {
+   "variation_id": "6052",
+   "vcv": "VCV000006052",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 9,
+   "wt": "Q",
+   "mt": "E",
+   "pos_mane": 9,
+   "two_star": false
+  },
+  {
+   "variation_id": "6056",
+   "vcv": "VCV000006056",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 60,
+   "wt": "F",
+   "mt": "L",
+   "pos_mane": 60,
+   "two_star": false
+  },
+  {
+   "variation_id": "67621",
+   "vcv": "VCV000067621",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 14,
+   "wt": "V",
+   "mt": "I",
+   "pos_mane": 14,
+   "two_star": false
+  },
+  {
+   "variation_id": "1731251",
+   "vcv": "VCV001731251",
+   "bucket": "train",
+   "label": "BLB",
+   "pos_uniprot": 114,
+   "wt": "I",
+   "mt": "T",
+   "pos_mane": 114,
+   "two_star": false
+  }
+ ]
+}

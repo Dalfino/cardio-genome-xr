@@ -1,0 +1,38 @@
+{
+ "gene": "PRKG1",
+ "variants": [
+  {
+   "variation_id": "65477",
+   "vcv": "VCV000065477",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 177,
+   "wt": "R",
+   "mt": "Q",
+   "pos_mane": 192,
+   "two_star": false
+  },
+  {
+   "variation_id": "381196",
+   "vcv": "VCV000381196",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 267,
+   "wt": "N",
+   "mt": "S",
+   "pos_mane": 282,
+   "two_star": false
+  },
+  {
+   "variation_id": "414273",
+   "vcv": "VCV000414273",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 494,
+   "wt": "H",
+   "mt": "Y",
+   "pos_mane": 509,
+   "two_star": false
+  }
+ ]
+}

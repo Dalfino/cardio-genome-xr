@@ -1,0 +1,126 @@
+{
+ "gene": "SCN1B",
+ "variants": [
+  {
+   "variation_id": "60767",
+   "vcv": "VCV000060767",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 85,
+   "wt": "R",
+   "mt": "H",
+   "pos_mane": 85,
+   "two_star": false
+  },
+  {
+   "variation_id": "180508",
+   "vcv": "VCV000180508",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 138,
+   "wt": "V",
+   "mt": "I",
+   "pos_mane": 138,
+   "two_star": false
+  },
+  {
+   "variation_id": "190859",
+   "vcv": "VCV000190859",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 85,
+   "wt": "R",
+   "mt": "C",
+   "pos_mane": 85,
+   "two_star": false
+  },
+  {
+   "variation_id": "190872",
+   "vcv": "VCV000190872",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 158,
+   "wt": "V",
+   "mt": "M",
+   "pos_mane": 158,
+   "two_star": false
+  },
+  {
+   "variation_id": "375687",
+   "vcv": "VCV000375687",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 106,
+   "wt": "I",
+   "mt": "F",
+   "pos_mane": 106,
+   "two_star": false
+  },
+  {
+   "variation_id": "694618",
+   "vcv": "VCV000694618",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 119,
+   "wt": "Y",
+   "mt": "D",
+   "pos_mane": 119,
+   "two_star": false
+  },
+  {
+   "variation_id": "705770",
+   "vcv": "VCV000705770",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 189,
+   "wt": "T",
+   "mt": "M",
+   "pos_mane": 189,
+   "two_star": false
+  },
+  {
+   "variation_id": "3438195",
+   "vcv": "VCV003438195",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 7,
+   "wt": "L",
+   "mt": "F",
+   "pos_mane": 7,
+   "two_star": false
+  },
+  {
+   "variation_id": "3438197",
+   "vcv": "VCV003438197",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 18,
+   "wt": "C",
+   "mt": "W",
+   "pos_mane": 18,
+   "two_star": false
+  },
+  {
+   "variation_id": "4075803",
+   "vcv": "VCV004075803",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 170,
+   "wt": "L",
+   "mt": "F",
+   "pos_mane": 170,
+   "two_star": false
+  },
+  {
+   "variation_id": "4941826",
+   "vcv": "VCV0004941826",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 5,
+   "wt": "L",
+   "mt": "P",
+   "pos_mane": 5,
+   "two_star": false
+  }
+ ]
+}

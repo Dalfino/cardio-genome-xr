@@ -1,0 +1,60 @@
+{
+ "gene": "TCAP",
+ "variants": [
+  {
+   "variation_id": "44705",
+   "vcv": "VCV000044705",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 64,
+   "wt": "S",
+   "mt": "L",
+   "pos_mane": 64,
+   "two_star": false
+  },
+  {
+   "variation_id": "44706",
+   "vcv": "VCV000044706",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 106,
+   "wt": "R",
+   "mt": "C",
+   "pos_mane": 106,
+   "two_star": false
+  },
+  {
+   "variation_id": "189787",
+   "vcv": "VCV000189787",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 137,
+   "wt": "T",
+   "mt": "I",
+   "pos_mane": 137,
+   "two_star": false
+  },
+  {
+   "variation_id": "3175035",
+   "vcv": "VCV003175035",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 99,
+   "wt": "M",
+   "mt": "V",
+   "pos_mane": 99,
+   "two_star": false
+  },
+  {
+   "variation_id": "3454006",
+   "vcv": "VCV003454006",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 108,
+   "wt": "D",
+   "mt": "E",
+   "pos_mane": 108,
+   "two_star": false
+  }
+ ]
+}

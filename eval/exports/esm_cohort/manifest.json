@@ -1,0 +1,365 @@
+{
+  "buckets": {
+    "test_new": 1642,
+    "test_reclassified": 3040,
+    "train": 3252
+  },
+  "cohort_criteria": "v2 time-split bucket (train/test_reclassified/test_new); SNV; true missense p.Xxx#Yyy; unambiguous PLP-vs-BLB label across ALL RCV rows; MANE ref-aa verified; MANE->UniProt mapped with ref-aa agreement (cgen_core.cohort + cgen_core.seqmap)",
+  "cutoff": "2023-12-31",
+  "estimated_t4_hours": 0.66,
+  "genes": {
+    "ACTA2": 35,
+    "ACTC1": 19,
+    "ACTN2": 39,
+    "AKAP9": 166,
+    "ALPK3": 43,
+    "ANK2": 150,
+    "ANKRD1": 5,
+    "BAG3": 25,
+    "CACNA1C": 127,
+    "CALM1": 20,
+    "CALM2": 21,
+    "CALM3": 9,
+    "CASQ2": 14,
+    "CAV3": 18,
+    "CDH2": 26,
+    "COL3A1": 474,
+    "CRYAB": 9,
+    "CSRP3": 5,
+    "DES": 46,
+    "DSC2": 20,
+    "DSG2": 45,
+    "DSP": 138,
+    "ELN": 22,
+    "FBN1": 1589,
+    "FHOD3": 28,
+    "FLNC": 117,
+    "GLA": 593,
+    "GPD1L": 2,
+    "HCN4": 41,
+    "JPH2": 22,
+    "JUP": 10,
+    "KCND3": 37,
+    "KCNE1": 8,
+    "KCNE2": 4,
+    "KCNH2": 192,
+    "KCNJ2": 56,
+    "KCNJ5": 14,
+    "KCNQ1": 248,
+    "LAMP2": 21,
+    "LDB3": 47,
+    "LMNA": 220,
+    "LOX": 21,
+    "MAT2A": 4,
+    "MYBPC3": 67,
+    "MYH11": 24,
+    "MYH6": 38,
+    "MYH7": 393,
+    "MYL2": 8,
+    "MYL3": 4,
+    "MYLK": 45,
+    "MYPN": 39,
+    "PKP2": 31,
+    "PLN": 3,
+    "PRKAG2": 38,
+    "PRKG1": 3,
+    "PTPN11": 140,
+    "RAF1": 73,
+    "RANGRF": 1,
+    "RBM20": 98,
+    "RYR2": 296,
+    "SCN1B": 11,
+    "SCN2B": 9,
+    "SCN3B": 3,
+    "SCN5A": 156,
+    "SKI": 59,
+    "SMAD3": 41,
+    "SNTA1": 18,
+    "TCAP": 5,
+    "TGFB2": 18,
+    "TGFB3": 10,
+    "TGFBR1": 60,
+    "TGFBR2": 107,
+    "TMEM43": 17,
+    "TNNC1": 8,
+    "TNNI3": 57,
+    "TNNT2": 54,
+    "TPM1": 49,
+    "TRDN": 34,
+    "TTN": 1031,
+    "TTR": 129,
+    "VCL": 7
+  },
+  "labels": {
+    "BLB": 2678,
+    "PLP": 5256
+  },
+  "n_mapped": 7934,
+  "n_selected_missense": 8211,
+  "n_unmapped": 277,
+  "position_mapping": {
+    "global": 7318,
+    "segmented": 616
+  },
+  "two_star_by_bucket": {
+    "test_reclassified": 88,
+    "train": 122
+  },
+  "unmapped_reasons": {
+    "MANE ref-aa mismatch": 72,
+    "position outside MANE protein": 1,
+    "unmappable MANE->UniProt": 204
+  },
+  "unmapped_sample": [
+    {
+      "gene": "LDB3",
+      "reason": "MANE ref-aa mismatch: S != A",
+      "variation_id": "4727"
+    },
+    {
+      "gene": "LDB3",
+      "reason": "MANE ref-aa mismatch: R != A",
+      "variation_id": "4728"
+    },
+    {
+      "gene": "TNNC1",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "12441"
+    },
+    {
+      "gene": "PTPN11",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "13349"
+    },
+    {
+      "gene": "MYL2",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "31769"
+    },
+    {
+      "gene": "SCN1B",
+      "reason": "position outside MANE protein",
+      "variation_id": "36756"
+    },
+    {
+      "gene": "GLA",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "42464"
+    },
+    {
+      "gene": "TPM1",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "43449"
+    },
+    {
+      "gene": "TPM1",
+      "reason": "MANE ref-aa mismatch: E != K",
+      "variation_id": "43687"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: L != A",
+      "variation_id": "47726"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: C != R",
+      "variation_id": "47729"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: V != D",
+      "variation_id": "47731"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: C != L",
+      "variation_id": "47735"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: L != D",
+      "variation_id": "47736"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: E != T",
+      "variation_id": "47738"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: A != I",
+      "variation_id": "47741"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: A != G",
+      "variation_id": "47742"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: E != V",
+      "variation_id": "47749"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: K != I",
+      "variation_id": "47752"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: P != K",
+      "variation_id": "47757"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: K != A",
+      "variation_id": "47759"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: S != K",
+      "variation_id": "47764"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: F != P",
+      "variation_id": "47765"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: T != H",
+      "variation_id": "47766"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: D != C",
+      "variation_id": "47773"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: C != P",
+      "variation_id": "47780"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: S != R",
+      "variation_id": "47786"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: E != P",
+      "variation_id": "47792"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: R != C",
+      "variation_id": "47795"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: P != V",
+      "variation_id": "47802"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: L != S",
+      "variation_id": "47803"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: no local anchors",
+      "variation_id": "47846"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: no local anchors",
+      "variation_id": "47847"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: no local anchors",
+      "variation_id": "47848"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: local identity 0.52 below 0.9 around mapped position",
+      "variation_id": "47852"
+    },
+    {
+      "gene": "DES",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "66414"
+    },
+    {
+      "gene": "KCNQ1",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "67064"
+    },
+    {
+      "gene": "DSP",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "137173"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: local identity 0.06 below 0.9 around mapped position",
+      "variation_id": "137833"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: K != Q",
+      "variation_id": "166259"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: F != Q",
+      "variation_id": "166263"
+    },
+    {
+      "gene": "TTN",
+      "reason": "MANE ref-aa mismatch: V != P",
+      "variation_id": "166265"
+    },
+    {
+      "gene": "ELN",
+      "reason": "unmappable MANE->UniProt: local identity 0.48 below 0.9 around mapped position",
+      "variation_id": "177898"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: no local anchors",
+      "variation_id": "178665"
+    },
+    {
+      "gene": "TTN",
+      "reason": "unmappable MANE->UniProt: local identity 0.71 below 0.9 around mapped position",
+      "variation_id": "179766"
+    },
+    {
+      "gene": "FBN1",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "180349"
+    },
+    {
+      "gene": "PRKG1",
+      "reason": "MANE ref-aa mismatch: E != M",
+      "variation_id": "180475"
+    },
+    {
+      "gene": "MYL2",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "181436"
+    },
+    {
+      "gene": "TNNC1",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "181570"
+    },
+    {
+      "gene": "TTR",
+      "reason": "unmappable MANE->UniProt: insufficient flanking window near a sequence terminus",
+      "variation_id": "181706"
+    }
+  ]
+}

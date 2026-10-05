@@ -1,0 +1,38 @@
+{
+ "gene": "PLN",
+ "variants": [
+  {
+   "variation_id": "13636",
+   "vcv": "VCV000013636",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 9,
+   "wt": "R",
+   "mt": "C",
+   "pos_mane": 9,
+   "two_star": false
+  },
+  {
+   "variation_id": "3720713",
+   "vcv": "VCV003720713",
+   "bucket": "test_new",
+   "label": "PLP",
+   "pos_uniprot": 9,
+   "wt": "R",
+   "mt": "L",
+   "pos_mane": 9,
+   "two_star": false
+  },
+  {
+   "variation_id": "3934555",
+   "vcv": "VCV003934555",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 33,
+   "wt": "I",
+   "mt": "V",
+   "pos_mane": 33,
+   "two_star": false
+  }
+ ]
+}

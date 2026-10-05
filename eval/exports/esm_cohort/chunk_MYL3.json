@@ -1,0 +1,49 @@
+{
+ "gene": "MYL3",
+ "variants": [
+  {
+   "variation_id": "14061",
+   "vcv": "VCV000014061",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 149,
+   "wt": "M",
+   "mt": "V",
+   "pos_mane": 149,
+   "two_star": false
+  },
+  {
+   "variation_id": "31777",
+   "vcv": "VCV000031777",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 94,
+   "wt": "R",
+   "mt": "H",
+   "pos_mane": 94,
+   "two_star": false
+  },
+  {
+   "variation_id": "181444",
+   "vcv": "VCV000181444",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 149,
+   "wt": "M",
+   "mt": "I",
+   "pos_mane": 149,
+   "two_star": false
+  },
+  {
+   "variation_id": "635225",
+   "vcv": "VCV000635225",
+   "bucket": "train",
+   "label": "PLP",
+   "pos_uniprot": 22,
+   "wt": "A",
+   "mt": "T",
+   "pos_mane": 22,
+   "two_star": false
+  }
+ ]
+}

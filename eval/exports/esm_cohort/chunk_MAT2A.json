@@ -1,0 +1,49 @@
+{
+ "gene": "MAT2A",
+ "variants": [
+  {
+   "variation_id": "265866",
+   "vcv": "VCV000265866",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 344,
+   "wt": "E",
+   "mt": "A",
+   "pos_mane": 344,
+   "two_star": false
+  },
+  {
+   "variation_id": "477585",
+   "vcv": "VCV000477585",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 233,
+   "wt": "A",
+   "mt": "V",
+   "pos_mane": 233,
+   "two_star": false
+  },
+  {
+   "variation_id": "1055985",
+   "vcv": "VCV001055985",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 205,
+   "wt": "I",
+   "mt": "V",
+   "pos_mane": 205,
+   "two_star": false
+  },
+  {
+   "variation_id": "1793221",
+   "vcv": "VCV001793221",
+   "bucket": "train",
+   "label": "BLB",
+   "pos_uniprot": 86,
+   "wt": "A",
+   "mt": "T",
+   "pos_mane": 86,
+   "two_star": false
+  }
+ ]
+}

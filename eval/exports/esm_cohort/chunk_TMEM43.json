@@ -1,0 +1,192 @@
+{
+ "gene": "TMEM43",
+ "variants": [
+  {
+   "variation_id": "734",
+   "vcv": "VCV000000734",
+   "bucket": "test_reclassified",
+   "label": "PLP",
+   "pos_uniprot": 358,
+   "wt": "S",
+   "mt": "L",
+   "pos_mane": 358,
+   "two_star": false
+  },
+  {
+   "variation_id": "36873",
+   "vcv": "VCV000036873",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 312,
+   "wt": "R",
+   "mt": "W",
+   "pos_mane": 312,
+   "two_star": false
+  },
+  {
+   "variation_id": "46138",
+   "vcv": "VCV000046138",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 366,
+   "wt": "A",
+   "mt": "T",
+   "pos_mane": 366,
+   "two_star": false
+  },
+  {
+   "variation_id": "46139",
+   "vcv": "VCV000046139",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 369,
+   "wt": "L",
+   "mt": "F",
+   "pos_mane": 369,
+   "two_star": false
+  },
+  {
+   "variation_id": "46148",
+   "vcv": "VCV000046148",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 168,
+   "wt": "K",
+   "mt": "N",
+   "pos_mane": 168,
+   "two_star": false
+  },
+  {
+   "variation_id": "46150",
+   "vcv": "VCV000046150",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 179,
+   "wt": "M",
+   "mt": "T",
+   "pos_mane": 179,
+   "two_star": false
+  },
+  {
+   "variation_id": "46153",
+   "vcv": "VCV000046153",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 28,
+   "wt": "R",
+   "mt": "W",
+   "pos_mane": 28,
+   "two_star": false
+  },
+  {
+   "variation_id": "46156",
+   "vcv": "VCV000046156",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 318,
+   "wt": "A",
+   "mt": "V",
+   "pos_mane": 318,
+   "two_star": false
+  },
+  {
+   "variation_id": "165456",
+   "vcv": "VCV000165456",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 277,
+   "wt": "T",
+   "mt": "S",
+   "pos_mane": 277,
+   "two_star": false
+  },
+  {
+   "variation_id": "177840",
+   "vcv": "VCV000177840",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 233,
+   "wt": "Y",
+   "mt": "C",
+   "pos_mane": 233,
+   "two_star": false
+  },
+  {
+   "variation_id": "202109",
+   "vcv": "VCV000202109",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 299,
+   "wt": "R",
+   "mt": "T",
+   "pos_mane": 299,
+   "two_star": false
+  },
+  {
+   "variation_id": "241469",
+   "vcv": "VCV000241469",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 231,
+   "wt": "P",
+   "mt": "L",
+   "pos_mane": 231,
+   "two_star": false
+  },
+  {
+   "variation_id": "343500",
+   "vcv": "VCV000343500",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 30,
+   "wt": "S",
+   "mt": "N",
+   "pos_mane": 30,
+   "two_star": false
+  },
+  {
+   "variation_id": "928227",
+   "vcv": "VCV000928227",
+   "bucket": "test_reclassified",
+   "label": "BLB",
+   "pos_uniprot": 9,
+   "wt": "S",
+   "mt": "G",
+   "pos_mane": 9,
+   "two_star": false
+  },
+  {
+   "variation_id": "1747155",
+   "vcv": "VCV001747155",
+   "bucket": "train",
+   "label": "BLB",
+   "pos_uniprot": 179,
+   "wt": "M",
+   "mt": "I",
+   "pos_mane": 179,
+   "two_star": false
+  },
+  {
+   "variation_id": "3458418",
+   "vcv": "VCV003458418",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 345,
+   "wt": "N",
+   "mt": "K",
+   "pos_mane": 345,
+   "two_star": false
+  },
+  {
+   "variation_id": "4865753",
+   "vcv": "VCV004865753",
+   "bucket": "test_new",
+   "label": "BLB",
+   "pos_uniprot": 143,
+   "wt": "T",
+   "mt": "R",
+   "pos_mane": 143,
+   "two_star": false
+  }
+ ]
+}
