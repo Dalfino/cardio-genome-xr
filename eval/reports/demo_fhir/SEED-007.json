@@ -1,0 +1,283 @@
+{
+ "entry": [
+  {
+   "fullUrl": "https://cardio-genome-xr.local/fhir/Patient/cgx-demo-patient",
+   "resource": {
+    "gender": "unknown",
+    "id": "cgx-demo-patient",
+    "meta": {
+     "tag": [
+      {
+       "code": "synthetic-demo",
+       "display": "Synthetic demo record \u2014 never real PII",
+       "system": "https://cardio-genome-xr.local/fhir/CodeSystem/usage"
+      },
+      {
+       "code": "research-use-only",
+       "display": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making.",
+       "system": "https://cardio-genome-xr.local/fhir/CodeSystem/usage"
+      }
+     ]
+    },
+    "name": [
+     {
+      "family": "DEMO",
+      "given": [
+       "Synthetic"
+      ],
+      "use": "official"
+     }
+    ],
+    "resourceType": "Patient"
+   }
+  },
+  {
+   "fullUrl": "https://cardio-genome-xr.local/fhir/Observation/obs-aa9ca0006684",
+   "resource": {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "text": "Genomic variant evidence summary \u2014 KCNH2"
+    },
+    "component": [
+     {
+      "code": {
+       "text": "ACMG/AMP 2015 evidence codes"
+      },
+      "valueCodeableConcept": {
+       "coding": [
+        {
+         "code": "PM1_supporting+PS3_supporting",
+         "system": "https://cardio-genome-xr.local/fhir/CodeSystem/acmg-2015"
+        }
+       ],
+       "text": "PS3_supporting, PM1_supporting"
+      }
+     },
+     {
+      "code": {
+       "text": "ESM-2 3B masked-marginal log-likelihood ratio"
+      },
+      "note": [
+       {
+        "text": "backend=hf-esm2_t36_3B_UR50D model_version=facebook/esm2_t36_3B_UR50D is_stub=False"
+       }
+      ],
+      "valueQuantity": {
+       "system": "https://cardio-genome-xr.local/fhir/CodeSystem/xr-units",
+       "unit": "log-likelihood ratio",
+       "value": -7.243164
+      }
+     },
+     {
+      "code": {
+       "text": "Population allele frequency (gnomAD v4.1 exomes; exome-only AN)"
+      },
+      "note": [
+       {
+        "text": "source=gnomad v4.1 exomes (GCS slice); grpmax=nfe"
+       }
+      ],
+      "valueQuantity": {
+       "system": "https://cardio-genome-xr.local/fhir/CodeSystem/xr-units",
+       "unit": "allele frequency",
+       "value": 6.84054e-07
+      }
+     },
+     {
+      "code": {
+       "text": "Structure features (AFDB/fragments)"
+      },
+      "valueString": "aa=G; plddt=89.12; position_mane=628; position_uniprot=628; relative_sasa=0.6125"
+     }
+    ],
+    "extension": [
+     {
+      "url": "https://cardio-genome-xr.local/fhir/StructureDefinition/variant-key",
+      "valueString": "NM_000238.4:c.1882G>A"
+     },
+     {
+      "url": "https://cardio-genome-xr.local/fhir/StructureDefinition/hgvs-c",
+      "valueString": "NM_000238.4:c.1882G>A"
+     },
+     {
+      "url": "https://cardio-genome-xr.local/fhir/StructureDefinition/gene",
+      "valueString": "KCNH2"
+     }
+    ],
+    "id": "obs-aa9ca0006684",
+    "identifier": [
+     {
+      "system": "https://cardio-genome-xr.local/fhir/identifier/variant-key",
+      "value": "NM_000238.4:c.1882G>A"
+     }
+    ],
+    "note": [
+     {
+      "text": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making."
+     },
+     {
+      "text": "Variant-level coding is text-only pending terminology review (LOINC/HPO/MONDO alignment); only the report-level LOINC 81247-9 is asserted."
+     }
+    ],
+    "resourceType": "Observation",
+    "status": "preliminary",
+    "subject": {
+     "reference": "Patient/cgx-demo-patient"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://cardio-genome-xr.local/fhir/DiagnosticReport/dr-d1f44b45337a",
+   "resource": {
+    "code": {
+     "coding": [
+      {
+       "code": "81247-9",
+       "display": "Master HL7 genetic variant report",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CardioGenome XR variant evidence pack (research use only)"
+    },
+    "conclusion": "Advisory suggestion: uncertain_significance. RESEARCH USE ONLY \u2014 advisory evidence pack for credentialed clinicians. Not for clinical decision-making. A qualified human signer is always required; this document is not a diagnosis.",
+    "conclusionCode": [
+     {
+      "text": "ADVISORY \u2014 research use only; human expert signs off."
+     }
+    ],
+    "id": "dr-d1f44b45337a",
+    "note": [
+     {
+      "text": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making."
+     },
+     {
+      "text": "Variant-level coding is text-only pending terminology review (LOINC/HPO/MONDO alignment); only the report-level LOINC 81247-9 is asserted."
+     }
+    ],
+    "performer": [
+     {
+      "reference": "Device/cgx-report-builder"
+     }
+    ],
+    "presentedForm": [
+     {
+      "contentType": "text/html; charset=utf-8",
+      "data": "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+Cjx0aXRsZT5DYXJkaW9HZW5vbWUgWFIgZXZpZGVuY2UgcGFjayDigJQgU0VFRC0wMDcgS0NOSDI8L3RpdGxlPgo8c3R5bGU+Ym9keXtmb250LWZhbWlseTp1aS1zYW5zLXNlcmlmLHN5c3RlbS11aSxzYW5zLXNlcmlmO21hcmdpbjowO2NvbG9yOiMxNDIxMmI7YmFja2dyb3VuZDojZjdmYWZjfQptYWlue21heC13aWR0aDo2MHJlbTttYXJnaW46MCBhdXRvO3BhZGRpbmc6MS41cmVtfQouYmFubmVye2JhY2tncm91bmQ6IzdjMmQxMjtjb2xvcjojZmZmO3BhZGRpbmc6LjZyZW0gMXJlbTtmb250LXdlaWdodDo2MDA7dGV4dC1hbGlnbjpjZW50ZXI7Zm9udC1zaXplOi44NXJlbX0KaDF7Zm9udC1zaXplOjEuMjVyZW07bWFyZ2luOi41cmVtIDB9Cmgye2ZvbnQtc2l6ZToxcmVtO21hcmdpbjoxLjRyZW0gMCAuNHJlbTtib3JkZXItYm90dG9tOjJweCBzb2xpZCAjY2JkNWUxO3BhZGRpbmctYm90dG9tOi4ycmVtfQp0YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtmb250LXNpemU6LjhyZW07YmFja2dyb3VuZDojZmZmfQp0aCx0ZHtib3JkZXI6MXB4IHNvbGlkICNjYmQ1ZTE7cGFkZGluZzouMzVyZW0gLjVyZW07dGV4dC1hbGlnbjpsZWZ0O3ZlcnRpY2FsLWFsaWduOnRvcH0KdGh7YmFja2dyb3VuZDojZTJlOGYwfQouc3R1YntiYWNrZ3JvdW5kOiNmZWYzYzc7Zm9udC13ZWlnaHQ6NjAwO3BhZGRpbmc6MCAuMjVyZW19Ci5yZWFse2JhY2tncm91bmQ6I2RjZmNlNztmb250LXdlaWdodDo2MDA7cGFkZGluZzowIC4yNXJlbX0KLm1pc3N7Y29sb3I6IzY0NzQ4Yjtmb250LXN0eWxlOml0YWxpY30KLmZvb3RlcnttYXJnaW4tdG9wOjEuNXJlbTtmb250LXNpemU6LjdyZW07Y29sb3I6IzQ3NTU2OTtib3JkZXItdG9wOjFweCBzb2xpZCAjY2JkNWUxO3BhZGRpbmctdG9wOi42cmVtfQpjb2Rle2JhY2tncm91bmQ6I2UyZThmMDtwYWRkaW5nOjAgLjJyZW19Cjwvc3R5bGU+PC9oZWFkPgo8Ym9keT48ZGl2IGNsYXNzPSJiYW5uZXIiPlJFU0VBUkNIIFVTRSBPTkxZIOKAlCBhZHZpc29yeSBldmlkZW5jZSBwYWNrIGZvciBjcmVkZW50aWFsZWQgY2xpbmljaWFucy4gTm90IGZvciBjbGluaWNhbCBkZWNpc2lvbi1tYWtpbmcuIEEgcXVhbGlmaWVkIGh1bWFuIHNpZ25lciBpcyBhbHdheXMgcmVxdWlyZWQ7IHRoaXMgZG9jdW1lbnQgaXMgbm90IGEgZGlhZ25vc2lzLjwvZGl2Pgo8bWFpbj4KPGgxPlZhcmlhbnQgZXZpZGVuY2UgcGFjayDigJQgS0NOSDIgTk1fMDAwMjM4LjQ6Yy4xODgyRyZndDtBPC9oMT4KPHA+PGI+VmFyaWFudDo8L2I+IFNFRUQtMDA3ICZuYnNwOyA8Yj5HZW5lOjwvYj4gS0NOSDIgJm5ic3A7CjxiPkNvbmRpdGlvbjo8L2I+IExRVDIgJm5ic3A7CjxiPlN1Z2dlc3Rpb246PC9iPiB1bmNlcnRhaW5fc2lnbmlmaWNhbmNlPC9wPgo8aDI+QUNNRy9BTVAgZXZpZGVuY2UgY29kZXM8L2gyPgo8dGFibGU+PHRyPjx0aD5Db2RlPC90aD48dGg+U3RyZW5ndGg8L3RoPjx0aD5SYXRpb25hbGU8L3RoPjx0aD5Tb3VyY2U8L3RoPjx0aD5DYXZlYXRzPC90aD48L3RyPgo8dHI+PHRkPjxiPlBTM19zdXBwb3J0aW5nPC9iPjwvdGQ+PHRkPm1vZGVyYXRlPC90ZD48dGQ+RVNNLTIgM0IgbWFza2VkLW1hcmdpbmFsIExMUiAtNy4yNCAo4omkIC02LjA7IHN0cm9uZyBkZXBsZXRpb24pPC90ZD48dGQ+ZXNtLXNjb3JlciAoS2FnZ2xlIFQ0IHBhc3MsIHJlYWwgYmFja2VuZCk8L3RkPjx0ZD48L3RkPjwvdHI+PHRyPjx0ZD48Yj5QTTFfc3VwcG9ydGluZzwvYj48L3RkPjx0ZD5tb2RlcmF0ZTwvdGQ+PHRkPmxlYXZlLW9uZS1vdXQgM0QgcGF0aG9nZW5pYy1kZW5zaXR5IGNvbnRyYXN0IChsb2ctcmF0aW8pIDUuNzEgKCZndDs9IDIuMCk6IHRoZSByZXNpZHVlIHNpdHMgaW4gYSBtaXNzZW5zZSBob3RzcG90IGRlZmluZWQgYnkgcGF0aG9nZW5pYyBDbGluVmFyIG5laWdoYm91cnM8L3RkPjx0ZD5zdHJ1Y3R1cmUtbWFwcGVyIChBbHBoYUZvbGQgY29vcmRpbmF0ZXMsIExPTyBob3RzcG90KTwvdGQ+PHRkPjwvdGQ+PC90cj4KPC90YWJsZT4KPGgyPkZlYXR1cmUgc3VtbWFyeTwvaDI+Cjx0YWJsZT4KPHRyPjx0aD5GZWF0dXJlPC90aD48dGg+VmFsdWU8L3RoPjwvdHI+Cjx0cj48dGQ+RVNNLTIgM0IgbWFza2VkLW1hcmdpbmFsPC90ZD48dGQ+TExSIC03LjI0MzE2NCA8c3BhbiBjbGFzcz0icmVhbCI+cmVhbDwvc3Bhbj48YnI+PHNtYWxsPmJhY2tlbmQgaGYtZXNtMl90MzZfM0JfVVI1MEQ7IHBvc2l0aW9uKHVuaXByb3QpIDYyODwvc21hbGw+PC90ZD48L3RyPgo8dHI+PHRkPlN0cnVjdHVyZTwvdGQ+PHRkPkFscGhhRm9sZCBEQiBwcmVkaWN0aW9uPGJyPnBMRERUIDg5LjEyPGJyPnJlbGF0aXZlIFNBU0EgMC42MTI1PGJyPjNEIGhvdHNwb3QgbG9nLXJhdGlvIDUuNzExMTwvdGQ+PC90cj4KPHRyPjx0ZD5TcGxpY2UgY2xhc3M8L3RkPjx0ZD5leG9uaWM8L3RkPjwvdHI+Cjx0cj48dGQ+Z25vbUFEIHY0LjEgZXhvbWVzIEFGPC90ZD48dGQ+Ni44NGUtMDcgKGdycG1heCBuZmUpPGJyPjxzbWFsbD5hZnI9MCBhbXI9MCBhc2o9MCBlYXM9MCBuZmU9OC45OWUtMDcgc2FzPTA8L3NtYWxsPjwvdGQ+PC90cj4KPHRyPjx0ZD5DYWxpYnJhdGVkIHByb2JhYmlsaXR5PC90ZD48dGQ+PHNwYW4gY2xhc3M9Im1pc3MiPmNhbGlicmF0aW9uIG5vdCBmaXR0ZWQgeWV0IOKAlCBQaGFzZSBBMyB3aG9sZS1wYW5lbCBFU00gcGFzcyBwZW5kaW5nOyBubyBwcm9iYWJpbGl0eSBpcyBmYWJyaWNhdGVkPC9zcGFuPjwvdGQ+PC90cj4KPC90YWJsZT4KPGgyPlZlcmRpY3QgYmFzaXM8L2gyPgo8cD5kZWZhdWx0IHdoZW4gY3JpdGVyaWEgdW5tZXQ8L3A+CjxkaXYgY2xhc3M9ImZvb3RlciI+CkFkdmlzb3J5IG9ubHkg4oCUIHVuY2VydGFpbl9zaWduaWZpY2FuY2UuCkZlYXR1cmUgc291cmNlcyBwaW5uZWQgaW4gPGNvZGU+ZGF0YS9tb2RlbF9yZWdpc3RyeS5qc29uPC9jb2RlPjsgZGF0YXNldCBzbmFwc2hvdApoYXNoZXMgaW4gPGNvZGU+ZGF0YS9tYW5pZmVzdC5qc29uPC9jb2RlPi4gR2VuZXJhdGVkIGRldGVybWluaXN0aWNhbGx5IGZyb20gdGhlCmV2aWRlbmNlIGJ1bmRsZSAoaWRlbnRpY2FsIGlucHV0IC0+IGlkZW50aWNhbCBieXRlcykuCjwvZGl2Pgo8L21haW4+PC9ib2R5PjwvaHRtbD4K",
+      "sha256": "7ab94adb028096ae5454ea85adabd79ecf6d3aae5fe3946a9fed79368360c8d2",
+      "title": "evidence-pack-html"
+     }
+    ],
+    "resourceType": "DiagnosticReport",
+    "result": [
+     {
+      "reference": "Observation/obs-aa9ca0006684"
+     }
+    ],
+    "status": "preliminary",
+    "subject": {
+     "reference": "Patient/cgx-demo-patient"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://cardio-genome-xr.local/fhir/DocumentReference/docref-d1f44b45337a",
+   "resource": {
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/html; charset=utf-8",
+       "data": "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+Cjx0aXRsZT5DYXJkaW9HZW5vbWUgWFIgZXZpZGVuY2UgcGFjayDigJQgU0VFRC0wMDcgS0NOSDI8L3RpdGxlPgo8c3R5bGU+Ym9keXtmb250LWZhbWlseTp1aS1zYW5zLXNlcmlmLHN5c3RlbS11aSxzYW5zLXNlcmlmO21hcmdpbjowO2NvbG9yOiMxNDIxMmI7YmFja2dyb3VuZDojZjdmYWZjfQptYWlue21heC13aWR0aDo2MHJlbTttYXJnaW46MCBhdXRvO3BhZGRpbmc6MS41cmVtfQouYmFubmVye2JhY2tncm91bmQ6IzdjMmQxMjtjb2xvcjojZmZmO3BhZGRpbmc6LjZyZW0gMXJlbTtmb250LXdlaWdodDo2MDA7dGV4dC1hbGlnbjpjZW50ZXI7Zm9udC1zaXplOi44NXJlbX0KaDF7Zm9udC1zaXplOjEuMjVyZW07bWFyZ2luOi41cmVtIDB9Cmgye2ZvbnQtc2l6ZToxcmVtO21hcmdpbjoxLjRyZW0gMCAuNHJlbTtib3JkZXItYm90dG9tOjJweCBzb2xpZCAjY2JkNWUxO3BhZGRpbmctYm90dG9tOi4ycmVtfQp0YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtmb250LXNpemU6LjhyZW07YmFja2dyb3VuZDojZmZmfQp0aCx0ZHtib3JkZXI6MXB4IHNvbGlkICNjYmQ1ZTE7cGFkZGluZzouMzVyZW0gLjVyZW07dGV4dC1hbGlnbjpsZWZ0O3ZlcnRpY2FsLWFsaWduOnRvcH0KdGh7YmFja2dyb3VuZDojZTJlOGYwfQouc3R1YntiYWNrZ3JvdW5kOiNmZWYzYzc7Zm9udC13ZWlnaHQ6NjAwO3BhZGRpbmc6MCAuMjVyZW19Ci5yZWFse2JhY2tncm91bmQ6I2RjZmNlNztmb250LXdlaWdodDo2MDA7cGFkZGluZzowIC4yNXJlbX0KLm1pc3N7Y29sb3I6IzY0NzQ4Yjtmb250LXN0eWxlOml0YWxpY30KLmZvb3RlcnttYXJnaW4tdG9wOjEuNXJlbTtmb250LXNpemU6LjdyZW07Y29sb3I6IzQ3NTU2OTtib3JkZXItdG9wOjFweCBzb2xpZCAjY2JkNWUxO3BhZGRpbmctdG9wOi42cmVtfQpjb2Rle2JhY2tncm91bmQ6I2UyZThmMDtwYWRkaW5nOjAgLjJyZW19Cjwvc3R5bGU+PC9oZWFkPgo8Ym9keT48ZGl2IGNsYXNzPSJiYW5uZXIiPlJFU0VBUkNIIFVTRSBPTkxZIOKAlCBhZHZpc29yeSBldmlkZW5jZSBwYWNrIGZvciBjcmVkZW50aWFsZWQgY2xpbmljaWFucy4gTm90IGZvciBjbGluaWNhbCBkZWNpc2lvbi1tYWtpbmcuIEEgcXVhbGlmaWVkIGh1bWFuIHNpZ25lciBpcyBhbHdheXMgcmVxdWlyZWQ7IHRoaXMgZG9jdW1lbnQgaXMgbm90IGEgZGlhZ25vc2lzLjwvZGl2Pgo8bWFpbj4KPGgxPlZhcmlhbnQgZXZpZGVuY2UgcGFjayDigJQgS0NOSDIgTk1fMDAwMjM4LjQ6Yy4xODgyRyZndDtBPC9oMT4KPHA+PGI+VmFyaWFudDo8L2I+IFNFRUQtMDA3ICZuYnNwOyA8Yj5HZW5lOjwvYj4gS0NOSDIgJm5ic3A7CjxiPkNvbmRpdGlvbjo8L2I+IExRVDIgJm5ic3A7CjxiPlN1Z2dlc3Rpb246PC9iPiB1bmNlcnRhaW5fc2lnbmlmaWNhbmNlPC9wPgo8aDI+QUNNRy9BTVAgZXZpZGVuY2UgY29kZXM8L2gyPgo8dGFibGU+PHRyPjx0aD5Db2RlPC90aD48dGg+U3RyZW5ndGg8L3RoPjx0aD5SYXRpb25hbGU8L3RoPjx0aD5Tb3VyY2U8L3RoPjx0aD5DYXZlYXRzPC90aD48L3RyPgo8dHI+PHRkPjxiPlBTM19zdXBwb3J0aW5nPC9iPjwvdGQ+PHRkPm1vZGVyYXRlPC90ZD48dGQ+RVNNLTIgM0IgbWFza2VkLW1hcmdpbmFsIExMUiAtNy4yNCAo4omkIC02LjA7IHN0cm9uZyBkZXBsZXRpb24pPC90ZD48dGQ+ZXNtLXNjb3JlciAoS2FnZ2xlIFQ0IHBhc3MsIHJlYWwgYmFja2VuZCk8L3RkPjx0ZD48L3RkPjwvdHI+PHRyPjx0ZD48Yj5QTTFfc3VwcG9ydGluZzwvYj48L3RkPjx0ZD5tb2RlcmF0ZTwvdGQ+PHRkPmxlYXZlLW9uZS1vdXQgM0QgcGF0aG9nZW5pYy1kZW5zaXR5IGNvbnRyYXN0IChsb2ctcmF0aW8pIDUuNzEgKCZndDs9IDIuMCk6IHRoZSByZXNpZHVlIHNpdHMgaW4gYSBtaXNzZW5zZSBob3RzcG90IGRlZmluZWQgYnkgcGF0aG9nZW5pYyBDbGluVmFyIG5laWdoYm91cnM8L3RkPjx0ZD5zdHJ1Y3R1cmUtbWFwcGVyIChBbHBoYUZvbGQgY29vcmRpbmF0ZXMsIExPTyBob3RzcG90KTwvdGQ+PHRkPjwvdGQ+PC90cj4KPC90YWJsZT4KPGgyPkZlYXR1cmUgc3VtbWFyeTwvaDI+Cjx0YWJsZT4KPHRyPjx0aD5GZWF0dXJlPC90aD48dGg+VmFsdWU8L3RoPjwvdHI+Cjx0cj48dGQ+RVNNLTIgM0IgbWFza2VkLW1hcmdpbmFsPC90ZD48dGQ+TExSIC03LjI0MzE2NCA8c3BhbiBjbGFzcz0icmVhbCI+cmVhbDwvc3Bhbj48YnI+PHNtYWxsPmJhY2tlbmQgaGYtZXNtMl90MzZfM0JfVVI1MEQ7IHBvc2l0aW9uKHVuaXByb3QpIDYyODwvc21hbGw+PC90ZD48L3RyPgo8dHI+PHRkPlN0cnVjdHVyZTwvdGQ+PHRkPkFscGhhRm9sZCBEQiBwcmVkaWN0aW9uPGJyPnBMRERUIDg5LjEyPGJyPnJlbGF0aXZlIFNBU0EgMC42MTI1PGJyPjNEIGhvdHNwb3QgbG9nLXJhdGlvIDUuNzExMTwvdGQ+PC90cj4KPHRyPjx0ZD5TcGxpY2UgY2xhc3M8L3RkPjx0ZD5leG9uaWM8L3RkPjwvdHI+Cjx0cj48dGQ+Z25vbUFEIHY0LjEgZXhvbWVzIEFGPC90ZD48dGQ+Ni44NGUtMDcgKGdycG1heCBuZmUpPGJyPjxzbWFsbD5hZnI9MCBhbXI9MCBhc2o9MCBlYXM9MCBuZmU9OC45OWUtMDcgc2FzPTA8L3NtYWxsPjwvdGQ+PC90cj4KPHRyPjx0ZD5DYWxpYnJhdGVkIHByb2JhYmlsaXR5PC90ZD48dGQ+PHNwYW4gY2xhc3M9Im1pc3MiPmNhbGlicmF0aW9uIG5vdCBmaXR0ZWQgeWV0IOKAlCBQaGFzZSBBMyB3aG9sZS1wYW5lbCBFU00gcGFzcyBwZW5kaW5nOyBubyBwcm9iYWJpbGl0eSBpcyBmYWJyaWNhdGVkPC9zcGFuPjwvdGQ+PC90cj4KPC90YWJsZT4KPGgyPlZlcmRpY3QgYmFzaXM8L2gyPgo8cD5kZWZhdWx0IHdoZW4gY3JpdGVyaWEgdW5tZXQ8L3A+CjxkaXYgY2xhc3M9ImZvb3RlciI+CkFkdmlzb3J5IG9ubHkg4oCUIHVuY2VydGFpbl9zaWduaWZpY2FuY2UuCkZlYXR1cmUgc291cmNlcyBwaW5uZWQgaW4gPGNvZGU+ZGF0YS9tb2RlbF9yZWdpc3RyeS5qc29uPC9jb2RlPjsgZGF0YXNldCBzbmFwc2hvdApoYXNoZXMgaW4gPGNvZGU+ZGF0YS9tYW5pZmVzdC5qc29uPC9jb2RlPi4gR2VuZXJhdGVkIGRldGVybWluaXN0aWNhbGx5IGZyb20gdGhlCmV2aWRlbmNlIGJ1bmRsZSAoaWRlbnRpY2FsIGlucHV0IC0+IGlkZW50aWNhbCBieXRlcykuCjwvZGl2Pgo8L21haW4+PC9ib2R5PjwvaHRtbD4K",
+       "sha256": "7ab94adb028096ae5454ea85adabd79ecf6d3aae5fe3946a9fed79368360c8d2",
+       "title": "evidence-pack-html"
+      }
+     }
+    ],
+    "description": "CardioGenome XR evidence pack (research use only)",
+    "docStatus": "preliminary",
+    "id": "docref-d1f44b45337a",
+    "resourceType": "DocumentReference",
+    "securityLabel": [
+     {
+      "text": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making."
+     }
+    ],
+    "status": "current",
+    "subject": {
+     "reference": "Patient/cgx-demo-patient"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://cardio-genome-xr.local/fhir/Device/cgx-report-builder",
+   "resource": {
+    "deviceName": [
+     {
+      "name": "report-builder",
+      "type": "model-name"
+     }
+    ],
+    "id": "cgx-report-builder",
+    "manufacturer": "CardioGenome XR (research prototype)",
+    "note": [
+     {
+      "text": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making."
+     }
+    ],
+    "resourceType": "Device",
+    "version": [
+     {
+      "valueString": "0.4.0"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://cardio-genome-xr.local/fhir/Provenance/prov-d1f44b45337a",
+   "resource": {
+    "agent": [
+     {
+      "who": {
+       "reference": "Device/cgx-report-builder"
+      }
+     }
+    ],
+    "entity": [
+     {
+      "what": {
+       "reference": "DiagnosticReport/dr-d1f44b45337a"
+      }
+     }
+    ],
+    "id": "prov-d1f44b45337a",
+    "note": [
+     {
+      "text": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making."
+     }
+    ],
+    "recorded": "",
+    "resourceType": "Provenance"
+   }
+  }
+ ],
+ "id": "bundle-d1f44b45337a",
+ "meta": {
+  "tag": [
+   {
+    "code": "research-use-only",
+    "display": "Research use only. Advisory evidence pack for credentialed clinicians; not for clinical decision-making.",
+    "system": "https://cardio-genome-xr.local/fhir/CodeSystem/usage"
+   }
+  ]
+ },
+ "resourceType": "Bundle",
+ "type": "collection"
+}

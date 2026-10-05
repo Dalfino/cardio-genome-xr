@@ -1,0 +1,23 @@
+{
+  "model": "facebook/esm2_t36_3B_UR50D",
+  "hf_revision_sha": "476b639933c8baad5ad09a60ac1a87f987b656fc",
+  "device": "cuda",
+  "window_rule": "centered-1022-or-full (proteins <= 1022 aa scored full-length)",
+  "cohort_criteria": "see eval/exports/esm_cohort/manifest.json (locked v2 split)",
+  "n_variants": 7934,
+  "n_unique_positions": 5502,
+  "n_scores": 7934,
+  "skipped_wt_mismatch": 0,
+  "errors": 0,
+  "wall_seconds": 2345.2,
+  "gpu_seconds": 2310.9,
+  "ts": "2026-10-05T05:21:11+0000",
+  "budget_note": "0.642 T4-hours spent this pass (project budget <15)",
+  "golden_rescore": {
+    "forwards": 42,
+    "written": 45,
+    "skipped_wt": 1,
+    "errors": 0,
+    "gpu_s": 16.905109405517578
+  }
+}

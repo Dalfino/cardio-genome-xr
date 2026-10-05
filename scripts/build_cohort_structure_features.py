@@ -68,10 +68,14 @@ def main() -> int:
         (REPO_ROOT / "data/gene_panel/panel_enrichment.json").read_text(encoding="utf-8")
     )
     acc_by_gene = {}
-    for row in enrichment:
-        acc = row.get("uniprot")
-        if acc and row.get("gene"):
-            acc_by_gene[row["gene"]] = acc
+    genes_meta = enrichment.get("genes", {})
+    gene_items = (
+        genes_meta.items() if isinstance(genes_meta, dict) else genes_meta
+    )
+    for gene, meta in gene_items:
+        acc = (meta or {}).get("uniprot")
+        if acc and gene:
+            acc_by_gene[gene] = acc
     afdb_dir = (
         REPO_ROOT / settings.afdb_dir if hasattr(settings, "afdb_dir") else REPO_ROOT / "data/afdb"
     )

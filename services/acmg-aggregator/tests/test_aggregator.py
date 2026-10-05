@@ -5,6 +5,7 @@ All tests are offline and deterministic (CGX_OFFLINE=1 by default in CI).
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -217,7 +218,14 @@ def test_readyz_reports_calibration_state(client):
     assert "calibration_fitted" in body
 
 
-def test_evidence_endpoint_golden_like_bundle(client):
+def test_evidence_endpoint_golden_like_bundle(client, monkeypatch):
+    # Hermetic: pin the calibrator to UNFITTED so the None-p assertion is
+    # independent of whether data/calibration/weights.json exists (the A3
+    # benchmark now ships fitted weights — see eval/exports/a3_benchmark.json).
+    import acmg_aggregator.main as _m
+    from acmg_aggregator.calibration import Calibrator as _Cal
+
+    monkeypatch.setattr(_m, "calibrator", _Cal(None))
     r = client.post(
         "/v1/variant/evidence",
         json={
@@ -265,3 +273,83 @@ def test_benign_route_through_api(client):
     body = r.json()
     assert "BA1" in [e["code"] for e in body["evidence"]]
     assert body["classification_suggestion"]["suggestion"] == "benign"
+
+
+def test_evidence_endpoint_serves_fitted_probability(client, monkeypatch, tmp_path):
+    """The A3 benchmark ships data/calibration/weights.json — the service must
+    serve an honest calibrated probability when weights exist (train-only fit,
+    complete-case features)."""
+    import acmg_aggregator.main as m
+    from acmg_aggregator.calibration import Calibrator
+
+    weights = tmp_path / "weights.json"
+    weights.write_text(
+        json.dumps(
+            {
+                "weights": {
+                    "esm_llr": -2.6759,
+                    "hotspot_z": 8.3174,
+                    "plddt": 0.3624,
+                    "splice_ordinal": 0.0,
+                },
+                "bias": 5.0,
+                "features": ["esm_llr", "hotspot_z", "plddt", "splice_ordinal"],
+                "type": "logistic-v1",
+            }
+        )
+    )
+    monkeypatch.setattr(m, "calibrator", Calibrator(weights))
+    r = client.post(
+        "/v1/variant/evidence",
+        json={
+            "gene": "MYH7",
+            "hgvs_c": "NM_000257.4:c.1208G>A",
+            "inheritance": "AD",
+            "frequency": {"af_total": 6.84e-07},
+            "splice": {"class": "deep_intron"},
+            "esm": {"llr": -7.24, "is_stub": False},
+            "structure": {
+                "hotspot_z": 2.5,
+                "hotspot_leave_one_out": True,
+                "plddt_at_position": 92.0,
+            },
+        },
+    )
+    assert r.status_code == 200
+    cp = r.json()["calibrated_probability"]
+    assert cp["p"] is not None and 0.0 <= cp["p"] <= 1.0
+
+
+def test_calibrated_probability_absent_when_feature_missing(client, monkeypatch, tmp_path):
+    """Complete-case only: no hotspot -> no probability, never imputed."""
+    import acmg_aggregator.main as m
+    from acmg_aggregator.calibration import Calibrator
+
+    weights = tmp_path / "weights.json"
+    weights.write_text(
+        json.dumps(
+            {
+                "weights": {
+                    "esm_llr": -2.6759,
+                    "hotspot_z": 8.3174,
+                    "plddt": 0.3624,
+                    "splice_ordinal": 0.0,
+                },
+                "bias": 5.0,
+                "features": ["esm_llr", "hotspot_z", "plddt", "splice_ordinal"],
+                "type": "logistic-v1",
+            }
+        )
+    )
+    monkeypatch.setattr(m, "calibrator", Calibrator(weights))
+    r = client.post(
+        "/v1/variant/evidence",
+        json={
+            "gene": "MYH7",
+            "hgvs_c": "NM_000257.4:c.1208G>A",
+            "esm": {"llr": -7.24, "is_stub": False},
+            # no structure -> hotspot_z None
+        },
+    )
+    assert r.status_code == 200
+    assert r.json()["calibrated_probability"]["p"] is None

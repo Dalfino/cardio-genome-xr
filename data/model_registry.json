@@ -1,50 +1,50 @@
 {
- "alphafold_db": {
-  "name": "alphafold_db",
-  "notes": "Precomputed structures, CC-BY 4.0. pLDDT in B-factor column; residue numbering 1:1 with UniProt.",
-  "registered": "2026-09-29 (re-verified 2026-10-01)",
-  "sha256": "per-protein: see data/afdb/afdb_index.json + data/manifest.json",
-  "source": "https://alphafold.ebi.ac.uk",
-  "version": "v6-era content (AFDB release 2025-08; the legacy v4 file URLs are sunset \u2014 restore path resolves current URLs via the API). Manifest hashes verified byte-identical on 2026-10-01."
- },
- "clinvar": {
-  "name": "clinvar",
-  "notes": "Public domain. Panel-gene filter TSV rebuilt by scripts/download_clinvar.py (idempotent).",
-  "registered": "2026-09-29 (re-verified byte-identical 2026-10-05)",
-  "sha256": "a6a58df4d9049c9187a79a8fb4e70f1f3b5550e1708c6c74b7be0b268f5032da",
-  "source": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz",
-  "version": "variant_summary snapshotted 2026-09-29"
- },
- "esm2_t33_650M_UR50D": {
-  "name": "esm2_t33_650M_UR50D",
-  "notes": "FALLBACK model for CPU / laptop passes (brief 3.2). Agreement vs 3B must be measured before any benchmark mixes the two. License: MIT.",
-  "registered": "2026-09-29",
-  "sha256": "pending-first-download",
-  "source": "https://huggingface.co/facebook/esm2_t33_650M_UR50D",
-  "version": "facebook/esm2_t33_650M_UR50D"
- },
- "esm2_t36_3B_UR50D": {
-  "name": "esm2_t36_3B_UR50D",
-  "notes": "PRIMARY ESM-2 model for masked-marginal LLR scoring. fp16 on Kaggle T4 16GB. License: MIT (Meta). Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass.",
-  "registered": "2026-09-30",
-  "sha256": "hf-revision:facebook/esm2_t36_3B_UR50D",
-  "source": "https://huggingface.co/facebook/esm2_t36_3B_UR50D",
-  "version": "facebook/esm2_t36_3B_UR50D"
- },
- "gnomad": {
-  "name": "gnomad",
-  "notes": "Research-use free; commercial needs partnership. Consumed ONLY via FrequencySource interface so the swap path is one config change (LICENSE_AUDIT).",
-  "registered": "2026-09-29",
-  "sha256": "per-variant records hashed in data/variant_coords + data/cache/frequency; .tbi indexes hashed in manifest",
-  "source": "gs://gcp-public-data--gnomad/release/4.1/vcf/exomes",
-  "version": "v4.1 exomes (GCS public bucket, pure-Python tabix_remote range reads)"
- },
- "spliceai": {
-  "name": "spliceai",
-  "notes": "MIT. Weights distribution to verify at integration; canonical-splice rule engine ships first and is fully deterministic.",
-  "registered": "2026-09-29",
-  "sha256": "pending-integration",
-  "source": "https://github.com/Illumina/SpliceAI",
-  "version": "not-yet-integrated (rule engine live, SpliceAI backend deferred)"
- }
+  "alphafold_db": {
+    "name": "alphafold_db",
+    "notes": "Precomputed structures, CC-BY 4.0. pLDDT in B-factor column; residue numbering 1:1 with UniProt.",
+    "registered": "2026-09-29 (re-verified 2026-10-01)",
+    "sha256": "per-protein: see data/afdb/afdb_index.json + data/manifest.json",
+    "source": "https://alphafold.ebi.ac.uk",
+    "version": "v6-era content (AFDB release 2025-08; the legacy v4 file URLs are sunset \u2014 restore path resolves current URLs via the API). Manifest hashes verified byte-identical on 2026-10-01."
+  },
+  "clinvar": {
+    "name": "clinvar",
+    "notes": "Public domain. Panel-gene filter TSV rebuilt by scripts/download_clinvar.py (idempotent).",
+    "registered": "2026-09-29 (re-verified byte-identical 2026-10-05)",
+    "sha256": "a6a58df4d9049c9187a79a8fb4e70f1f3b5550e1708c6c74b7be0b268f5032da",
+    "source": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz",
+    "version": "variant_summary snapshotted 2026-09-29"
+  },
+  "esm2_t33_650M_UR50D": {
+    "name": "esm2_t33_650M_UR50D",
+    "notes": "FALLBACK model for CPU / laptop passes (brief 3.2). Agreement vs 3B must be measured before any benchmark mixes the two. License: MIT.",
+    "registered": "2026-09-29",
+    "sha256": "pending-first-download",
+    "source": "https://huggingface.co/facebook/esm2_t33_650M_UR50D",
+    "version": "facebook/esm2_t33_650M_UR50D"
+  },
+  "esm2_t36_3B_UR50D": {
+    "name": "esm2_t36_3B_UR50D",
+    "notes": "PRIMARY ESM-2 model for masked-marginal LLR scoring. fp16 on Kaggle T4 16GB. License: MIT (Meta). Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass. Revision hash recorded from the Kaggle pass.",
+    "registered": "2026-10-05",
+    "sha256": "hf-revision:facebook/esm2_t36_3B_UR50D",
+    "source": "https://huggingface.co/facebook/esm2_t36_3B_UR50D",
+    "version": "facebook/esm2_t36_3B_UR50D"
+  },
+  "gnomad": {
+    "name": "gnomad",
+    "notes": "Research-use free; commercial needs partnership. Consumed ONLY via FrequencySource interface so the swap path is one config change (LICENSE_AUDIT).",
+    "registered": "2026-09-29",
+    "sha256": "per-variant records hashed in data/variant_coords + data/cache/frequency; .tbi indexes hashed in manifest",
+    "source": "gs://gcp-public-data--gnomad/release/4.1/vcf/exomes",
+    "version": "v4.1 exomes (GCS public bucket, pure-Python tabix_remote range reads)"
+  },
+  "spliceai": {
+    "name": "spliceai",
+    "notes": "MIT. Weights distribution to verify at integration; canonical-splice rule engine ships first and is fully deterministic.",
+    "registered": "2026-09-29",
+    "sha256": "pending-integration",
+    "source": "https://github.com/Illumina/SpliceAI",
+    "version": "not-yet-integrated (rule engine live, SpliceAI backend deferred)"
+  }
 }

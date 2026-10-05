@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.4.0-timesplit (refined VCV-level time-split LOCKED pre-benchmark) |
+| Version | 0.5.0-a3bench (A3 benchmark UNBLINDED: ESM 0.887 AUROC; structure +0.017 sub-margin -> pre-registered PIVOT; calibrated probabilities deployed; FHIR R4 bundles E2E) |
 | Date | 2026-10-05 |
-| Phase | 0 ✅ · A1 ✅ · A2 ✅ (real data) · A3 core ✅ · **time-split refined ✅ (v2 locked)** · A3 calibration ⏳ · A4 mesh ✅ (orchestrator 8280 + demo) |
+| Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E |
 | Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — **push pending: PAT not present in this environment; commits ready locally** |
-| Blockers | none technical — whole-panel ESM pass (≈15 T4-h, 0.010 spent) unlocks calibration; push needs the user to re-supply the GitHub PAT (ephemeral-URL policy, never stored) |
-| Next actions | 1) Push (needs PAT) · 2) Whole-panel ESM pass on Kaggle (chunked; split artifact ready) · 3) `scripts/fit_calibration.py` + ECE report (A3 gate; harness next) · 4) FHIR end-to-end demo wiring |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — 8888bc0 pushed (CI fix commit following); subtree-split procedure in compute_runbook |
+| Blockers | vcv_dates.tsv integrity restore in progress (5.85GB XML re-download ~12%+; diverged-partial file detected honestly — no silent corruption). gnomAD clinical licensing = deployment blocker (unchanged) |
+| Next actions | 1) Finish vcv XML download + re-pin vcv_dates (manifest 52/52) · 2) v1-rule sensitivity export (queued NOT_RUN) · 3) pivot paper per PAPER_A decision (CardioVarBench flagship) · 4) esm-only v2 deployed feature order (ECE 0.040 vs 0.125) · 5) fairness/ancestry stratification |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
@@ -23,7 +23,7 @@
 | A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.1.0 verified |
 | A2: feature table complete for golden set | ✅ REAL DATA: 46 missense resolved; **41 real ESM-2 3B LLRs** (0 stubs); 43 structure+hotspot (GLA restored, 0 mismatches); 37 gnomAD AFs; 0 fabricated |
 | A3-partial: evidence table | ✅ golden_evidence.json: 48/50 with ≥1 ACMG code (PM1 40, PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1, PVS1_supporting 1); rebuilt + orchestrator-parity-locked (drift-guard test) |
-| A3-full: benchmark + calibration | ⏳ time-split REFINED+LOCKED (2026-10-05): v2 primary = variant-level max(RCV LastEvaluated) ≤ 2023-12-31 → train (75,439 variants / 230 two-star); test stratified test_reclassified 64,547 vs test_new 47,835; v1 record-touch rule kept as sensitivity bound. Whole-panel ESM pass → fit_calibration → AUROC/ΔAUROC (KILL-CRITERIA CHECKPOINT) |
+| A3-full: benchmark + calibration | ✅ UNBLINDED 2026-10-05: windowed ESM pass 7,934/7,934 (0.642 T4-h, rev 476b6399); seq-only AUROC 0.8868 / ECE 0.040; struct ΔAUROC +0.0173 CI [0.0011,0.0345] — BELOW 0.02 margin -> PIVOT_CANDIDATE per locked criteria; leakage bug self-caught before any number was reported; weights deployed (train-only, complete-case). See eval/exports/a3_benchmark.json + PAPER_A.md RESULTS. (Historical: time-split REFINED+LOCKED (2026-10-05): v2 primary = variant-level max(RCV LastEvaluated) ≤ 2023-12-31 → train (75,439 variants / 230 two-star); test stratified test_reclassified 64,547 vs test_new 47,835; v1 record-touch rule kept as sensitivity bound. DONE — see above |
 | **A4: mesh + demo** | ✅ orchestrator (8280) one-call E2E over all 8 services; `make demo` → 50/50 parsed, 48 with codes, 50 deterministic HTML packs in 112 s; golden-parity test pins serving path == eval path |
 
 ## Data spine status (all hashed in data/manifest.json)
