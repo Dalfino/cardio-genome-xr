@@ -1,0 +1,119 @@
+{
+  "cutoff": "2023-12-31",
+  "primary_rationale": "the label we train on must provably predate the cutoff; record-level metadata churn (new submission, metadata) does not change the label \u2014 verified by spot-check (MYH7 E403K: label 2016, record touched 2026)",
+  "primary_rule": "v2 variant-level: max(RCV LastEvaluated) <= cutoff -> train; > cutoff -> test, stratified by VCV DateCreated into test_new (unknown to ClinVar at cutoff) vs test_reclassified",
+  "primary_v2": {
+    "buckets": {
+      "test_new": 47835,
+      "test_reclassified": 64547,
+      "train": 75439,
+      "unresolved": 3829
+    },
+    "coarse_agreement": {
+      "agree_train": 75439,
+      "coarse_mixed_or_test": 116211
+    },
+    "cutoff": "2023-12-31",
+    "n_variants": 191650,
+    "train_label_dates": {
+      "1984": 1,
+      "1987": 1,
+      "1989": 1,
+      "1990": 7,
+      "1991": 4,
+      "1992": 7,
+      "1993": 5,
+      "1994": 5,
+      "1995": 4,
+      "1996": 3,
+      "1997": 11,
+      "1998": 4,
+      "1999": 6,
+      "2000": 13,
+      "2001": 12,
+      "2002": 14,
+      "2003": 12,
+      "2004": 6,
+      "2005": 8,
+      "2006": 21,
+      "2007": 18,
+      "2008": 43,
+      "2009": 31,
+      "2010": 43,
+      "2011": 136,
+      "2012": 318,
+      "2013": 555,
+      "2014": 674,
+      "2015": 1066,
+      "2016": 1479,
+      "2017": 3051,
+      "2018": 8198,
+      "2019": 6079,
+      "2020": 5281,
+      "2021": 9309,
+      "2022": 15850,
+      "2023": 23163
+    },
+    "two_star": {
+      "test_new": 3,
+      "test_reclassified": 200,
+      "train": 230
+    }
+  },
+  "sensitivity_rule": "v1 strict: VCV DateLastUpdated <= cutoff -> train (any record touch post-cutoff exiles the row) \u2014 upper bound of strictness",
+  "sensitivity_v1_row_level": {
+    "coarse": {
+      "test": 224598,
+      "train": 149834,
+      "unresolved": 7623
+    },
+    "cutoff": "2023-12-31",
+    "migration": {
+      "test": {
+        "test": 222583,
+        "train": 120,
+        "unresolved": 1895
+      },
+      "train": {
+        "test": 136329,
+        "train": 9493,
+        "unresolved": 4012
+      },
+      "unresolved": {
+        "test": 6884,
+        "train": 734,
+        "unresolved": 5
+      }
+    },
+    "n_rows": 382055,
+    "per_gene_two_star_test": {
+      "ACTC1": 10,
+      "FBN1": 240,
+      "KCNQ1": 60,
+      "MYBPC3": 20,
+      "MYH7": 318,
+      "MYL2": 10,
+      "MYL3": 10,
+      "PTPN11": 84,
+      "RAF1": 82,
+      "SCN1B": 2,
+      "TNNI3": 10,
+      "TNNT2": 10,
+      "TPM1": 10
+    },
+    "refined": {
+      "test": 365796,
+      "train": 10347,
+      "unresolved": 5912
+    },
+    "refined_two_star": {
+      "test": 866
+    }
+  },
+  "source": {
+    "dates_tsv": "data/clinvar/vcv_dates.tsv",
+    "md5_official": "5da42f3becdd8e9a90cd46b1727c08b8",
+    "panel_tsv": "data/clinvar/clinvar_panel_variants.tsv",
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-09.xml.gz"
+  }
+}

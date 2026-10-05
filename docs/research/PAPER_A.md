@@ -92,3 +92,42 @@ publishable.
   dates per VCV (eutils) for the calibration set, or ClinVar XML release
   history; the decision + rationale must be recorded HERE before the A3
   benchmark unblinds anything.
+
+## Time-split decision (LOCKED 2026-10-05, before any A3 benchmark unblinding)
+
+Replaces the "pending refinement" note above. Evidence: the ClinVar VCV
+monthly XML release (pinned ClinVarVCVRelease_2026-09.xml.gz, official NCBI
+md5 5da42f3becdd8e9a90cd46b1727c08b8, sha256
+4c763a12698037aabda3701e78b6ab7c856ec0c0fa9d4f291ca53ae80340def0) carries
+per-variation DateCreated / DateLastUpdated / MostRecentSubmission for all
+4,560,253 archives — 188,692 of 191,650 panel VCVs matched (2,958
+merged/deleted upstream -> honestly unresolved).
+
+Three rules were evaluated:
+
+1. **v0 coarse (rejected as primary):** RCV LastEvaluated year. Cannot
+   reason about multi-RCV variants; conflates per-row evaluation dates.
+2. **v1 strict record-touch (sensitivity bound only):** VCV
+   DateLastUpdated <= 2023-12-31 -> train. Spot-checks (e.g. MYH7 E403K /
+   VCV 14087: label last evaluated 2016-12-15, record touched 2026-08-04)
+   prove record-touch churn without label change. Result: 91% of
+   coarse-train rows exile to test; train collapses to 10,347 rows / 0
+   two-star. Too strict to be the primary — kept as the strictness upper
+   bound for sensitivity analysis.
+3. **v2 label-date (PRIMARY, locked):** variant-level
+   max(RCV LastEvaluated) <= 2023-12-31 -> train (any post-cutoff
+   evaluation of any contributing RCV pulls the variant to test).
+   Test is stratified by VCV DateCreated into **test_reclassified**
+   (existed pre-cutoff; label re-evaluated after) vs **test_new**
+   (first registered after cutoff) — the stratification is itself a
+   reported result (generalization to never-seen variants vs re-read ones).
+
+Locked split (cutoff 2023-12-31; artifact
+eval/reports/time_split_refined.json, deterministic from pinned sources):
+191,650 panel variants -> train 75,439 (230 two-star) /
+test_reclassified 64,547 (200 two-star) / test_new 47,835 (3 two-star) /
+unresolved 3,829 (excluded, never guessed).
+
+Reported analyses: primary metric on v2; sensitivity on v1-strict; the
+v0 row-level view included as the migration matrix. Any future change to
+this rule after unblinding must be labeled post-hoc in the paper.

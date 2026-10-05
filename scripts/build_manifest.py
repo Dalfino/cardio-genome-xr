@@ -18,6 +18,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {"cache", "__pycache__"}
+# Sources (not artifacts): the 5.8GB VCV XML release is fetched, parsed to
+# data/clinvar/vcv_dates.tsv, then deleted for disk. It is NOT a manifest
+# entry — its pin (official md5) lives in scripts/restore_manifest_data.py.
+SKIP_FILES = {"ClinVarVCVRelease_2026-09.xml.gz"}
 
 
 def sha256_file(path: Path) -> str:
@@ -42,6 +46,8 @@ def main() -> int:
         if not path.is_file() or path.name == "manifest.json":
             continue
         if any(part in SKIP_DIRS for part in path.parts):
+            continue
+        if path.name in SKIP_FILES:
             continue
         rel = str(path.relative_to(REPO_ROOT))
         manifest[rel] = {"sha256": sha256_file(path), "bytes": path.stat().st_size}

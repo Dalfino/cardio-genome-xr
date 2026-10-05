@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0-a4mesh (A4 mesh shipped: orchestrator + report-builder + demo) |
-| Date | 2026-10-01 |
-| Phase | 0 ✅ · A1 ✅ · A2 ✅ (real data) · A3 core ✅ · A3 calibration ⏳ · **A4 mesh ✅ (orchestrator 8280 + demo)** |
+| Version | 0.4.0-timesplit (refined VCV-level time-split LOCKED pre-benchmark) |
+| Date | 2026-10-05 |
+| Phase | 0 ✅ · A1 ✅ · A2 ✅ (real data) · A3 core ✅ · **time-split refined ✅ (v2 locked)** · A3 calibration ⏳ · A4 mesh ✅ (orchestrator 8280 + demo) |
 | Track focus | Track A — CardioVar |
 | Remote | github.com/Dalfino/cardio-genome-xr (private) — **push pending: PAT not present in this environment; commits ready locally** |
 | Blockers | none technical — whole-panel ESM pass (≈15 T4-h, 0.010 spent) unlocks calibration; push needs the user to re-supply the GitHub PAT (ephemeral-URL policy, never stored) |
-| Next actions | 1) Push v0.3.0 (needs PAT) · 2) Whole-panel ESM pass on Kaggle (chunked sessions) · 3) `scripts/fit_calibration.py` + ECE report (A3 gate) · 4) Time-split refinement (first-submission dates) · 5) FHIR end-to-end demo wiring |
+| Next actions | 1) Push (needs PAT) · 2) Whole-panel ESM pass on Kaggle (chunked; split artifact ready) · 3) `scripts/fit_calibration.py` + ECE report (A3 gate; harness next) · 4) FHIR end-to-end demo wiring |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
@@ -23,7 +23,7 @@
 | A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.1.0 verified |
 | A2: feature table complete for golden set | ✅ REAL DATA: 46 missense resolved; **41 real ESM-2 3B LLRs** (0 stubs); 43 structure+hotspot (GLA restored, 0 mismatches); 37 gnomAD AFs; 0 fabricated |
 | A3-partial: evidence table | ✅ golden_evidence.json: 48/50 with ≥1 ACMG code (PM1 40, PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1, PVS1_supporting 1); rebuilt + orchestrator-parity-locked (drift-guard test) |
-| A3-full: benchmark + calibration | ⏳ needs whole-panel ESM pass → fit_calibration → AUROC/ΔAUROC + ancestry stratification (KILL-CRITERIA CHECKPOINT) |
+| A3-full: benchmark + calibration | ⏳ time-split REFINED+LOCKED (2026-10-05): v2 primary = variant-level max(RCV LastEvaluated) ≤ 2023-12-31 → train (75,439 variants / 230 two-star); test stratified test_reclassified 64,547 vs test_new 47,835; v1 record-touch rule kept as sensitivity bound. Whole-panel ESM pass → fit_calibration → AUROC/ΔAUROC (KILL-CRITERIA CHECKPOINT) |
 | **A4: mesh + demo** | ✅ orchestrator (8280) one-call E2E over all 8 services; `make demo` → 50/50 parsed, 48 with codes, 50 deterministic HTML packs in 112 s; golden-parity test pins serving path == eval path |
 
 ## Data spine status (all hashed in data/manifest.json)
@@ -46,11 +46,14 @@
 
 ## Known caveats (do not lose these)
 
-1. **Time-split rule is coarse**: ClinVar `LastEvaluated` year (train ≤2023:
-   157k / test ≥2024: 225k rows). Bulk re-evaluations skew recent rows into
-   "test". Refine via first-submission dates (eutils per-VCV for the
-   calibration set) or ClinVar XML release-history reconstruction BEFORE the
-   A3 benchmark — record the decision in docs/research/PAPER_A.md.
+1. **Time-split rule: LOCKED (was coarse)**. Refined via the ClinVar VCV
+   monthly XML release (ClinVarVCVRelease_2026-09.xml.gz, official md5
+   5da42f3b…, sha 4c763a12…, deleted post-parse — re-fetch documented).
+   Decision record in docs/research/PAPER_A.md (locked BEFORE benchmark
+   unblinding): v2 label-date rule primary (75,439 train / 64,547
+   test_reclassified / 47,835 test_new / 3,829 unresolved), v1 record-touch
+   rule as strict sensitivity bound. Any post-unblinding change must be
+   labeled post-hoc in the paper.
 2. PKP2 SEED-009 sits on legacy transcript NM_004572.4 — genomic truth
    pinned (chr12:32802558 A/G, splice_acceptor, VEP-verified); MANE c.
    remap queued for A4 (transcript-map task, not blocking).
