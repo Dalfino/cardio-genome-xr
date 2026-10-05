@@ -69,6 +69,29 @@ def extract_hgvs_c(name: str) -> str:
 KEEP_COLS_IDX: dict[str, int] | None = None
 
 
+def snapshot_date(gz_path: Path) -> str:
+    """Deterministic snapshot date from the gzip header's embedded mtime.
+
+    ClinVar's build pipeline stamps variant_summary.txt.gz with its release
+    time, so a byte-identical snapshot always yields the same date regardless
+    of when the rebuild happens. This makes clinvar_panel_meta.json
+    byte-stable across restores (a wall-clock date here made every rebuild
+    diverge from the manifest pin). Falls back to today only if the header
+    mtime is unset (0), which NCBI does not do in practice.
+    """
+    import struct
+
+    with gz_path.open("rb") as fh:
+        head = fh.read(8)
+    if head[:2] == b"\x1f\x8b" and len(head) == 8:
+        mtime = struct.unpack("<I", head[4:8])[0]
+        if mtime:
+            import datetime as _dt
+
+            return _dt.datetime.fromtimestamp(mtime, _dt.UTC).date().isoformat()
+    return time.strftime("%Y-%m-%d")
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -166,7 +189,7 @@ def main() -> int:
                 fh.write("\t".join(str(row[k]) for k in keys) + "\n")
 
     meta = {
-        "retrieved": time.strftime("%Y-%m-%d"),
+        "retrieved": snapshot_date(gz_path),
         "source_url": DEFAULT_URLS[0],
         "source_sha256": digest,
         "panel": "CGX-ICC-v1",

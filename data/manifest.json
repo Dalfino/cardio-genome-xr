@@ -55,7 +55,7 @@
     },
     "data/clinvar/clinvar_panel_meta.json": {
       "bytes": 1482,
-      "sha256": "ff7dc2bc1d78689bb1429bc5eec03927468f2490d323f336d25e6d542479d4c9"
+      "sha256": "abe7ef0051badc517f7dd13d626c3ff51a7350d22f229c46a3bc1390b58f50ba"
     },
     "data/clinvar/clinvar_panel_variants.tsv": {
       "bytes": 106970877,
@@ -94,8 +94,8 @@
       "sha256": "de0f4e2cb90a3156bb21f7b31026fc10a5baef8d270c21ec07dccc039b6c59b1"
     },
     "data/model_registry.json": {
-      "bytes": 2532,
-      "sha256": "e42574626205c700c52a9338dd41c7c2c0b495df9c8644c3a7099b2a3dd4dcb4"
+      "bytes": 2742,
+      "sha256": "10a20c1c7fdde73eecb63105cbfbd1f6ded5e4d2b811a9d2106f0f98d9bffec7"
     },
     "data/pdb_fragments/FBN1_P35555_1EMN.pdb": {
       "bytes": 115668,
@@ -206,5 +206,5 @@
       "sha256": "6f3bc60865561f871abb7ee93ac0a10ff8c624db3b67445c1aa10efe3a3a2a7f"
     }
   },
-  "generated": "2026-10-01T04:30:15+0000"
+  "generated": "2026-10-05T01:41:54+0000"
 }
