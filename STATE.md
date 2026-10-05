@@ -10,7 +10,7 @@
 | Date | 2026-10-05 |
 | Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E |
 | Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — 8888bc0 pushed (CI fix commit following); subtree-split procedure in compute_runbook |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed through 1c2654f (gitleaks syntax + data-spine skips); c9d821e (pip-audit pip-upgrade fix) LOCAL-READY, push blocked: PAT went stale mid-session (flapping 401s) — re-push with a fresh PAT via the runbook one-liner |
 | Blockers | none integrity — vcv_dates.tsv restored BYTE-IDENTICAL (sha 7f007dbf… = pin; official NCBI md5 verified; gz deleted post-parse). gnomAD clinical licensing = the standing deployment blocker (research-only terms) |
 | Next actions | 1) v1-rule sensitivity export (queued NOT_RUN) · 2) pivot paper per PAPER_A decision (CardioVarBench flagship) · 3) esm-only v2 deployed feature order (ECE 0.040 vs 0.125) · 4) fairness/ancestry stratification · 5) REVEL/CADD/AlphaMissense eval-only baselines |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
