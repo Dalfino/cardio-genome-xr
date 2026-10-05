@@ -36,7 +36,9 @@ def main() -> int:
 
     out_dir = REPO_ROOT / "eval/reports"
     reports_dir = out_dir / "demo_reports"
+    fhir_dir = out_dir / "demo_fhir"
     reports_dir.mkdir(parents=True, exist_ok=True)
+    fhir_dir.mkdir(parents=True, exist_ok=True)
 
     summary = {k: v for k, v in run.items() if k != "reports"}
     # NOTE: elapsed is printed/stdout only — a wall-clock value in a tracked
@@ -52,6 +54,12 @@ def main() -> int:
         vid = (r.get("id") or "x").replace("/", "_")
         fname = f"{vid}.html"
         (reports_dir / fname).write_text(rep["html"], encoding="utf-8")
+        if rep.get("fhir_bundle"):
+            # byte-deterministic FHIR R4 collection bundle per variant
+            (fhir_dir / f"{vid}.json").write_text(
+                json.dumps(rep["fhir_bundle"], indent=1, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
         rows_html.append(
             f"<tr><td><a href='demo_reports/{fname}'>{r.get('id')}</a></td>"
             f"<td>{r.get('gene') or '?'}</td>"
@@ -93,7 +101,10 @@ Code counts: {json.dumps(cc)}.</p>
 {chr(10).join(rows_html)}
 </table>
 <p class="k">Click a variant id for its deterministic evidence pack
-(byte-identical on every run).</p>
+(byte-identical on every run). FHIR R4 bundles for every variant are in
+<a href="demo_fhir/">demo_fhir/</a> (Bundle type collection: Patient +
+Observation + DiagnosticReport LOINC 81247-9 + DocumentReference + Device +
+Provenance; research-use notes on every resource).</p>
 </main></body></html>"""
     (out_dir / "demo_evidence.html").write_text(index_html, encoding="utf-8")
 
@@ -103,6 +114,7 @@ Code counts: {json.dumps(cc)}.</p>
     )
     print(f"  code counts: {json.dumps(run['code_counts'])}")
     print(f"  wrote: {out_dir / 'demo_evidence.html'}")
+    print(f"  wrote: {len(list(fhir_dir.glob('*.json')))} FHIR bundles -> {fhir_dir}")
     print(f"         {out_dir / 'demo_e2e.json'}")
     print(f"         {reports_dir}/ ({len(run['reports'])} evidence packs)")
     if run["n_parsed"] != run["n_variants"]:
