@@ -347,14 +347,10 @@ def main() -> int:
     struct = prep(joined, STRUCT_FEATURES)
 
     seq_train = [(x, y) for x, y, r in seq if r["bucket"] == "train"]
-    w_seq, b_seq = fit_logistic(
-        [x for x, _ in seq_train], [y for _, y in seq_train], SEQ_FEATURES
-    )
+    w_seq, b_seq = fit_logistic([x for x, _ in seq_train], [y for _, y in seq_train], SEQ_FEATURES)
 
     st_train = [(x, y) for x, y, r in struct if r["bucket"] == "train"]
-    w_st, b_st = fit_logistic(
-        [x for x, _ in st_train], [y for _, y in st_train], STRUCT_FEATURES
-    )
+    w_st, b_st = fit_logistic([x for x, _ in st_train], [y for _, y in st_train], STRUCT_FEATURES)
     # Hessian SEs also from the train-only fit
     st_rows = [x for x, _ in st_train]
 
