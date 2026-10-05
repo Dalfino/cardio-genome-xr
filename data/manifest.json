@@ -1,5 +1,5 @@
 {
-  "file_count": 51,
+  "file_count": 52,
   "files": {
     "data/afdb/GLA_P06280.pdb": {
       "bytes": 284147,
@@ -64,6 +64,10 @@
     "data/clinvar/variant_summary.txt.gz": {
       "bytes": 450727547,
       "sha256": "a6a58df4d9049c9187a79a8fb4e70f1f3b5550e1708c6c74b7be0b268f5032da"
+    },
+    "data/clinvar/vcv_dates.tsv": {
+      "bytes": 13182837,
+      "sha256": "7f007dbf389c2b197beab188b17120249274146ea72c318910ce072409680439"
     },
     "data/gene_panel/accession_audit.json": {
       "bytes": 36986,
@@ -206,5 +210,5 @@
       "sha256": "6f3bc60865561f871abb7ee93ac0a10ff8c624db3b67445c1aa10efe3a3a2a7f"
     }
   },
-  "generated": "2026-10-05T01:41:54+0000"
+  "generated": "2026-10-05T03:06:50+0000"
 }

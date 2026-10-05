@@ -183,6 +183,15 @@ def afdb_pdb_url(acc: str) -> str:
 
 CLINVAR_URL = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz"
 
+# Pinned VCV monthly XML release — source for data/clinvar/vcv_dates.tsv
+# (time-split refinement). Not a manifest entry: it is a SOURCE, deleted
+# after parse to save disk; its official md5 pins reproducibility.
+VCV_XML_URL = (
+    "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-09.xml.gz"
+)
+VCV_XML_MD5 = "5da42f3becdd8e9a90cd46b1727c08b8"  # official NCBI .md5
+VCV_XML_REL = "data/clinvar/ClinVarVCVRelease_2026-09.xml.gz"
+
 
 def fetch_source(rel: str) -> bytes | None:
     """Direct-fetch strategy per source kind; None = derived or unsupported."""
@@ -196,26 +205,28 @@ def fetch_source(rel: str) -> bytes | None:
 
 def rebuild_derived(rel: str) -> bool:
     """Rebuild a derived artifact via its owning script. True on success."""
-    if rel.startswith("data/clinvar/"):
-        import subprocess
+    import subprocess
 
-        proc = subprocess.run(
-            [sys.executable, str(REPO_ROOT / "scripts/download_clinvar.py")],
-            capture_output=True,
-            text=True,
-            timeout=1200,
-        )
-        if proc.returncode != 0:
-            print(f"  download_clinvar.py failed: {proc.stderr[-400:]}")
-            return False
-        return True
-    return False
+    script = DERIVED.get(rel)
+    if script == "download_clinvar.py":
+        cmd = [sys.executable, str(REPO_ROOT / "scripts/download_clinvar.py")]
+    elif script == "fetch_vcv_dates.py":
+        # panel VCV dates derive from the 5.8GB pinned VCV XML release
+        cmd = [sys.executable, str(REPO_ROOT / "scripts/fetch_vcv_dates.py"), "parse"]
+    else:
+        return False
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=2400)
+    if proc.returncode != 0:
+        print(f"  {script} failed: {proc.stderr[-400:]}")
+        return False
+    return True
 
 
 # Derived artifacts (rebuilt by their owning script, not direct-fetched).
 DERIVED = {
     "data/clinvar/clinvar_panel_variants.tsv": "download_clinvar.py",
     "data/clinvar/clinvar_panel_meta.json": "download_clinvar.py",
+    "data/clinvar/vcv_dates.tsv": "fetch_vcv_dates.py",
 }
 
 
@@ -249,12 +260,9 @@ def restore(only: str | None, dry: bool, verify: bool) -> int:
         else:
             todo.append(rel)
 
-    # ---- stage 1: complete the ClinVar source snapshot if anything
-    # downstream of it is missing (rebuilds need the FULL gz first).
-    needs_clinvar = any(
-        rel.startswith("data/clinvar/") for rel in todo
-    )
-    if needs_clinvar:
+    # ---- stage 1: complete the source snapshots anything downstream needs --
+    needs_summary = any(DERIVED.get(rel) == "download_clinvar.py" for rel in todo)
+    if needs_summary:
         gz_rel = "data/clinvar/variant_summary.txt.gz"
         gz = REPO_ROOT / gz_rel
         gz_meta = entries.get(gz_rel) or {}
@@ -272,6 +280,30 @@ def restore(only: str | None, dry: bool, verify: bool) -> int:
                 todo.remove(gz_rel)
                 if not sha_ok:
                     mismatched.append(gz_rel)  # upstream advanced; re-pin path
+
+    needs_vcv_xml = any(DERIVED.get(rel) == "fetch_vcv_dates.py" for rel in todo)
+    if needs_vcv_xml:
+        xml = REPO_ROOT / VCV_XML_REL
+        if dry:
+            if not xml.exists():
+                print(f"  would fetch {VCV_XML_REL} (5.8GB, official md5-pinned) + parse")
+        elif not xml.exists():
+            print("  staging VCV XML release (5.8GB, parallel range fetch)...")
+            import subprocess
+
+            proc = subprocess.run(
+                [
+                    sys.executable, str(REPO_ROOT / "scripts/parallel_fetch.py"),
+                    VCV_XML_URL, VCV_XML_REL, "--md5", VCV_XML_MD5,
+                    "--streams", "6", "--gzip-check", "--deadline", "500",
+                ],
+                cwd=REPO_ROOT, timeout=600,
+            )
+            # 600s is one chained-call budget; rc 75 = resume-signal, caller
+            # re-runs `make restore-data` until complete (resume is safe).
+            if proc.returncode not in (0, 75):
+                print(f"  parallel_fetch failed rc={proc.returncode}")
+                mismatched.append(VCV_XML_REL)
 
     # ---- stage 2: run each derived-rebuild script ONCE ------------------
     ran_scripts: set[str] = set()

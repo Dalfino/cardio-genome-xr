@@ -4,6 +4,50 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
+## [0.4.0-timesplit] — 2026-10-05 — Refined time-split LOCKED + restore hardening
+
+### Added
+- **Refined VCV-level time-split (Paper A blocker, LOCKED pre-benchmark)**
+  — `cgen_core.time_split` + `scripts/fetch_vcv_dates.py`: the ClinVar VCV
+  monthly XML release (ClinVarVCVRelease_2026-09.xml.gz, official NCBI md5
+  verified) carries per-variation DateCreated/DateLastUpdated/
+  MostRecentSubmission for all 4,560,253 archives; 188,692/191,650 panel
+  VCVs matched (2,958 merged/deleted → honestly unresolved).
+  - **v2 PRIMARY rule (locked)**: variant-level max(RCV LastEvaluated)
+    ≤ 2023-12-31 → train. 75,439 train variants (230 two-star);
+    test stratified by VCV DateCreated into 64,547 test_reclassified +
+    47,835 test_new. Decision record in docs/research/PAPER_A.md.
+  - **v1 strict record-touch rule** kept as sensitivity bound — spot-checks
+    proved record churn without label change (MYH7 E403K: label 2016,
+    record touched 2026), so v1's train collapse (10,347 rows / 0 two-star)
+    measures strictness, not truth.
+  - `eval/reports/time_split_refined.json` (deterministic from pinned
+    sources); `data/clinvar/vcv_dates.tsv` manifest-pinned + restorable.
+- **`scripts/parallel_fetch.py`** — parallel resumable range-downloader
+  (6 streams ≈ 4× NCBI per-connection throughput; sparse-file os.pwrite to
+  disjoint regions; ETag/Last-Modified rotation guard; per-region crash-safe
+  sidecar; official-md5 + gzip-integrity verification). Fixed two real bugs
+  found by its own tests/fixtures: a Lock deadlock at first flush and a
+  truthiness completion bug that burned a 3GB run.
+- **Quote-aware VariationArchive tag parser** — VariationName legally
+  contains `>` (e.g. `c.1207G>A`); a naive `[^>]*` regex corrupts the parse
+  (caught by fixture test before the 6GB run).
+
+### Fixed
+- **Environment-reset recovery (2026-10-05)**: the workspace re-provision
+  wiped gitignored data (13 AFDB PDBs + ClinVar stack) → 6 orchestrator
+  test failures (the drift-guard did its job). All restored, 51/51
+  manifest-verified; `make restore-data` gained HTTP Range resume + ETag
+  rotation guard + staged single-run rebuilds.
+- **Deterministic ClinVar meta**: `retrieved` now derives from the gzip
+  header's embedded mtime (snapshot build time) instead of wall clock —
+  rebuilds from the same gz are now byte-stable (was: every rebuild
+  diverged from the manifest pin).
+- **Byte-deterministic demo artifacts**: wall-clock timing moved out of
+  tracked outputs; `make demo && git diff --exit-code` is now a real gate.
+- **Registry honesty**: ClinVar sha corrected to the actual pinned
+  snapshot; gnomAD entry updated to the tabix_remote/GCS reality.
+
 ## [0.3.0-a4mesh] — 2026-10-01 — Phase A4 mesh shipped + honesty repairs
 
 ### Added
