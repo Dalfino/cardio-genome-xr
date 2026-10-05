@@ -10,8 +10,8 @@
  "clinvar": {
   "name": "clinvar",
   "notes": "Public domain. Panel-gene filter TSV rebuilt by scripts/download_clinvar.py (idempotent).",
-  "registered": "2026-09-29",
-  "sha256": "5dc8016a1cfe9345d38f478757debaf3f07597435682d3d9a9f54b906e0b027a",
+  "registered": "2026-09-29 (re-verified byte-identical 2026-10-05)",
+  "sha256": "a6a58df4d9049c9187a79a8fb4e70f1f3b5550e1708c6c74b7be0b268f5032da",
   "source": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz",
   "version": "variant_summary snapshotted 2026-09-29"
  },
@@ -35,9 +35,9 @@
   "name": "gnomad",
   "notes": "Research-use free; commercial needs partnership. Consumed ONLY via FrequencySource interface so the swap path is one config change (LICENSE_AUDIT).",
   "registered": "2026-09-29",
-  "sha256": "n/a (API queries; responses cached + hashed in data/gnomad/)",
-  "source": "https://gnomad.broadinstitute.org/api",
-  "version": "v4 (API, per-variant queries)"
+  "sha256": "per-variant records hashed in data/variant_coords + data/cache/frequency; .tbi indexes hashed in manifest",
+  "source": "gs://gcp-public-data--gnomad/release/4.1/vcf/exomes",
+  "version": "v4.1 exomes (GCS public bucket, pure-Python tabix_remote range reads)"
  },
  "spliceai": {
   "name": "spliceai",
