@@ -60,6 +60,7 @@ from build_feature_table import (  # noqa: E402
 )  # noqa: E402
 from cgen_core.caching import DiskCache  # noqa: E402
 from cgen_core.config import Settings  # noqa: E402
+from cgen_core.fhir import build_bundle_document  # noqa: E402
 from esm_scorer.scoring import (  # noqa: E402
     DeterministicStubBackend,
     ScoreCache,
@@ -475,12 +476,35 @@ class Orchestrator:
             "calibrated_probability": None,
         }
         html = render_evidence_report(bundle)
+        fhir_bundle = build_bundle_document(
+            variant_key=bundle.get("hgvs_c") or bundle.get("gene") or "unknown",
+            gene=bundle.get("gene"),
+            hgvs_c=bundle.get("hgvs_c"),
+            evidence_codes=bundle.get("evidence") or [],
+            esm=bundle.get("esm") or {},
+            frequency=bundle.get("frequency") or {},
+            structure=bundle.get("structure") or {},
+            calibrated_probability=bundle.get("calibrated_probability"),
+            conclusions=[
+                "Advisory suggestion: "
+                + (
+                    bundle.get("classification_suggestion")
+                    or {}
+                ).get("suggestion", "uncertain_significance")
+                + ".",
+                RUO_BANNER,
+            ],
+            html=html,
+            html_sha256=report_sha256(html),
+            # no `issued` -> byte-deterministic (the demo gate diffs these)
+        )
         return {
             "variant_id": row.get("id"),
             "sha256": report_sha256(html),
             "deterministic": True,
             "ruo_banner": RUO_BANNER,
             "html": html,
+            "fhir_bundle": fhir_bundle,
         }
 
     # -- top-level run ----------------------------------------------------------

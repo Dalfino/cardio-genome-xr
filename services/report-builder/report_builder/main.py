@@ -12,11 +12,12 @@ The service never stores patient data; the audit log records report hashes
 from __future__ import annotations
 
 import base64
+from datetime import UTC, datetime
 
 from cgen_core.audit import AuditLogger
 from cgen_core.auth import make_auth_dependency
 from cgen_core.config import Settings
-from cgen_core.fhir import build_diagnostic_report
+from cgen_core.fhir import build_bundle_document, build_diagnostic_report
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel
 
@@ -25,6 +26,11 @@ from .render import RUO_BANNER, render_evidence_report, report_sha256
 SERVICE = "report-builder"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+
+
+def _now_iso() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
 
 app = FastAPI(
     title="CardioGenome XR — report-builder",
@@ -108,6 +114,26 @@ def report_fhir(req: ReportRequest, subject: dict = Depends(require_bearer)) -> 
             "sha256": digest,
         }
     ]
+    # v2: the full deterministic collection Bundle (Patient + Observation +
+    # DiagnosticReport LOINC 81247-9 + DocumentReference + Device + Provenance)
+    bundle = build_bundle_document(
+        variant_key=req.hgvs_c or req.gene or "unknown",
+        gene=req.gene,
+        hgvs_c=req.hgvs_c,
+        evidence_codes=req.evidence,
+        esm=req.esm,
+        frequency=req.frequency,
+        structure=req.structure,
+        calibrated_probability=req.calibrated_probability,
+        conclusions=[
+            f"Advisory suggestion: {verdict.get('suggestion', 'uncertain_significance')}.",
+            f"Evidence codes: {codes_line}.",
+            RUO_BANNER,
+        ],
+        html=html,
+        html_sha256=digest,
+        issued=_now_iso(),
+    )
     doc_ref = {
         "resourceType": "DocumentReference",
         "status": "current",
@@ -122,4 +148,4 @@ def report_fhir(req: ReportRequest, subject: dict = Depends(require_bearer)) -> 
         outcome="ok",
         detail={"sha256": digest[:16]},
     )
-    return {"diagnostic_report": report, "document_reference": doc_ref}
+    return {"diagnostic_report": report, "document_reference": doc_ref, "fhir_bundle": bundle}

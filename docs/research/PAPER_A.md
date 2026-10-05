@@ -150,3 +150,108 @@ unmapped (72 MANE ref-aa mismatch — mostly legacy-transcript naming;
 test_reclassified 3,040 / test_new 1,642. Labels: PLP 5,256 / BLB 2,678.
 Estimated whole-cohort ESM-2 3B cost: ~0.66 T4-h at the measured
 ~0.3 s/position (4.4% of the 15 T4-h project budget).
+
+## ESM-2 scoring protocol for the cohort (LOCKED 2026-10-05, pre-run)
+
+Locked BEFORE any cohort score was computed (the kernel that computes them
+did not exist yet at lock time; the lock is this section + the pinned tests
+in tests/test_esm_cohort_pass.py):
+
+- **Model**: facebook/esm2_t36_3B_UR50D, fp16, eval mode, loaded pinned to
+  the exact HF revision sha resolved at run time; the sha is recorded in
+  every score record and the pass meta.
+- **Score**: masked-marginal LLR = log p(mt) - log p(wt) at the variant
+  residue (single forward per unique (gene, position); wt/mt log-probs from
+  the same softmax; float32 log-softmax). Identical math to the A2 golden
+  pass (esm2_pass.py), which is retained untouched for <=1022-aa proteins —
+  for those, full-length scoring IS the window rule.
+- **Window rule (new, fixes a real extrapolation flaw)**: ESM-2 3B uses
+  ROTARY position embeddings with a ~1022-residue trained range (config:
+  max_position_embeddings 1026, position_embedding_type rotary). The golden
+  pass fed full-length sequences and silently relied on RoPE extrapolation
+  for the 4 genes >1022 aa it touched (MYH7 1935, SCN5A 2016, KCNH2 1159,
+  MYBPC3 1274) — out-of-distribution context; TTN (34,350 aa) could never
+  have been scored that way. Protocol: every variant is scored inside a
+  local window of at most 1022 residues centered on the variant
+  (floor-left/ceil-right split), clipped at protein termini; proteins
+  <=1022 aa are scored full-length. Uniform across all 81 genes -> every
+  score in-distribution, cross-gene comparable. Window provenance
+  (seq_len, window_start, window_len, rule string) rides in every record.
+- **Honest skips**: out-of-range positions, non-standard residues, and
+  ref-aa mismatches are skipped and counted in the pass meta — never scored
+  against the wrong residue, never imputed.
+- **Golden-set companion**: the same kernel rescores the golden 46 missense
+  under the identical window rule (esm2_cohort_scores.jsonl.golden.jsonl)
+  so the demo feature table can be made protocol-consistent; the original
+  full-context golden 40 scores remain archived as v1/v2 exports with their
+  own provenance. Any long-protein difference between the two is reported,
+  not hidden.
+- **Budget**: 5,502 unique positions; estimate 0.46 T4-h at 0.30 s/position
+  (project budget <15 T4-h; Kaggle free tier 30 h/wk).
+
+Post-hoc changes after unblinding (if any) must be labeled post-hoc in the
+paper, per the time-split discipline above.
+
+## A3 benchmark analysis plan (LOCKED 2026-10-05, pre-unblinding)
+
+Locked BEFORE any cohort score was joined to any label. The kernel was
+still running when this section was written; no AUROC exists yet.
+
+**Data**: eval/exports/esm2_cohort_scores.jsonl (windowed LLR, protocol
+above) joined to chunk metadata (bucket/label/two-star) by vcv + position;
+structure features from scripts/build_cohort_structure_features.py
+(AFDB v4/v6-era PDBs, accession-verified loader).
+
+**Leakage rules**:
+- Hotspot corpora are built from TRAIN-bucket cohort variants ONLY
+  (pos_uniprot, labels verified). The in-code leave-one-out additionally
+  excludes the query position. Test variants never contribute to corpora.
+- Isotonic recalibration is fitted on TRAIN predictions only.
+- The two test buckets (test_reclassified, test_new) are evaluated
+  separately AND pooled; pooled is primary for the headline claim.
+
+**Feature sets (research arms)**:
+- sequence-only: [esm_llr]
+- structure-aware: [esm_llr, hotspot_z, plddt, relative_sasa]
+- Models: pure-Python batch-GD logistic (same math as the deployed
+  calibrator, parametrized feature list), 4000 iters, lr 0.1, l2 1e-3 —
+  deterministic, no framework.
+
+**Complete-case rule**: the ΔAUROC comparison runs on variants with ALL
+structure features present (both arms scored on the SAME variants).
+Sequence-only AUROC on ALL variants is reported alongside for context.
+Structure-feature coverage is reported per gene (TTN/RYR2/FBN1 have no
+AFDB structure — honestly excluded, counted).
+
+**Metrics** (pure-Python, deterministic):
+- AUROC (Mann-Whitney rank statistic), AUPRC (step integration).
+- ΔAUROC = AUROC(struct) - AUROC(seq) on the complete-case pooled test;
+  95% CI via paired bootstrap over variants, 1000 resamples, seed 20260101.
+- Per-feature odds ratio exp(w) with SE from the logistic fit (sandwich
+  not needed at this scale; report GD-based Hessian approximation).
+- ECE (10 equal-width bins) for the calibrated (isotonic) probabilities
+  on each test bucket.
+- VUS-reduction proxy at fixed 95% specificity (clinical-facing number):
+  fraction of BLB variants scoring below the 95%-specificity threshold on
+  the seq model that the struct model ALSO scores below — no, simpler and
+  pre-registered: specificity@threshold set on TRAIN, reported on tests.
+
+**Kill criteria (from brief §12, arithmetic)**: the structure-aware claim
+SURVIVES only if ΔAUROC >= 0.02 AND the bootstrap 95% CI excludes 0 AND
+the hotspot_z odds-ratio CI excludes 1. Otherwise: pivot to the open
+cardiac variant annotation + fairness benchmark paper (decision recorded,
+negative result published as negative — beats_sota: false in result
+files).
+
+**Sensitivity analyses (pre-registered)**: (a) two-star-only subset;
+(b) v1 record-touch split rule as the strict bound; (c) genes with AFDB
+coverage only; (d) no-TTN subset (TTN dominates counts — rule out
+single-gene dominance).
+
+**Deployed weights mapping**: the final model is exported to
+data/calibration/weights.json in the aggregator's v1 feature schema
+(esm_llr, hotspot_z, plddt, splice_ordinal) — relative_sasa is analyzed
+in the research arm only for v1 (extending the deployed feature order is
+documented future work). The weights file carries fit provenance (split
+hash, n, ECE, date); the service serves calibrated_p only from these
+fitted weights, never fabricated.
