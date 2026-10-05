@@ -323,8 +323,7 @@ def main() -> int:
         "gpu_seconds": round(totals.get("gpu_s", 0.0), 1),
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "budget_note": (
-            f"{totals.get('gpu_s', 0.0) / 3600:.3f} T4-hours spent this pass "
-            "(project budget <15)"
+            f"{totals.get('gpu_s', 0.0) / 3600:.3f} T4-hours spent this pass (project budget <15)"
         ),
     }
     if golden_totals:

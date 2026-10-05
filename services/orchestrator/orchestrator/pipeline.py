@@ -487,10 +487,9 @@ class Orchestrator:
             calibrated_probability=bundle.get("calibrated_probability"),
             conclusions=[
                 "Advisory suggestion: "
-                + (
-                    bundle.get("classification_suggestion")
-                    or {}
-                ).get("suggestion", "uncertain_significance")
+                + (bundle.get("classification_suggestion") or {}).get(
+                    "suggestion", "uncertain_significance"
+                )
                 + ".",
                 RUO_BANNER,
             ],
