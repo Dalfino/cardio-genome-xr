@@ -39,7 +39,8 @@ def main() -> int:
     reports_dir.mkdir(parents=True, exist_ok=True)
 
     summary = {k: v for k, v in run.items() if k != "reports"}
-    summary["elapsed_seconds"] = round(elapsed, 2)
+    # NOTE: elapsed is printed/stdout only — a wall-clock value in a tracked
+    # artifact dirties the repo on every run and breaks byte-determinism.
     (out_dir / "demo_e2e.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
     rows_html = []
@@ -82,7 +83,8 @@ code{{background:#e2e8f0;padding:0 .2rem}}
 </style></head><body>
 <div class="banner">{banner}</div>
 <main><h1>End-to-end demo — golden 50-variant set</h1>
-<p class="k">Ran the full eight-service pipeline offline in {elapsed:.2f}s.
+<p class="k">Ran the full eight-service pipeline offline (deterministic; wall-clock
+timing is printed to the build log, not embedded in tracked artifacts).
 {run["n_parsed"]}/{run["n_variants"]} parsed · {run["n_with_evidence"]} with ≥1 ACMG code ·
 ESM real scores used where available (STUB rows are plumbing verification only).
 Code counts: {json.dumps(cc)}.</p>
