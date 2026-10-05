@@ -93,6 +93,10 @@ jobs:
           python-version: "3.12"
       - name: pip-audit (known CVEs in the dependency tree)
         run: |
+          # upgrade pip FIRST: runners ship an older pip and 2026-10 advisories
+          # (PYSEC-2026-196/1795/1796/2875/2876/3721) flag pip < 25.3 itself —
+          # auditing a stale pip fails the job on the auditor, not our deps
+          python -m pip install --upgrade pip
           python -m pip install pip-audit
           python -m pip install -e packages/cgen-core
           python -m pip install -r services/gene-panel/requirements.txt \
