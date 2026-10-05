@@ -35,9 +35,9 @@ EARLY_TAG = (
 
 # The leakage case the refined rule exists for: classified 2015, but the
 # record was re-evaluated 2024+ -> coarse(train) must migrate to refined(test).
-REEVAL_TAG = EARLY_TAG.replace(
-    'VariationID="14087"', 'VariationID="999999"'
-).replace('DateLastUpdated="2015-11-13"', 'DateLastUpdated="2024-06-01"')
+REEVAL_TAG = EARLY_TAG.replace('VariationID="14087"', 'VariationID="999999"').replace(
+    'DateLastUpdated="2015-11-13"', 'DateLastUpdated="2024-06-01"'
+)
 
 
 def test_parse_archive_tag_real_line():
@@ -64,8 +64,13 @@ def test_vid_date_fields_shape():
     assert fields["variation_id"] == "455"
     assert fields["date_last_updated"] == "2022-04-25"
     assert set(fields) == {
-        "variation_id", "accession", "version", "record_type",
-        "n_submissions", "date_created", "date_last_updated",
+        "variation_id",
+        "accession",
+        "version",
+        "record_type",
+        "n_submissions",
+        "date_created",
+        "date_last_updated",
         "most_recent_submission",
     }
 
@@ -121,16 +126,22 @@ def test_untouched_early_record_stays_train():
 def test_build_split_migration_matrix():
     rows = [
         {  # coarse train, refined test (the re-evaluated case)
-            "VariationID": "999999", "LastEvaluated": "2015-11-13",
-            "GeneSymbol": "MYH7", "cgx_two_star": "True",
+            "VariationID": "999999",
+            "LastEvaluated": "2015-11-13",
+            "GeneSymbol": "MYH7",
+            "cgx_two_star": "True",
         },
         {  # coarse train, refined train
-            "VariationID": "14087", "LastEvaluated": "2015-11-13",
-            "GeneSymbol": "MYH7", "cgx_two_star": "True",
+            "VariationID": "14087",
+            "LastEvaluated": "2015-11-13",
+            "GeneSymbol": "MYH7",
+            "cgx_two_star": "True",
         },
         {  # no VCV record -> unresolved
-            "VariationID": "42", "LastEvaluated": "2020-01-01",
-            "GeneSymbol": "LMNA", "cgx_two_star": "False",
+            "VariationID": "42",
+            "LastEvaluated": "2020-01-01",
+            "GeneSymbol": "LMNA",
+            "cgx_two_star": "False",
         },
     ]
     dates = {
@@ -160,10 +171,14 @@ def test_v2_label_unchanged_record_churn_stays_train():
     The v1 record-touch rule exiled it to test; the v2 label-date rule
     keeps it in train because the LABEL provably predates the cutoff.
     """
-    rows = [{
-        "VariationID": "14087", "LastEvaluated": "Dec 15, 2016",
-        "GeneSymbol": "MYH7", "cgx_two_star": "False",
-    }]
+    rows = [
+        {
+            "VariationID": "14087",
+            "LastEvaluated": "Dec 15, 2016",
+            "GeneSymbol": "MYH7",
+            "cgx_two_star": "False",
+        }
+    ]
     dates = {"14087": {"date_created": "2016-05-29", "date_last_updated": "2026-08-04"}}
     res = build_split_v2(rows, dates)
     assert res.buckets == {"train": 1}
@@ -173,10 +188,18 @@ def test_v2_label_unchanged_record_churn_stays_train():
 def test_v2_multi_rcv_max_label_date_governs():
     """One old RCV + one 2025 RCV -> variant label evidence is 2025 -> test."""
     rows = [
-        {"VariationID": "7", "LastEvaluated": "Nov 13, 2015",
-         "GeneSymbol": "LMNA", "cgx_two_star": "False"},
-        {"VariationID": "7", "LastEvaluated": "Mar 3, 2025",
-         "GeneSymbol": "LMNA", "cgx_two_star": "False"},
+        {
+            "VariationID": "7",
+            "LastEvaluated": "Nov 13, 2015",
+            "GeneSymbol": "LMNA",
+            "cgx_two_star": "False",
+        },
+        {
+            "VariationID": "7",
+            "LastEvaluated": "Mar 3, 2025",
+            "GeneSymbol": "LMNA",
+            "cgx_two_star": "False",
+        },
     ]
     res = build_split_v2(rows, {})
     assert res.buckets == {"test_reclassified": 1}  # created pre-cutoff assumed absent
@@ -185,10 +208,18 @@ def test_v2_multi_rcv_max_label_date_governs():
 def test_v2_test_stratification_new_vs_reclassified():
     """Same post-cutoff label date: created-after-cutoff -> test_new."""
     rows = [
-        {"VariationID": "11", "LastEvaluated": "Feb 2, 2025",
-         "GeneSymbol": "TTN", "cgx_two_star": "False"},
-        {"VariationID": "12", "LastEvaluated": "Feb 2, 2025",
-         "GeneSymbol": "MYBPC3", "cgx_two_star": "True"},
+        {
+            "VariationID": "11",
+            "LastEvaluated": "Feb 2, 2025",
+            "GeneSymbol": "TTN",
+            "cgx_two_star": "False",
+        },
+        {
+            "VariationID": "12",
+            "LastEvaluated": "Feb 2, 2025",
+            "GeneSymbol": "MYBPC3",
+            "cgx_two_star": "True",
+        },
     ]
     dates = {
         "11": {"date_created": "2024-06-01", "date_last_updated": "2025-02-02"},
@@ -207,10 +238,18 @@ def test_v2_unresolved_when_no_parseable_dates():
 
 def test_v2_counts_variants_not_rows():
     rows = [
-        {"VariationID": "9", "LastEvaluated": "Dec 31, 2023",
-         "GeneSymbol": "GLA", "cgx_two_star": "False"},
-        {"VariationID": "9", "LastEvaluated": "Dec 31, 2023",
-         "GeneSymbol": "GLA", "cgx_two_star": "False"},
+        {
+            "VariationID": "9",
+            "LastEvaluated": "Dec 31, 2023",
+            "GeneSymbol": "GLA",
+            "cgx_two_star": "False",
+        },
+        {
+            "VariationID": "9",
+            "LastEvaluated": "Dec 31, 2023",
+            "GeneSymbol": "GLA",
+            "cgx_two_star": "False",
+        },
     ]
     res = build_split_v2(rows, {})
     assert res.n_variants == 1

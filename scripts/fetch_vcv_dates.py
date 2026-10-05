@@ -54,8 +54,14 @@ PANEL_TSV = Path("data/clinvar/clinvar_panel_variants.tsv")
 SPLIT_JSON = Path("eval/reports/time_split_refined.json")
 
 FIELDS = [
-    "variation_id", "accession", "version", "record_type", "n_submissions",
-    "date_created", "date_last_updated", "most_recent_submission",
+    "variation_id",
+    "accession",
+    "version",
+    "record_type",
+    "n_submissions",
+    "date_created",
+    "date_last_updated",
+    "most_recent_submission",
 ]
 
 
@@ -111,13 +117,12 @@ def cmd_parse() -> int:
         w = csv.DictWriter(sink, fieldnames=FIELDS, delimiter="\t")
         w.writeheader()
         # grep -F: byte-exact prefix filter, no regex cost on the hot path
-        gzcat = subprocess.Popen(
-            ["gzip", "-dc", str(gz)], stdout=subprocess.PIPE
-        )
+        gzcat = subprocess.Popen(["gzip", "-dc", str(gz)], stdout=subprocess.PIPE)
         assert gzcat.stdout is not None
         prefilter = subprocess.Popen(
             ["grep", "-F", "<VariationArchive "],
-            stdin=gzcat.stdout, stdout=subprocess.PIPE,
+            stdin=gzcat.stdout,
+            stdout=subprocess.PIPE,
         )
         assert prefilter.stdout is not None
         gzcat.stdout.close()
@@ -207,8 +212,9 @@ def main() -> int:
     sub.add_parser("download", help="resumable fetch + official md5 verify")
     sub.add_parser("parse", help="stream-extract panel VCV dates -> TSV")
     sp = sub.add_parser("split", help="refined split + migration report")
-    sp.add_argument("--cutoff", default=DEFAULT_CUTOFF.isoformat(),
-                    help="ISO date, default 2023-12-31")
+    sp.add_argument(
+        "--cutoff", default=DEFAULT_CUTOFF.isoformat(), help="ISO date, default 2023-12-31"
+    )
     sub.add_parser("clean", help="delete the 5.8GB gz after parse")
     args = ap.parse_args()
     if args.cmd == "download":

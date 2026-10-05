@@ -45,8 +45,7 @@ ACCESSIONS = Path("data/gene_panel/accession_audit.json")
 SEC_PER_POS_T4 = 0.3  # measured order of magnitude, esm2_t36_3B fp16
 
 
-def variant_bucket(rows: list[dict[str, str]], created: str | None,
-                   cutoff: date) -> str:
+def variant_bucket(rows: list[dict[str, str]], created: str | None, cutoff: date) -> str:
     """v2 rule, inline (max LastEvaluated over the variant's RCV rows)."""
     label_dates = [d for d in (parse_clinvar_date(r.get("LastEvaluated", "")) for r in rows) if d]
     if not label_dates:
@@ -123,9 +122,7 @@ def main() -> int:
         elif not (1 <= pos_mane <= len(mane_seq)):
             reason = "position outside MANE protein"
         elif mane_seq[pos_mane - 1] != aa1(wt3):
-            reason = (
-                f"MANE ref-aa mismatch: {mane_seq[pos_mane - 1]} != {aa1(wt3)}"
-            )
+            reason = f"MANE ref-aa mismatch: {mane_seq[pos_mane - 1]} != {aa1(wt3)}"
         else:
             rep = map_position(up_seq, mane_seq, pos_mane)
             mapper = "global"
@@ -147,17 +144,19 @@ def main() -> int:
             continue
 
         pos_up = rep.mapped_position  # type: ignore[union-attr]
-        kept.setdefault(gene, []).append({
-            "variation_id": vid,
-            "vcv": (vdates or {}).get("accession", f"VCV{int(vid):010d}"),
-            "bucket": bucket,
-            "label": label,
-            "pos_uniprot": pos_up,
-            "wt": aa1(wt3),
-            "mt": aa1(mt3),
-            "pos_mane": pos_mane,
-            "two_star": row.get("cgx_two_star") == "True",
-        })
+        kept.setdefault(gene, []).append(
+            {
+                "variation_id": vid,
+                "vcv": (vdates or {}).get("accession", f"VCV{int(vid):010d}"),
+                "bucket": bucket,
+                "label": label,
+                "pos_uniprot": pos_up,
+                "wt": aa1(wt3),
+                "mt": aa1(mt3),
+                "pos_mane": pos_mane,
+                "two_star": row.get("cgx_two_star") == "True",
+            }
+        )
         bucket_counts[bucket] += 1
         label_counts[label] += 1
         if row.get("cgx_two_star") == "True":

@@ -35,7 +35,9 @@ def test_progress_roundtrip(tmp_path):
     p.add(2, 5)
     p.flush()
     q = Progress.load(
-        sidecar, total=100, n_regions=3,
+        sidecar,
+        total=100,
+        n_regions=3,
         identity={"etag": "abc", "last_modified": None},
     )
     assert q.done == [10, 0, 5]

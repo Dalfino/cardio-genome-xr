@@ -110,8 +110,10 @@ def fetch_resumable(
                 prev = json.loads(sidecar.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 prev = None
-            if prev and (server_etag or server_lm) and (
-                prev.get("etag") != server_etag or prev.get("last_modified") != server_lm
+            if (
+                prev
+                and (server_etag or server_lm)
+                and (prev.get("etag") != server_etag or prev.get("last_modified") != server_lm)
             ):
                 print("  upstream snapshot rotated since the partial download; restarting clean")
                 dest.unlink(missing_ok=True)
@@ -186,9 +188,7 @@ CLINVAR_URL = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_su
 # Pinned VCV monthly XML release — source for data/clinvar/vcv_dates.tsv
 # (time-split refinement). Not a manifest entry: it is a SOURCE, deleted
 # after parse to save disk; its official md5 pins reproducibility.
-VCV_XML_URL = (
-    "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-09.xml.gz"
-)
+VCV_XML_URL = "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-09.xml.gz"
 VCV_XML_MD5 = "5da42f3becdd8e9a90cd46b1727c08b8"  # official NCBI .md5
 VCV_XML_REL = "data/clinvar/ClinVarVCVRelease_2026-09.xml.gz"
 
@@ -255,8 +255,10 @@ def restore(only: str | None, dry: bool, verify: bool) -> int:
                 ok.append(rel)
             else:
                 mismatched.append(rel)
-                print(f"  MISMATCH {rel} (expected {sha[:12]}, got "
-                      f"{hashlib.sha256(local.read_bytes()).hexdigest()[:12]})")
+                print(
+                    f"  MISMATCH {rel} (expected {sha[:12]}, got "
+                    f"{hashlib.sha256(local.read_bytes()).hexdigest()[:12]})"
+                )
         else:
             todo.append(rel)
 
@@ -293,11 +295,20 @@ def restore(only: str | None, dry: bool, verify: bool) -> int:
 
             proc = subprocess.run(
                 [
-                    sys.executable, str(REPO_ROOT / "scripts/parallel_fetch.py"),
-                    VCV_XML_URL, VCV_XML_REL, "--md5", VCV_XML_MD5,
-                    "--streams", "6", "--gzip-check", "--deadline", "500",
+                    sys.executable,
+                    str(REPO_ROOT / "scripts/parallel_fetch.py"),
+                    VCV_XML_URL,
+                    VCV_XML_REL,
+                    "--md5",
+                    VCV_XML_MD5,
+                    "--streams",
+                    "6",
+                    "--gzip-check",
+                    "--deadline",
+                    "500",
                 ],
-                cwd=REPO_ROOT, timeout=600,
+                cwd=REPO_ROOT,
+                timeout=600,
             )
             # 600s is one chained-call budget; rc 75 = resume-signal, caller
             # re-runs `make restore-data` until complete (resume is safe).
@@ -366,8 +377,10 @@ def restore(only: str | None, dry: bool, verify: bool) -> int:
             else:
                 got = hashlib.sha256(local.read_bytes()).hexdigest()
                 mismatched.append(rel)
-                print(f"  DIVERGED {rel}: got {got[:12]} vs pinned {sha[:12]} "
-                      "(upstream snapshot advanced? re-pin via `make manifest`)")
+                print(
+                    f"  DIVERGED {rel}: got {got[:12]} vs pinned {sha[:12]} "
+                    "(upstream snapshot advanced? re-pin via `make manifest`)"
+                )
 
     fetched = [f for f in fetched if f not in mismatched]
     print(

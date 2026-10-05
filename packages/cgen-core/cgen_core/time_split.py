@@ -94,9 +94,20 @@ def refined_bucket(vcv_dates: dict[str, str] | None, cutoff: date = DEFAULT_CUTO
 
 
 _MONTHS = {
-    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
-    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
 }
+
 
 def parse_clinvar_date(value: str) -> date | None:
     """ISO '2023-12-31' or ClinVar 'Dec 17, 2025' / 'Jul 01, 2025' -> date."""
@@ -225,9 +236,7 @@ def build_split_v2(
         label_dates = [
             d for d in (parse_clinvar_date(r.get("LastEvaluated", "")) for r in rows) if d
         ]
-        any_two_star = any(
-            str(r.get("cgx_two_star", "")).lower() in ("true", "1") for r in rows
-        )
+        any_two_star = any(str(r.get("cgx_two_star", "")).lower() in ("true", "1") for r in rows)
         res.n_variants += 1
         all_coarse_train = bool(label_dates) and all(d <= cutoff for d in label_dates)
         if not label_dates:
@@ -244,8 +253,10 @@ def build_split_v2(
         res.buckets[bucket] = res.buckets.get(bucket, 0) + 1
         if any_two_star:
             res.two_star[bucket] = res.two_star.get(bucket, 0) + 1
-        agree = "agree_train" if (all_coarse_train and bucket == "train") else (
-            "diverge" if all_coarse_train else "coarse_mixed_or_test"
+        agree = (
+            "agree_train"
+            if (all_coarse_train and bucket == "train")
+            else ("diverge" if all_coarse_train else "coarse_mixed_or_test")
         )
         res.coarse_agreement[agree] = res.coarse_agreement.get(agree, 0) + 1
     return res

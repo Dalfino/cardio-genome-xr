@@ -73,10 +73,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # full history: leaks in old commits count too
-      - name: gitleaks (secrets in git history)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # NOTE (2026-10-05): gitleaks-action@v2 derives a push-range from
+      # github.event.before, which NEVER exists in our history because the
+      # remote is maintained via `git subtree split` (rewritten SHAs every
+      # push). Scanning the full checked-out history directly is both
+      # stronger and immune to that.
+      - name: gitleaks (secrets in full git history)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz \
+            | tar xz -C /usr/local/bin gitleaks
+          gitleaks git . --no-merges --redact --exit-code 1 -v
 
   dependency-scan:
     runs-on: ubuntu-latest

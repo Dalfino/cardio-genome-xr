@@ -185,9 +185,7 @@ class TestMath:
         assert mod.ece(probs, labels) == 0.0
 
     def test_threshold_train_spec(self):
-        t = mod.train_threshold_for_spec(
-            [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], [0, 0, 0, 0, 1, 1], 0.75
-        )
+        t = mod.train_threshold_for_spec([0.1, 0.2, 0.3, 0.4, 0.5, 0.6], [0, 0, 0, 0, 1, 1], 0.75)
         # threshold at or above the 3rd of 4 negatives -> spec >= 0.75
         assert mod.specificity_at([0.1, 0.2, 0.3, 0.4, 0.5, 0.6], [0, 0, 0, 0, 1, 1], t) >= 0.75
 
