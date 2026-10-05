@@ -340,16 +340,23 @@ def main() -> int:
         buckets[r["bucket"]] = buckets.get(r["bucket"], 0) + 1
 
     # ---- arms -------------------------------------------------------------
+    # LEAKAGE RULE (locked plan): both arms are fit on TRAIN rows ONLY.
+    # (v1 of this script fit on all rows — caught by the sensitivity arm
+    # disagreeing with the primary; never fit on test.)
     seq = prep(joined, SEQ_FEATURES)
     struct = prep(joined, STRUCT_FEATURES)
 
-    seq_rows = [x for x, _, _ in seq]
-    seq_ys = [y for _, y, _ in seq]
-    w_seq, b_seq = fit_logistic(seq_rows, seq_ys, SEQ_FEATURES)
+    seq_train = [(x, y) for x, y, r in seq if r["bucket"] == "train"]
+    w_seq, b_seq = fit_logistic(
+        [x for x, _ in seq_train], [y for _, y in seq_train], SEQ_FEATURES
+    )
 
-    st_rows = [x for x, _, _ in struct]
-    st_ys = [y for _, y, _ in struct]
-    w_st, b_st = fit_logistic(st_rows, st_ys, STRUCT_FEATURES)
+    st_train = [(x, y) for x, y, r in struct if r["bucket"] == "train"]
+    w_st, b_st = fit_logistic(
+        [x for x, _ in st_train], [y for _, y in st_train], STRUCT_FEATURES
+    )
+    # Hessian SEs also from the train-only fit
+    st_rows = [x for x, _ in st_train]
 
     # isotonic on TRAIN predictions only (per arm)
     def train_iso(rows_prep, w, b):
@@ -401,18 +408,22 @@ def main() -> int:
 
     # ---- odds ratios (structure arm) --------------------------------------
     se_st = hessian_se(st_rows, w_st, b_st)
+
+    def _safe_exp(v: float) -> float:
+        return math.exp(v) if v < 700 else 1e300
+
     ors = {}
     for i, f in enumerate(STRUCT_FEATURES):
+        w_lo = w_st[i] - 1.96 * se_st[i]
+        w_hi = w_st[i] + 1.96 * se_st[i]
         ors[f] = {
             "weight": round(w_st[i], 4),
-            "odds_ratio": round(math.exp(w_st[i]), 4),
+            "odds_ratio": round(_safe_exp(w_st[i]), 4),
             "se": round(se_st[i], 4),
-            "ci95": [
-                round(math.exp(w_st[i] - 1.96 * se_st[i]), 4),
-                round(math.exp(w_st[i] + 1.96 * se_st[i]), 4),
-            ],
-            "ci_excludes_1": math.exp(w_st[i] - 1.96 * se_st[i]) > 1
-            or math.exp(w_st[i] + 1.96 * se_st[i]) < 1,
+            "weight_ci95": [round(w_lo, 4), round(w_hi, 4)],
+            "or_ci95": [round(_safe_exp(w_lo), 4), round(_safe_exp(w_hi), 4)],
+            # CI excludes 1 <=> weight CI excludes 0 (no overflow)
+            "ci_excludes_1": w_lo > 0 or w_hi < 0,
         }
 
     # ---- kill criteria ----------------------------------------------------
@@ -507,9 +518,13 @@ def main() -> int:
                 )
             )
         dep = [t for t in dep if all(v is not None for v in t[0][:3])]
-        w_d, b_d = fit_logistic([x for x, _, _ in dep], [y for _, y, _ in dep], DEPLOYED_FEATURES)
+        # train-only fit (same leakage rule as the arms)
+        dep_train = [(x, y) for x, y, r in dep if r["bucket"] == "train"]
+        w_d, b_d = fit_logistic(
+            [x for x, _ in dep_train], [y for _, y in dep_train], DEPLOYED_FEATURES
+        )
         iso_d = None
-        tr = [(x, y) for x, y, r in dep if r["bucket"] == "train"]
+        tr = dep_train
         if tr:
             iso_d = isotonic_fit([predict(w_d, b_d, x) for x, _ in tr], [y for _, y in tr])
         doc = {

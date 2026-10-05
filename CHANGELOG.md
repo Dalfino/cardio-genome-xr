@@ -4,6 +4,41 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
+## [0.5.0-a3bench] — 2026-10-05
+
+### A3 milestone (the pre-registered benchmark ran; the discipline held)
+
+- **Whole-cohort ESM-2 3B pass on Kaggle T4**: 7,934/7,934 variants scored,
+  0 wt-mismatches, 0 errors, 0.642 T4-h (4% of budget). New pre-registered
+  **centered-1022-or-full window protocol** (fixes silent RoPE extrapolation
+  on 23 genes >1022 aa from the golden pass); HF revision pinned per record
+  (476b6399).
+- **A3 benchmark (scripts/a3_benchmark.py, plan locked pre-unblinding)**:
+  sequence-only ESM LLR AUROC **0.8868** / AUPRC 0.9257 / ECE 0.040 on the
+  pooled time-split test; structure-aware ΔAUROC **+0.0173**
+  (bootstrap 95% CI [+0.0011, +0.0345]) — CI excludes zero but BELOW the
+  pre-registered 0.02 margin -> **verdict PIVOT_CANDIDATE** (paper pivots to
+  the open annotation + fairness benchmark flagship, per the locked rule).
+  A train+test leakage bug in the first run was self-caught (sensitivity arm
+  disagreed with the primary) before any number was reported; the leaked
+  numbers are documented as a cautionary example in PAPER_A.md.
+- **Calibration deployed**: data/calibration/weights.json (aggregator v1
+  schema, train-only fit, complete-case) — the service now serves honest
+  calibrated probabilities (ECE 0.125 documented); tests updated (hermetic
+  unfitted case + fitted case + missing-feature case).
+- **FHIR R4 end-to-end**: deterministic collection bundles per variant
+  (Patient + Observation with ACMG/ESM/gnomAD/calibration components +
+  DiagnosticReport LOINC 81247-9 + DocumentReference + Device + Provenance);
+  report-builder, orchestrator and `make demo` all wired; 50 bundles in
+  eval/reports/demo_fhir/. Honest text-only variant coding (terminology
+  review queue documented), research-use markers on every resource.
+- **CI hardened**: gitleaks full-history scan (subtree-split-safe), ruff
+  format stragglers fixed.
+- Data: cohort structure features (train-only LOU corpora; coverage 5,018
+  structure / 3,398 hotspot of 7,934 — TTN/RYR2/FBN1 AFDB cutoff honestly
+  excluded).
+- 263 tests green (was 226), ruff clean, make demo byte-deterministic.
+
 ## [0.4.0-timesplit] — 2026-10-05 — Refined time-split LOCKED + restore hardening
 
 ### Added

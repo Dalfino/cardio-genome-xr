@@ -255,3 +255,60 @@ in the research arm only for v1 (extending the deployed feature order is
 documented future work). The weights file carries fit provenance (split
 hash, n, ECE, date); the service serves calibrated_p only from these
 fitted weights, never fabricated.
+
+## A3 RESULTS (unblinded 2026-10-05, post-locked-analysis)
+
+Executed exactly per the locked plan above. One implementation bug was
+caught BEFORE accepting any number: the first run of scripts/a3_benchmark.py
+fit the primary arms on train+test (the pre-registered sensitivity arm fit
+train-only and disagreed with the primary — the discrepancy exposed the
+leakage; the leaked numbers, AUROC 0.958 / ΔAUROC +0.088, are recorded here
+as the cautionary example and were NEVER reported as results). All numbers
+below are from the train-only-fit, bug-fixed script (deterministic, seeds
+pinned, report at eval/exports/a3_benchmark.json).
+
+**Cohort**: 7,934/7,934 variants scored by the windowed ESM-2 3B pass
+(0.642 T4-h; 0 wt-mismatches; 0 errors; HF revision 476b6399). Buckets
+train 3,252 / test_reclassified 3,040 / test_new 1,642.
+
+**Primary comparison (complete-case pooled test, n=2,026)**:
+- sequence-only [esm_llr]: AUROC 0.8708
+- structure-aware [esm_llr, hotspot_z, plddt, relative_sasa]: AUROC 0.8880
+- **ΔAUROC = +0.0173, bootstrap 95% CI [+0.0011, +0.0345]** (1,000 paired
+  resamples, seed 20260101) — the CI excludes zero, but the increment is
+  BELOW the pre-registered 0.02 margin of practical significance.
+
+**Kill-criteria arithmetic (locked)**: ΔAUROC >= 0.02: FALSE. CI excludes 0:
+TRUE. hotspot_z weight CI excludes 0: TRUE. **Verdict: PIVOT_CANDIDATE.**
+
+**Per-arm performance (pooled test)**:
+- sequence-only (n=4,682): AUROC 0.8868, AUPRC 0.9257, isotonic-calibrated
+  ECE 0.040 — ESM-2 3B masked-marginal LLR alone is a strong, unsupervised,
+  fully-reproducible discriminator on ICC missense.
+- structure-aware (n=2,026 complete-case): AUROC 0.8880, ECE 0.125 (the
+  4-feature model calibrates worse than the 1-feature one — documented).
+
+**Odds ratios (train-only fit)**: esm_llr OR 0.069 [0.015, 0.316];
+hotspot_z OR 4.1e3 [33, 5.1e5] (large weights = incomplete GD convergence,
+direction and significance robust); plddt OR 1.44 [1.18, 1.75] — variants in
+well-ordered cores enrich pathogenic; relative_sasa OR 0.015 [0.0, 13.6]
+NOT significant.
+
+**Sensitivities**: two-star-only (n=131) Δ +0.0225 (above margin, small n);
+no-TTN and AFDB-covered-genes Δ +0.0173; v1 record-touch rule NOT RUN
+(requires a v1-bucket cohort export; queued).
+
+**DECISION (per the pre-registered pivot)**: the structure-increment claim
+is not confirmed at the declared margin. The paper pivots to the
+pre-registered option (a): an open, fully-reproducible cardiac variant
+annotation + fairness benchmark paper — CardioVarBench (time-split,
+two-star tiering, ancestry-stratified), the transparent ACMG evidence
+engine, calibrated probabilities (ECE reported), with the structure-aware
+increment reported honestly as positive-but-sub-marginal (a finding, not a
+headline). Negative-result discipline: beats_sota: false in the result
+files; the leaked-run cautionary note stays in the methods appendix.
+
+**Deployed weights**: data/calibration/weights.json (aggregator v1 schema,
+train-only fit, complete-case) — the service now serves honest calibrated
+probabilities with ECE 0.125 documented in the weights meta; an
+esm-only v2 feature order is queued to improve ECE/coverage.
