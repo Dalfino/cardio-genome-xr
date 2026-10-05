@@ -1,0 +1,1 @@
+{"key": "null|offline|MYH7|NM_000257.4:c.1208G>A", "value": {"ac": null, "af_pop": {}, "af_total": null, "an": null, "coverage_mean": null, "note": "offline mode (CGX_OFFLINE=1) or no source configured; absence of data is NOT evidence of absence (PM2 not assertable)", "source": "null", "version": "offline"}}
