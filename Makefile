@@ -49,7 +49,7 @@ download-clinvar: ## Download + filter ClinVar variant_summary to panel genes
 	$(PYTHON) scripts/download_clinvar.py --out data/clinvar
 
 download-afdb: ## Fetch AlphaFold DB predictions for panel proteins
-	$(PYTHON) scripts/download_afdb.py --af-dir data/afdb --min-plddt 50
+	$(PYTHON) scripts/download_afdb.py --af-dir data/afdb --min-plddt 50 --with-files
 
 restore-data: ## Restore gitignored-but-manifested data (afdb/clinvar; hash-verified)
 	$(PYTHON) scripts/restore_manifest_data.py

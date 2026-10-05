@@ -69,9 +69,7 @@ def main() -> int:
     )
     acc_by_gene = {}
     genes_meta = enrichment.get("genes", {})
-    gene_items = (
-        genes_meta.items() if isinstance(genes_meta, dict) else genes_meta
-    )
+    gene_items = genes_meta.items() if isinstance(genes_meta, dict) else genes_meta
     for gene, meta in gene_items:
         acc = (meta or {}).get("uniprot")
         if acc and gene:
