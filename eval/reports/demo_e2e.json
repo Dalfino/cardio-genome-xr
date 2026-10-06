@@ -44,14 +44,14 @@
         "plddt": 85.5,
         "relative_sasa": 0.5074,
         "hotspot": {
-          "score": 4.6564,
-          "pathogenic_density": 9.7323,
+          "score": 4.6786,
+          "pathogenic_density": 9.9516,
           "benign_density": 0.0429,
           "pathogenic_within_12a": 10,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -98,7 +98,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -231,7 +231,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 234,
+            "pathogenic": 235,
             "benign": 13,
             "leave_one_out": true
           }
@@ -670,7 +670,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 305,
+            "pathogenic": 306,
             "benign": 5,
             "leave_one_out": true
           }
@@ -719,11 +719,11 @@
     },
     {
       "id": "SEED-009",
-      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "hgvs": "NM_001005242.3:c.2014-2A>G",
       "gene": "PKP2",
       "condition": "ARVC",
       "parsed": true,
-      "change": "2146-2A>G",
+      "change": "2014-2A>G",
       "splice": {
         "splice_class": "canonical_acceptor",
         "rule_evidence": "canonical_splice_disrupted"
@@ -1970,7 +1970,7 @@
           "benign_within_12a": 1,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 1258,
+            "pathogenic": 1261,
             "benign": 63,
             "leave_one_out": true
           }
@@ -2144,8 +2144,8 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 66,
-            "benign": 21,
+            "pathogenic": 68,
+            "benign": 19,
             "leave_one_out": true
           }
         }
@@ -2234,8 +2234,8 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 66,
-            "benign": 21,
+            "pathogenic": 68,
+            "benign": 19,
             "leave_one_out": true
           }
         }
@@ -2317,15 +2317,15 @@
         "plddt": 69.06,
         "relative_sasa": 0.237,
         "hotspot": {
-          "score": 4.0233,
-          "pathogenic_density": 2.8379,
+          "score": 4.0235,
+          "pathogenic_density": 2.838,
           "benign_density": 0.0017,
           "pathogenic_within_12a": 2,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 66,
-            "benign": 21,
+            "pathogenic": 68,
+            "benign": 19,
             "leave_one_out": true
           }
         }
@@ -2407,14 +2407,14 @@
         "plddt": 85.5,
         "relative_sasa": 0.5074,
         "hotspot": {
-          "score": 4.6564,
-          "pathogenic_density": 9.7323,
+          "score": 4.6786,
+          "pathogenic_density": 9.9516,
           "benign_density": 0.0429,
           "pathogenic_within_12a": 10,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2461,7 +2461,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -2504,7 +2504,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2587,7 +2587,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2677,7 +2677,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2767,7 +2767,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2850,14 +2850,14 @@
         "plddt": 77.94,
         "relative_sasa": 0.5012,
         "hotspot": {
-          "score": 4.158,
-          "pathogenic_density": 7.0419,
+          "score": 4.2762,
+          "pathogenic_density": 7.9311,
           "benign_density": 0.0609,
-          "pathogenic_within_12a": 7,
+          "pathogenic_within_12a": 8,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2904,7 +2904,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.16 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.28 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -2947,7 +2947,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3030,14 +3030,14 @@
         "plddt": 85.5,
         "relative_sasa": 0.5074,
         "hotspot": {
-          "score": 4.6564,
-          "pathogenic_density": 9.7323,
+          "score": 4.6786,
+          "pathogenic_density": 9.9516,
           "benign_density": 0.0429,
           "pathogenic_within_12a": 10,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3084,7 +3084,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -3127,7 +3127,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3217,7 +3217,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3307,7 +3307,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3390,14 +3390,14 @@
         "plddt": 86.19,
         "relative_sasa": 0.0918,
         "hotspot": {
-          "score": 5.4449,
-          "pathogenic_density": 11.9553,
+          "score": 5.4454,
+          "pathogenic_density": 11.9613,
           "benign_density": 0.0018,
           "pathogenic_within_12a": 15,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3444,7 +3444,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.44 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.45 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -3487,7 +3487,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3570,7 +3570,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3654,13 +3654,13 @@
         "relative_sasa": 0.5563,
         "hotspot": {
           "score": 5.5212,
-          "pathogenic_density": 12.9112,
+          "pathogenic_density": 12.9114,
           "benign_density": 0.0019,
           "pathogenic_within_12a": 11,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3736,14 +3736,14 @@
         "plddt": 74.75,
         "relative_sasa": 0.4639,
         "hotspot": {
-          "score": 4.7755,
-          "pathogenic_density": 7.134,
+          "score": 4.8845,
+          "pathogenic_density": 7.9609,
           "benign_density": 0.0106,
-          "pathogenic_within_12a": 8,
+          "pathogenic_within_12a": 9,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3790,7 +3790,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.78 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.88 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -3833,7 +3833,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3916,7 +3916,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }

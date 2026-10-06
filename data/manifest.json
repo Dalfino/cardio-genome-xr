@@ -1,5 +1,5 @@
 {
-  "file_count": 120,
+  "file_count": 118,
   "files": {
     "data/afdb/ACTA2_P62736.pdb": {
       "bytes": 244781,
@@ -317,29 +317,21 @@
       "bytes": 712799,
       "sha256": "fe6e28e2a6c14a897a41496e84c655526b5a0148ce4e923a80f562153c5cce9a"
     },
-    "data/afdb/afdb_index.json": {
-      "bytes": 33789,
-      "sha256": "5a26a179aaca6fe4dfd47a2328dfaa1817e1325c04062a2d20b2650bd5c32da3"
-    },
     "data/calibration/weights.json": {
-      "bytes": 34866,
-      "sha256": "5b438e8d0a3d65b1d162d79f9e4365900f2a3a8a05511a735708a49bc9bf7f00"
+      "bytes": 104099,
+      "sha256": "91865325cffcb23a1d710c88190dbb67b78025e4885a99cd31b3c0a6d722c415"
     },
     "data/clinvar/clinvar_panel_meta.json": {
       "bytes": 1482,
-      "sha256": "abe7ef0051badc517f7dd13d626c3ff51a7350d22f229c46a3bc1390b58f50ba"
+      "sha256": "481df1c5f7771645dc85c68b182655985b189d2a5ea3616c04f073657abbf360"
     },
     "data/clinvar/clinvar_panel_variants.tsv": {
-      "bytes": 106970877,
-      "sha256": "887ec2a20a7557bc565e630f7b46af6d694a3456c7841f1ac1d7b2655792354d"
+      "bytes": 107690878,
+      "sha256": "a4f9fd6c5f115039317c6944e2ff19db56657e4916650897acfabc3fa674182e"
     },
     "data/clinvar/variant_summary.txt.gz": {
-      "bytes": 450727547,
-      "sha256": "a6a58df4d9049c9187a79a8fb4e70f1f3b5550e1708c6c74b7be0b268f5032da"
-    },
-    "data/clinvar/vcv_dates.tsv": {
-      "bytes": 13182837,
-      "sha256": "7f007dbf389c2b197beab188b17120249274146ea72c318910ce072409680439"
+      "bytes": 455128718,
+      "sha256": "97a20416f4d49c197a16546c8cae978794a5672306aa7130cbbd143063d80d5b"
     },
     "data/gene_panel/accession_audit.json": {
       "bytes": 36986,
@@ -482,5 +474,5 @@
       "sha256": "6f3bc60865561f871abb7ee93ac0a10ff8c624db3b67445c1aa10efe3a3a2a7f"
     }
   },
-  "generated": "2026-10-05T06:28:43+0000"
+  "generated": "2026-10-06T02:28:44+0000"
 }

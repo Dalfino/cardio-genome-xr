@@ -1,6 +1,6 @@
 {
   "suite": "golden_features",
-  "ts": "2026-10-01T04:32:11+0000",
+  "ts": "2026-10-06T02:31:06+0000",
   "n_variants": 50,
   "coverage": {
     "parsed": 50,
@@ -17,19 +17,85 @@
     "coordinate_rescues": 1
   },
   "structures_available": [
+    "ACTA2",
+    "ACTC1",
+    "ACTN2",
+    "AKAP9",
+    "ALPK3",
+    "ANK2",
+    "ANKRD1",
+    "BAG3",
+    "CACNA1C",
+    "CALM1",
+    "CALM2",
+    "CALM3",
+    "CASQ2",
+    "CAV3",
+    "CDH2",
+    "COL3A1",
+    "CRYAB",
+    "CSRP3",
+    "DES",
+    "DSC2",
+    "DSG2",
+    "DSP",
+    "ELN",
+    "FHOD3",
+    "FLNC",
     "GLA",
+    "GPD1L",
+    "HCN4",
+    "JPH2",
+    "JUP",
+    "KCND3",
+    "KCNE1",
+    "KCNE2",
     "KCNH2",
+    "KCNJ2",
+    "KCNJ5",
     "KCNQ1",
+    "LAMP2",
+    "LDB3",
     "LMNA",
+    "LOX",
+    "MAT2A",
     "MYBPC3",
+    "MYH11",
+    "MYH6",
     "MYH7",
+    "MYL2",
+    "MYL3",
+    "MYLK",
+    "MYPN",
     "PKP2",
+    "PLN",
+    "PRKAG2",
+    "PRKG1",
     "PTPN11",
     "RAF1",
+    "RANGRF",
+    "RBM20",
+    "SCN1B",
+    "SCN2B",
+    "SCN3B",
     "SCN5A",
+    "SKI",
+    "SMAD3",
+    "SNTA1",
+    "TAZ",
+    "TCAP",
+    "TGFB2",
+    "TGFB3",
+    "TGFBR1",
+    "TGFBR2",
+    "TMEM43",
+    "TNNC1",
     "TNNI3",
     "TNNT2",
-    "TTR"
+    "TPM1",
+    "TRDN",
+    "TTR",
+    "VCL"
   ],
   "fragment_genes": [
     "FBN1"
@@ -144,14 +210,14 @@
         "plddt": 85.5,
         "relative_sasa": 0.5074,
         "hotspot": {
-          "score": 4.6564,
-          "pathogenic_density": 9.7323,
+          "score": 4.6786,
+          "pathogenic_density": 9.9516,
           "benign_density": 0.0429,
           "pathogenic_within_12a": 10,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -289,7 +355,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 234,
+            "pathogenic": 235,
             "benign": 13,
             "leave_one_out": true
           }
@@ -637,7 +703,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 305,
+            "pathogenic": 306,
             "benign": 5,
             "leave_one_out": true
           }
@@ -671,12 +737,12 @@
     },
     {
       "id": "SEED-009",
-      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "hgvs": "NM_001005242.3:c.2014-2A>G",
       "gene": "PKP2",
       "condition": "ARVC",
       "confidence": "seed:low",
       "parsed": true,
-      "change": "2146-2A>G",
+      "change": "2014-2A>G",
       "splice": {
         "splice_class": "canonical_acceptor",
         "rule_evidence": "canonical_splice_disrupted"
@@ -1622,7 +1688,7 @@
           "benign_within_12a": 1,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 1258,
+            "pathogenic": 1261,
             "benign": 63,
             "leave_one_out": true
           }
@@ -1765,8 +1831,8 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 66,
-            "benign": 21,
+            "pathogenic": 68,
+            "benign": 19,
             "leave_one_out": true
           }
         }
@@ -1827,8 +1893,8 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 66,
-            "benign": 21,
+            "pathogenic": 68,
+            "benign": 19,
             "leave_one_out": true
           }
         }
@@ -1882,15 +1948,15 @@
         "plddt": 69.06,
         "relative_sasa": 0.237,
         "hotspot": {
-          "score": 4.0233,
-          "pathogenic_density": 2.8379,
+          "score": 4.0235,
+          "pathogenic_density": 2.838,
           "benign_density": 0.0017,
           "pathogenic_within_12a": 2,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 66,
-            "benign": 21,
+            "pathogenic": 68,
+            "benign": 19,
             "leave_one_out": true
           }
         }
@@ -1944,14 +2010,14 @@
         "plddt": 85.5,
         "relative_sasa": 0.5074,
         "hotspot": {
-          "score": 4.6564,
-          "pathogenic_density": 9.7323,
+          "score": 4.6786,
+          "pathogenic_density": 9.9516,
           "benign_density": 0.0429,
           "pathogenic_within_12a": 10,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2020,7 +2086,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2089,7 +2155,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2158,7 +2224,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2227,7 +2293,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2289,14 +2355,14 @@
         "plddt": 77.94,
         "relative_sasa": 0.5012,
         "hotspot": {
-          "score": 4.158,
-          "pathogenic_density": 7.0419,
+          "score": 4.2762,
+          "pathogenic_density": 7.9311,
           "benign_density": 0.0609,
-          "pathogenic_within_12a": 7,
+          "pathogenic_within_12a": 8,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2365,7 +2431,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2427,14 +2493,14 @@
         "plddt": 85.5,
         "relative_sasa": 0.5074,
         "hotspot": {
-          "score": 4.6564,
-          "pathogenic_density": 9.7323,
+          "score": 4.6786,
+          "pathogenic_density": 9.9516,
           "benign_density": 0.0429,
           "pathogenic_within_12a": 10,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2503,7 +2569,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2572,7 +2638,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2634,7 +2700,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2689,14 +2755,14 @@
         "plddt": 86.19,
         "relative_sasa": 0.0918,
         "hotspot": {
-          "score": 5.4449,
-          "pathogenic_density": 11.9553,
+          "score": 5.4454,
+          "pathogenic_density": 11.9613,
           "benign_density": 0.0018,
           "pathogenic_within_12a": 15,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2765,7 +2831,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2834,7 +2900,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2897,13 +2963,13 @@
         "relative_sasa": 0.5563,
         "hotspot": {
           "score": 5.5212,
-          "pathogenic_density": 12.9112,
+          "pathogenic_density": 12.9114,
           "benign_density": 0.0019,
           "pathogenic_within_12a": 11,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -2965,14 +3031,14 @@
         "plddt": 74.75,
         "relative_sasa": 0.4639,
         "hotspot": {
-          "score": 4.7755,
-          "pathogenic_density": 7.134,
+          "score": 4.8845,
+          "pathogenic_density": 7.9609,
           "benign_density": 0.0106,
-          "pathogenic_within_12a": 8,
+          "pathogenic_within_12a": 9,
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3041,7 +3107,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }
@@ -3110,7 +3176,7 @@
           "benign_within_12a": 0,
           "sigma_a": 8.0,
           "corpus": {
-            "pathogenic": 484,
+            "pathogenic": 486,
             "benign": 21,
             "leave_one_out": true
           }

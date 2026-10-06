@@ -23,6 +23,13 @@ until v1.0.0, then paper/artifact releases.
   artifacts ruff-excluded, never reformatted.
 
 ### Changed
+- **PKP2 SEED-009 remapped to MANE Select** (golden set v1.2.0):
+  NM_001005242.3:c.2014-2A>G (legacy NM_004572.4:c.2146-2A>G; exon-start
+  40-mer unique-hit alignment, isoform offset -132 nt; genomic truth
+  unchanged). Features + evidence rebuilt atomically with the spine
+  present — 304/304 tests incl. the parity drift-guard; code counts
+  unchanged. ClinVar snapshot advanced upstream -> manifest re-pinned
+  (384,046 panel rows; corpus-neutral for the golden 50).
 - **Post-pivot serving deploy**: data/calibration/weights.json is now the
   esm-only `logistic-v2` (features ["esm_llr"]) — ECE 0.040 vs 0.125 and
   2.3x complete-case coverage vs the v1 four-feature schema. LogisticModel
@@ -30,6 +37,8 @@ until v1.0.0, then paper/artifact releases.
   remain served-compatible). Labeled post_hoc=true with full provenance
   (scripts/deploy_calibration.py + eval/exports/calibration_deploy.json);
   the frozen a3_benchmark.json record is never mutated.
+- scripts/remap_pkp2_seed009.py: offline MANE remap method (sequence
+  alignment; Ensembl REST is egress-filtered from this environment).
 - docs/DEPLOYMENT_READINESS.md rewritten as the master deployability
   checklist (Parts A clinical gates / B commercial dimensions / C solo
   execution queue, item-by-item verdicts).

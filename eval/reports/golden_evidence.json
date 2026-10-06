@@ -1,6 +1,6 @@
 {
   "suite": "golden_evidence",
-  "ts": "2026-10-01T04:32:18+0000",
+  "ts": "2026-10-06T02:31:06+0000",
   "n_variants": 50,
   "n_with_evidence": 48,
   "n_without_evidence": 2,
@@ -35,7 +35,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -43,7 +43,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -3.40332,
-        "hotspot_z": 4.6564,
+        "hotspot_z": 4.6786,
         "plddt": 85.5,
         "splice_ordinal": 0.0
       },
@@ -254,7 +254,7 @@
     {
       "id": "SEED-009",
       "gene": "PKP2",
-      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "hgvs": "NM_001005242.3:c.2014-2A>G",
       "codes": [
         "PM2_supporting",
         "PVS1_supporting"
@@ -880,7 +880,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -5.782227,
-        "hotspot_z": 4.0233,
+        "hotspot_z": 4.0235,
         "plddt": 69.06,
         "splice_ordinal": 0.0
       },
@@ -904,7 +904,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -912,7 +912,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -3.40332,
-        "hotspot_z": 4.6564,
+        "hotspot_z": 4.6786,
         "plddt": 85.5,
         "splice_ordinal": 0.0
       },
@@ -1057,7 +1057,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.16 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.28 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -1065,7 +1065,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -9.827148,
-        "hotspot_z": 4.158,
+        "hotspot_z": 4.2762,
         "plddt": 77.94,
         "splice_ordinal": 0.0
       },
@@ -1121,7 +1121,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.66 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.68 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -1129,7 +1129,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -7.40625,
-        "hotspot_z": 4.6564,
+        "hotspot_z": 4.6786,
         "plddt": 85.5,
         "splice_ordinal": 0.0
       },
@@ -1263,7 +1263,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.44 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 5.45 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -1271,7 +1271,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -4.998047,
-        "hotspot_z": 5.4449,
+        "hotspot_z": 5.4454,
         "plddt": 86.19,
         "splice_ordinal": 0.0
       },
@@ -1377,7 +1377,7 @@
         {
           "code": "PM1_supporting",
           "strength": "moderate",
-          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.78 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
+          "rationale": "leave-one-out 3D pathogenic-density contrast (log-ratio) 4.88 (>= 2.0): the residue sits in a missense hotspot defined by pathogenic ClinVar neighbours",
           "source": "structure-mapper (AlphaFold coordinates, LOO hotspot)"
         }
       ],
@@ -1385,7 +1385,7 @@
       "conflicts": [],
       "features_used": {
         "esm_llr": -4.375,
-        "hotspot_z": 4.7755,
+        "hotspot_z": 4.8845,
         "plddt": 74.75,
         "splice_ordinal": 0.0
       },

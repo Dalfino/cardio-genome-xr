@@ -20,7 +20,7 @@
 | Gate | Status |
 |---|---|
 | P0: fresh-clone bootstrap green | ✅ **289/289 tests** offline suite (+15 data-spine drift-guard skips by design), ruff clean, **CI GREEN on remote (a0e82d4): coverage gate ≥90 (93% measured) + gitleaks + pip-audit**. Hermetic mini-spine suites keep the orchestrator + structure-mapper serving paths exercised in data-light CI. |
-| A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.1.0 verified |
+| A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.2.0 (PKP2 remapped to MANE Select; rebuilt + parity-verified 304/304) |
 | A2: feature table complete for golden set | ✅ REAL DATA: 46 missense resolved; **41 real ESM-2 3B LLRs** (0 stubs); 43 structure+hotspot (GLA restored, 0 mismatches); 37 gnomAD AFs; 0 fabricated |
 | A3-partial: evidence table | ✅ golden_evidence.json: 48/50 with ≥1 ACMG code (PM1 40, PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1, PVS1_supporting 1); rebuilt + orchestrator-parity-locked (drift-guard test) |
 | A3-full: benchmark + calibration | ✅ UNBLINDED 2026-10-05: windowed ESM pass 7,934/7,934 (0.642 T4-h, rev 476b6399); seq-only AUROC 0.8868 / ECE 0.040; struct ΔAUROC +0.0173 CI [0.0011,0.0345] — BELOW 0.02 margin -> PIVOT_CANDIDATE per locked criteria; leakage bug self-caught before any number was reported; weights deployed (train-only, complete-case). See eval/exports/a3_benchmark.json + PAPER_A.md RESULTS. (Historical: time-split REFINED+LOCKED (2026-10-05): v2 primary = variant-level max(RCV LastEvaluated) ≤ 2023-12-31 → train (75,439 variants / 230 two-star); test stratified test_reclassified 64,547 vs test_new 47,835; v1 record-touch rule kept as sensitivity bound. DONE — see above |
@@ -54,9 +54,13 @@
    test_reclassified / 47,835 test_new / 3,829 unresolved), v1 record-touch
    rule as strict sensitivity bound. Any post-unblinding change must be
    labeled post-hoc in the paper.
-2. PKP2 SEED-009 sits on legacy transcript NM_004572.4 — genomic truth
-   pinned (chr12:32802558 A/G, splice_acceptor, VEP-verified); MANE c.
-   remap queued for A4 (transcript-map task, not blocking).
+2. PKP2 SEED-009 REMAPPED to MANE Select (2026-10-06, golden set v1.2.0):
+   NM_001005242.3:c.2014-2A>G (was legacy NM_004572.4:c.2146-2A>G; isoform
+   2b->2a offset -132 nt; scripts/remap_pkp2_seed009.py, exon-start 40-mer
+   unique-hit alignment; genomic truth unchanged chr12:32802558 A/G,
+   splice_acceptor). Rebuilt atomically with the spine present: 304/304
+   tests incl. the parity drift-guard; evidence counts unchanged
+   (PVS1_supporting still fires for SEED-009).
 3. Calibration: v1 four-feature weights were fitted at unblinding
    (2026-10-05); post-pivot the SERVING model is the esm-only logistic-v2
    (2026-10-06, post_hoc=true, ECE 0.040, 2.3x coverage). History:

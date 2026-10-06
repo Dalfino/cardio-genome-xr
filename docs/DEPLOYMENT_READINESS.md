@@ -130,7 +130,7 @@
 | C2 | Raise coverage gate to 90% after C1 | Commercial bar for medical code | 🟢 **DONE 2026-10-06** (93% measured, gate 90) |
 | C3 | Deploy esm-only v2 feature order (ECE 0.040 vs 0.125) | Best-calibrated model is the deployed model | 🟢 **DONE 2026-10-06** (logistic-v2, post_hoc provenance) |
 | C4 | v1-rule sensitivity export | Pre-registered robustness claim for the paper | 🔴 |
-| C5 | PKP2 remap to MANE transcript (SEED-009) | Closes the last golden-set caveat | 🔴 |
+| C5 | PKP2 remap to MANE transcript (SEED-009) | Closes the last golden-set caveat | 🟢 **DONE 2026-10-06** (golden v1.2.0, parity-verified 304/304) |
 | C6 | Tag + GitHub Release (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🟢 **DONE 2026-10-06** (tag v0.5.1-v2deploy + release + CycloneDX SBOM asset) |
 | C7 | docker compose mesh smoke test | A8.3; "9 services" must run as a stack once | 🔴 |
 | C8 | Auth default-on + rate limiting | A5.4/A5.5 | 🔴 |

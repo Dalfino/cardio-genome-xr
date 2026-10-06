@@ -1,7 +1,7 @@
 {
   "set_id": "CGX-GOLDEN-v1-n50",
-  "version": "1.0.0",
-  "updated": "2026-09-30",
+  "version": "1.2.0",
+  "updated": "2026-10-06",
   "description": "Golden ingest set: hand-curated seeds + ClinVar two-star panel variants, deterministic selection.",
   "provenance": {
     "seeds": "eval/golden_sets/seed_variants.json (hand curation)",
@@ -78,11 +78,13 @@
     },
     {
       "id": "SEED-009",
-      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "hgvs": "NM_001005242.3:c.2014-2A>G",
       "protein": null,
       "expected_gene": "PKP2",
       "condition": "ARVC",
-      "confidence": "seed:low"
+      "confidence": "seed:low",
+      "hgvs_legacy": "NM_004572.4:c.2146-2A>G",
+      "remap": "MANE Select remap 2026-10-06 (scripts/remap_pkp2_seed009.py): exon-start 40-mer alignment, unique hit; genomic truth unchanged (chr12:32802558 A>G, splice_acceptor, VEP-verified at seed time). Isoform 2b(legacy, CDS 2646nt) -> 2a(MANE, CDS 2514nt): offset -132nt."
     },
     {
       "id": "SEED-010",
@@ -571,6 +573,13 @@
       "last_evaluated": "Nov 13, 2025",
       "time_split": "test",
       "confidence": "clinvar_two_star"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-10-06",
+      "change": "SEED-009 PKP2 remapped from legacy NM_004572.4 to MANE Select NM_001005242.3 (c.2014-2A>G); closes the last golden-set transcript caveat."
     }
   ]
 }
