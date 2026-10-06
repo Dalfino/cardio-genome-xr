@@ -98,7 +98,7 @@
 |---|---|---|---|
 | A8.1 | Install/restore runbook | 🟢 | `make install && make restore-data && make test && make demo` — verified by use after environment wipes. |
 | A8.2 | Monitoring / alerting | 🟡 | Health endpoints + compose healthchecks + drift plan (docs/MONITORING_DRIFT.md); no metrics/alerting stack yet. |
-| A8.3 | Docker mesh E2E | 🔴 **[solo]** | `docker compose` stack has never been exercised. Green = compose up → demo green in containers. |
+| A8.3 | Docker mesh E2E | 🟢 | docker-compose.yml + mesh-smoke CI job: build 9 images, up --wait, 9/9 healthz, orchestrator E2E run (data-light honest mode). GREEN 2026-10-06. |
 | A8.4 | Load/perf baseline | 🔴 **[solo]** | Green = p95 latency + throughput numbers for the mesh. |
 | A8.5 | DR drill | 🟡 | Restore path tested repeatedly (env wipes); full DR runbook not drilled. |
 
@@ -132,7 +132,7 @@
 | C4 | v1-rule sensitivity export | Pre-registered robustness claim for the paper | 🔴 |
 | C5 | PKP2 remap to MANE transcript (SEED-009) | Closes the last golden-set caveat | 🟢 **DONE 2026-10-06** (golden v1.2.0, parity-verified 304/304) |
 | C6 | Tag + GitHub Release (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🟢 **DONE 2026-10-06** (tag v0.5.1-v2deploy + release + CycloneDX SBOM asset) |
-| C7 | docker compose mesh smoke test | A8.3; "9 services" must run as a stack once | 🔴 |
+| C7 | docker compose mesh smoke test | A8.3; "9 services" must run as a stack once | 🟢 **DONE 2026-10-06** (mesh-smoke workflow GREEN: 9/9 healthy + E2E pipeline run through the orchestrator container) |
 | C8 | Auth default-on + rate limiting | A5.4/A5.5 | 🔴 |
 | C9 | Load/perf harness + baseline numbers | A8.4 | 🔴 |
 | C10 | Fairness/ancestry stratified analysis (honest proxy design) | A1.5; first-class paper claim | 🔴 |
@@ -156,7 +156,7 @@
 4. **Ancestry fairness** — measured only via AF-availability proxies (A1.5 limitation); no patient-ancestry ground truth exists in public data. Say so in every artifact.
 5. **Environment drift** — sandbox wipes are now routine; the restore path is the recovery and it is tested by disaster, repeatedly.
 6. **Egress-WAF dependency** — AFDB API/gnomAD GraphQL need documented workarounds (browser UA, GCS buckets) — recorded in compute_runbook.
-7. **Docker stack never run as a mesh** — C7.
+7. ~~Docker stack never run as a mesh~~ — CLOSED 2026-10-06: mesh-smoke green in CI (9/9 healthy + E2E).
 
 ## Competitive position (honest)
 

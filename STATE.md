@@ -10,9 +10,9 @@
 | Date | 2026-10-06 |
 | Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E |
 | Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed through a0e82d4, CI GREEN (coverage gate 90, 93% measured; gitleaks+pip-audit green). Push via compute_runbook subtree-split one-liner (oauth2:<PAT>@ form; PAT never stored). |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed through 1d3eee2, CI GREEN + MESH-SMOKE GREEN (9-service compose stack: 9/9 healthy + E2E) (coverage gate 90, 93% measured; gitleaks+pip-audit green). Push via compute_runbook subtree-split one-liner (oauth2:<PAT>@ form; PAT never stored). |
 | Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms) |
-| Next actions | 1) v1-rule sensitivity export (queued NOT_RUN — needs v1 bucket export; vcv_dates.tsv refetch ~5.85GB if spine absent) · 2) pivot paper per PAPER_A decision (CardioVarBench flagship) · 3) ✅ DONE 2026-10-06: esm-only v2 deployed (ECE 0.040 vs 0.125; see eval/exports/calibration_deploy.json) · 4) fairness/ancestry stratification · 5) REVEL/CADD/AlphaMissense eval-only baselines · 6) docker-compose mesh smoke test · 7) release tag v0.5.1 + SBOM attached |
+| Next actions | 1) v1-rule sensitivity export (queued NOT_RUN — needs v1 bucket export; vcv_dates.tsv refetch ~5.85GB if spine absent) · 2) pivot paper per PAPER_A decision (CardioVarBench flagship) · 3) ✅ DONE 2026-10-06: esm-only v2 deployed (ECE 0.040 vs 0.125; see eval/exports/calibration_deploy.json) · 4) fairness/ancestry stratification · 5) REVEL/CADD/AlphaMissense eval-only baselines · 6) ✅ DONE 2026-10-06: docker-compose mesh + CI mesh-smoke job GREEN · 7) ✅ DONE: tag/release v0.5.1-v2deploy + SBOM asset |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
