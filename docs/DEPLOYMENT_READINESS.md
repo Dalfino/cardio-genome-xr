@@ -1,57 +1,162 @@
-# Deployment Readiness Scorecard — the honest verdict
+# Deployment Readiness — Master Checklist (v2)
 
-> Living document. Last updated: 2026-10-01 (v0.2.0, Phase A3-core + orchestrator).
+> Living document. Last updated: 2026-10-06 (v0.5.0-a3bench era).
 > This file exists so nobody — including us — can talk themselves into a
-> deployment the evidence does not support. Percentages are engineering
+> deployment the evidence does not support. Verdicts are engineering
 > judgments against named criteria, not marketing.
+>
+> Verdicts: 🟢 green (done + evidence) · 🟡 partial (framed/started) · 🔴 red (not started / blocked)
+> Every red/yellow item names what "green" requires. Items marked **[solo]** are executable by
+> this project alone; **[institutional]** require a lab/hospital/regulatory relationship we do
+> not have — we can only prepare the artifacts.
 
-## Bottom line first
+## Bottom line
 
 | Question | Answer |
 |---|---|
-| Commercial-standard **software quality**? | **Not yet — ~62%.** Hygiene layer is at/above commercial bar; product layer is mid-way; validation layer has not started producing evidence. |
-| Green light for **in-house clinical deployment**? | **NO.** Readiness ~30%. Research-grade system with commercial-grade hygiene. Clinical use would require evidence we have not yet generated (calibration, benchmark, QMS, licensing). |
-| What we ARE ready for | Research use, internal evaluation, external benchmark publication (after A3), reproducibility audits. |
+| Commercial-standard **software quality**? | **~68%** and climbing. Hygiene + evidence layers at/above bar; validation layer now producing real evidence (A3 benchmark, calibration, FHIR). Blocking: CI red on coverage (fix in flight), no release engineering, no mesh-level ops. |
+| Green light for **in-house clinical deployment**? | **NO.** Readiness ~40%. The scientific core (calibration, benchmark, time-split) is green; deployment is blocked by gnomAD licensing, QMS gaps, security enforcement, and institutional items that cannot be soloed. |
+| What we ARE ready for | Research use, external benchmark publication (CardioVarBench pivot paper), reproducibility audits, evaluation partnerships. |
+| The discipline competition thesis | Holds. Every green item below is verifiable from this repo alone (hashes, pre-registration, tests, logs). No competitor can say the same at $0 infra. |
 
-## Dimension scores (weighted)
+---
 
-| # | Dimension | Weight | Score | What's proven | What's missing |
+## PART A — Clinical green-light gates
+
+*Green light for clinical use requires ALL of A1–A8. This is the checklist a lab director would audit.*
+
+### A1. Analytical & clinical validation
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A1.1 | Calibration fitted + validated | 🟢 | `data/calibration/weights.json` (train-only, complete-case); seq-only ECE **0.040** (vs 0.125 v1); hermetic aggregator tests pin fitted state. |
+| A1.2 | Pre-registered benchmark executed | 🟢 | `eval/exports/a3_benchmark.json`: AUROC **0.8868** [windowed ESM, 7,934 variants]; struct ΔAUROC **+0.0173** CI [0.0011, 0.0345] — below the 0.02 pre-registered margin → **PIVOT_CANDIDATE honored** (kill criteria did their job). |
+| A1.3 | Time-split v2 locked | 🟢 | VCV LastEvaluated ≤ 2023-12-31 train / 2024+ test; decision record in PAPER_A.md locked **before** unblinding; leakage self-caught pre-publication. |
+| A1.4 | v1-rule sensitivity analysis | 🔴 **[solo]** | Run benchmark under v1 record-touch split; report both. Queued — `scripts/a3_benchmark.py --split v1`. |
+| A1.5 | Fairness / ancestry stratification | 🔴 **[solo]** | Design exists (STATE next-actions); requires stratified AUROC/calibration by population group. Limitation to document: ClinVar labels carry no patient ancestry — stratification is by gnomAD subpopulation AF availability, an honest proxy, and must be labeled as such. |
+| A1.6 | External baselines (REVEL/CADD/AlphaMissense) | 🔴 **[solo]** | Eval-only comparison table. REVEL/CADD are licensed downloads — blocked on licensing; AlphaMissense cc-by-nc-sa via Kaggle is feasible. |
+| A1.7 | Prospective validation | 🔴 **[institutional]** | Needs a lab partner running the engine alongside standard care for N cases. |
+
+### A2. Regulatory
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A2.1 | IEC 62304 software safety class decision | 🟡 **[solo]** | `docs/regulatory/IEC_62304_SDLCP.md` frames SDLCP; the classification decision (likely Class B with harm analysis) must be formally recorded + signed. |
+| A2.2 | Intended-use statement + claims boundaries | 🟡 **[solo]** | RUO banners exist everywhere; a formal intended-use / not-intended-for document is drafted but not finalized. |
+| A2.3 | Jurisdiction pathway decision | 🔴 **[institutional]** | FDA LDT vs 510(k) vs EU IVDR — a business/legal decision. |
+
+### A3. Quality management system (QMS)
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A3.1 | V&V records compiled | 🟡 **[solo]** | 263-test suite + eval gates + benchmark JSON = the raw evidence; must be compiled into formal V&V summary records. |
+| A3.2 | Versioned releases | 🔴 **[solo]** | No git tag / GitHub Release yet. Green = tag v0.5.0 + release notes + SBOM attached. |
+| A3.3 | Incident-response SOP + drill | 🔴 **[solo to draft]** | Write the SOP; run one tabletop drill; record it. |
+| A3.4 | Data-retention / deletion SOP | 🔴 **[solo to draft]** | Needed for any PHI-adjacent use. |
+| A3.5 | Training records / roles | 🔴 **[institutional]** | Named trained staff. |
+
+### A4. Data licensing
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A4.1 | gnomAD clinical-use license | 🔴 **[institutional]** | **THE standing deployment blocker.** gnomAD public buckets are research-restricted. Alternatives: institutional license; swap to a clinically-licensed AF source; or in-house allele counts. Research use is unaffected. |
+| A4.2 | ClinVar terms | 🟢 | Public domain; attribution documented. |
+| A4.3 | AlphaFold DB terms | 🟢 | CC-BY; attribution documented. |
+| A4.4 | ESM-2 weights license | 🟢 | MIT (facebook/esm2_t36_3B); documented in `docs/MODEL_CARD_ESM2.md`. |
+
+### A5. Security
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A5.1 | Secret hygiene | 🟢 | gitleaks full-history scan in CI, green. |
+| A5.2 | Dependency CVE scanning | 🟢 | pip-audit in CI (with pip self-upgrade fix). |
+| A5.3 | SBOM | 🟡 | CycloneDX SBOM generated per CI run (artifact); green = attached to every release. |
+| A5.4 | Auth enforced by default | 🔴 **[solo]** | JWT framework exists but optional; green = default-on with escape hatch for local eval. |
+| A5.5 | Rate limiting | 🔴 **[solo]** | Middleware per service. |
+| A5.6 | PHI-flow security assessment | 🔴 **[solo to draft]** | Threat model exists (`CYBERSECURITY_THREAT_MODEL.md`); PHI-flow mapping for a deployment context does not. |
+| A5.7 | Penetration test | 🔴 **[institutional]** | External tester. |
+
+### A6. Clinical integration
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A6.1 | FHIR R4 output | 🟢 | Deterministic collection bundles (6 resources; LOINC 81247-9); 50-bundle E2E in `eval/reports/demo_fhir/`. Terminology caveat (only asserted code) documented as queue. |
+| A6.2 | HL7 v2 / flat-file export | 🔴 **[solo]** | Site-dependent; optional. |
+| A6.3 | Audit trail | 🟢 | `cgen_core/audit.py` — event log on every pipeline run; 96% covered. |
+
+### A7. Human-in-the-loop
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A7.1 | Reviewer SOP + disagreement protocol | 🔴 **[solo to draft]** | Write it: who signs, what happens on system-vs-curator disagreement. |
+| A7.2 | Sign-off workflow in reports | 🟡 | HTML evidence packs render per-variant rationale; no signature block yet. |
+| A7.3 | Clinician-facing documentation | 🔴 **[solo]** | Quickstart + interpretation guide. |
+
+### A8. Operations
+
+| # | Item | Verdict | Evidence / what green requires |
+|---|---|---|---|
+| A8.1 | Install/restore runbook | 🟢 | `make install && make restore-data && make test && make demo` — verified by use after environment wipes. |
+| A8.2 | Monitoring / alerting | 🟡 | Health endpoints on all 9 services; no metrics/alerting stack. |
+| A8.3 | Docker mesh E2E | 🔴 **[solo]** | `docker compose` stack has never been exercised. Green = compose up → demo green in containers. |
+| A8.4 | Load/perf baseline | 🔴 **[solo]** | Green = p95 latency + throughput numbers for the mesh. |
+| A8.5 | DR drill | 🟡 | Restore path tested repeatedly (env wipes); full DR runbook not drilled. |
+
+---
+
+## PART B — Commercial software quality (weighted dimensions)
+
+| # | Dimension | Weight | Score | Delta since v0.2.0 | What moves it to 90%+ |
 |---|---|---|---|---|---|
-| 1 | Data & evidence backbone | 20% | **72%** | MANE 81/82, UniProt 82/82 (accession-poisoning repaired), ClinVar 382k panel rows w/ GRCh38 coords, gnomAD v4.1 live via pure-Python tabix, AFDB 13/14 golden-gene structures hash-verified restorable, 41 real ESM-2 scores, manifest-pinned everything | Whole-panel ESM pass (the A3 gate), TTN/RYR2 structures, genomes+exomes merged AF, SpliceAI |
-| 2 | Engineering quality | 20% | **82%** | 194 offline tests green (~3 s), CI matrix 3.11/3.12 + coverage gate ≥80% (86% measured) + CycloneDX SBOM + golden eval gate, ruff clean, deterministic outputs, Makefile fresh-clone path **fixed this session** (was silently broken) | Load/perf tests, docker stack never exercised as a mesh, no chaos/soak testing, single-reviewer codebase (no external review ever) |
-| 3 | Security | 15% | **58%** | JWT auth framework + audit logging on every service, threat model doc, secrets never committed (verified), **new: gitleaks full-history scan + pip-audit CVE scan in CI**, SBOM | Auth not enforced-by-default, no rate limiting, no pen test, no PHI-flow security assessment, no data-retention/deletion SOP |
-| 4 | AI governance | 15% | **70%** | Pre-registered protocol with signed kill criteria (nobody else publishes these), model registry pinned, stub/real score segregation (tested leakage guard), **new: ESM-2 model card**, honest-null calibration | Fairness/ancestry audit planned-not-run, external pre-registration deposit (OSF) pending, drift monitoring plan not yet written |
-| 5 | Smoothness (ops/UX) | 10% | **62%** | 9/9 services built (orchestrator shipped this session), one-command end-to-end demo (`make demo`), deterministic HTML evidence packs, byte-identical reports | No docker-compose mesh, no dashboard, no versioned releases/tags, no user docs site |
-| 6 | Efficiency | 10% | **88%** | 0.010 of 15 T4-h GPU budget spent, 3-second test suite, $0 infra (free-tier only), gnomAD solved with stdlib range requests | Whole-panel pass needs ~15 T4-h of the remaining budget (chunked sessions) |
-| 7 | Clinical readiness (validation + regulatory) | 10% | **30%** | IEC 62304 SDLCP framing, risk register, threat model, RUO banners everywhere, honest evidence packs | Calibration not fitted (THE gate), pre-registered benchmark not run, no QMS/CAP-CLIA validation, no prospective study, **gnomAD licensing blocks clinical use of AF data** |
-| | **Weighted total (commercial software bar)** | | **~62%** | | |
-| | **Clinical deployment readiness** (validation-weighted) | | **~30%** | | |
+| B1 | Data & evidence backbone | 20% | **82%** | +10 (whole-cohort ESM 7,934/7,934; gnomAD golden 37/13/0; run records preserved) | TTN/RYR2 structures (ESMFold), genomes+exomes merged AF, SpliceAI |
+| B2 | Engineering quality | 20% | **80%** | −2 (**CI red: coverage 79 < gate 80** — hermetic orchestrator tests in flight) | Fix coverage → raise gate to 90; load tests; compose mesh; external review |
+| B3 | Security | 15% | **62%** | +4 (gitleaks+pip-audit green) | Auth default-on, rate limits, release SBOM, PHI-flow doc, pen test |
+| B4 | AI governance | 15% | **78%** | +8 (model card, pre-reg honored, leakage self-catch, calibration deployed) | Fairness audit, OSF deposit, drift monitoring, external baselines |
+| B5 | Ops/UX smoothness | 10% | **64%** | +2 (FHIR E2E) | Release tags, GHCR images, dashboard, docs site |
+| B6 | Efficiency | 10% | **95%** | +7 (0.642 of 15 T4-h total spend; $0 infra) | Maintain |
+| B7 | Clinical readiness | 10% | **45%** | +15 (A1.1–A1.3 green) | A4.1 licensing + QMS + institutional items |
+| | **Weighted commercial total** | | **~68%** | +6 | |
+| | **Clinical deployment readiness** | | **~40%** | +10 | |
 
-## The clinical green-light checklist (what NO looks like, concretely)
+---
 
-A green light for in-house clinical use requires ALL of:
+## PART C — Technical execution queue (ranked, solo-executable)
 
-1. ☐ **Calibration fitted + validated** — whole-panel ESM pass → `fit_calibration.py` → ECE report; no probability is currently reported, by design.
-2. ☐ **Pre-registered benchmark passed** — AUROC/ΔAUROC vs sequence-only baselines on the 2024+ time-split, with ancestry stratification; kill-criteria checkpoint.
-3. ☐ **Time-split refinement** — first-submission dates (not LastEvaluated) before the benchmark is claimed.
-4. ☐ **Licensing cleared** — gnomAD public-bucket data is research-restricted; clinical use requires licensing or a compliant alternative source. AFDB (CC-BY) and ClinVar (public domain) are fine with attribution.
-5. ☐ **Regulatory classification decision** — IEC 62304 software safety classification + jurisdiction pathway (this is a decision, not a document).
-6. ☐ **QMS evidence** — V&V records, release records, trained staff, incident-response drill, data-retention SOP.
-7. ☐ **Security hardening** — enforced auth, rate limits, PHI-flow assessment, pen test.
-8. ☐ **Human-in-the-loop SOP** — signing workflow, disagreement protocol (system vs curator).
+*This is the work queue this project executes until institutional items are all that remain.*
 
-Items 1–3 are the A3 phase (this is why A3 is the gate, not a formality).
-Items 4–8 are institutional work we can frame but not complete solo.
+| # | Task | Why it matters | Status |
+|---|---|---|---|
+| C1 | Restore CI green: coverage ≥80 (hermetic orchestrator + mesh tests; mini-spine fixtures) | Red main = zero commercial credibility | 🔴 **in flight** |
+| C2 | Raise coverage gate to 90% after C1 | Commercial bar for medical code | 🔴 |
+| C3 | Deploy esm-only v2 feature order (ECE 0.040 vs 0.125) | Best-calibrated model is the deployed model | 🔴 quick win |
+| C4 | v1-rule sensitivity export | Pre-registered robustness claim for the paper | 🔴 |
+| C5 | PKP2 remap to MANE transcript (SEED-009) | Closes the last golden-set caveat | 🔴 |
+| C6 | Tag + GitHub Release v0.5.0 (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🔴 |
+| C7 | docker compose mesh smoke test | A8.3; "9 services" must run as a stack once | 🔴 |
+| C8 | Auth default-on + rate limiting | A5.4/A5.5 | 🔴 |
+| C9 | Load/perf harness + baseline numbers | A8.4 | 🔴 |
+| C10 | Fairness/ancestry stratified analysis (honest proxy design) | A1.5; first-class paper claim | 🔴 |
+| C11 | AlphaMissense eval-only baseline (Kaggle source) | A1.6 without licensing problems | 🔴 |
+| C12 | Drift monitoring plan + hooks | B4 | 🔴 |
+| C13 | Pivot paper draft (CardioVarBench flagship) | The academic deliverable of the pivot | 🔴 outline in PAPER_A.md |
+| C14 | OSF pre-registration deposit (public timestamp) | B4; makes the discipline claim external | 🔴 |
+| C15 | Incident-response + data-retention SOPs; tabletop drill record | A3.3/A3.4 | 🔴 |
+| C16 | HITL SOP + report sign-off block + clinician quickstart | A7 | 🔴 |
+| C17 | IEC 62304 classification decision record (signed form) | A2.1 | 🔴 |
+| C18 | GHCR container images + docs site (mkdocs) + admin/user guides | B5 | 🔴 |
+| C19 | V&V summary compilation from existing evidence | A3.1 | 🔴 |
+
+---
 
 ## Known blind spots (maintained aggressively)
 
-1. **Single-reviewer risk** — no external code review has ever happened; the broken Makefile survived multiple "all green" sessions because the underlying python commands were run directly. Lesson recorded: every claimed recovery path must be executed, not assumed.
-2. **n=50 golden set is a plumbing gate**, not a benchmark — no discrimination claims are permitted from it.
-3. **ClinVar-as-truth bias** — bulk re-evaluations and labeling conflicts are documented; the benchmark design (time-split + conflict handling) is the mitigation, still to be executed.
-4. **Ancestry fairness** — population AF data is collected and surfaced, but stratified performance has not been measured. This is a first-class A3 deliverable, not a footnote.
-5. **Environment drift** — the afdb/clinvar restore path did not exist until this session (files were silently missing); `make restore-data` + manifest verification now covers it and is tested by use.
-6. **Egress-WAF dependency** — AFDB API and gnomAD GraphQL are blocked from datacenter IPs (worked around via browser UA + GCS buckets); a future sandbox without those workarounds will look "broken" — documented in compute_runbook.
-7. **Dockerfiles are untested as a stack** — each builds standalone in principle; `docker compose` end-to-end has never been run.
+1. **Single-reviewer risk** — no external code review has ever happened. The Makefile lesson is recorded; every claimed recovery path must be executed, not assumed.
+2. **n=50 golden set is a plumbing gate** — no discrimination claims from it (cohort benchmark is the claim vehicle).
+3. **ClinVar-as-truth bias** — bulk re-evaluations and labeling conflicts documented; time-split + conflict handling is the mitigation, executed.
+4. **Ancestry fairness** — measured only via AF-availability proxies (A1.5 limitation); no patient-ancestry ground truth exists in public data. Say so in every artifact.
+5. **Environment drift** — sandbox wipes are now routine; the restore path is the recovery and it is tested by disaster, repeatedly.
+6. **Egress-WAF dependency** — AFDB API/gnomAD GraphQL need documented workarounds (browser UA, GCS buckets) — recorded in compute_runbook.
+7. **Docker stack never run as a mesh** — C7.
 
 ## Competitive position (honest)
 
@@ -60,7 +165,8 @@ deployments, regulatory clearances, support orgs, or breadth of evidence sources
 That is the capital competition, and we are not entering it.
 
 We DO lead on: reproducibility (hash-pinned data spine, deterministic outputs,
-fresh-clone restore), pre-registration discipline (public kill criteria),
-honesty engineering (stub/real segregation, honest-nulls, RUO everywhere),
-and cost structure ($0 infra). That is the discipline competition — it is real,
-defensible, and it is the paper's core claim.
+fresh-clone restore), pre-registration discipline (public kill criteria that were
+actually honored — the pivot verdict proves it), honesty engineering (stub/real
+segregation, honest-nulls, leakage self-catch), and cost structure ($0 infra,
+0.65 of 15 T4-h GPU budget spent). That is the discipline competition — it is
+real, defensible, and it is the paper's core claim.
