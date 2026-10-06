@@ -1,0 +1,54 @@
+{
+  "analysis": "v1 record-touch rule sensitivity (pre-registered sensitivity bound)",
+  "post_hoc": true,
+  "generated": "2026-10-06",
+  "rule": "VCV DateLastUpdated <= 2023-12-31 -> train (record-touch)",
+  "dates_source": "data/clinvar/vcv_dates.tsv (ClinVarVCVRelease_2026-09.xml.gz, md5 5da42f3becdd8e9a90cd46b1727c08b8 verified)",
+  "cohort": "frozen A3 benchmark cohort (eval/exports/esm2_cohort_scores.jsonl; identical dates to unblinding day)",
+  "v1_bucket_counts": {
+    "test": 7279,
+    "unresolved": 228,
+    "train": 427
+  },
+  "migrated_vs_v2": 7290,
+  "arms": {
+    "sequence_only": {
+      "features": [
+        "esm_llr"
+      ],
+      "n_train": 427,
+      "test": {
+        "n": 7279,
+        "auroc": 0.8979,
+        "auprc": 0.9461,
+        "ece_calibrated": 0.0468
+      }
+    },
+    "structure_aware": {
+      "features": [
+        "esm_llr",
+        "hotspot_z",
+        "plddt",
+        "relative_sasa"
+      ],
+      "n_train": 160,
+      "test": {
+        "n": 3169,
+        "auroc": 0.9289,
+        "auprc": 0.9666,
+        "ece_calibrated": 0.1313
+      }
+    }
+  },
+  "delta_auroc": {
+    "complete_case_test_n": 3169,
+    "delta_auroc": 0.0461,
+    "ci95": [
+      0.0347,
+      0.0574
+    ],
+    "bootstrap_n": 1000,
+    "seed": 20260101
+  },
+  "comparison_note": "Primary analysis remains the frozen v2 label-date rule (eval/exports/a3_benchmark.json); this file is the pre-registered sensitivity bound, produced post-hoc and labeled as such."
+}
