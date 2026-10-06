@@ -50,7 +50,7 @@
 | # | Item | Verdict | Evidence / what green requires |
 |---|---|---|---|
 | A3.1 | V&V records compiled | 🟡 **[solo]** | 263-test suite + eval gates + benchmark JSON = the raw evidence; must be compiled into formal V&V summary records. |
-| A3.2 | Versioned releases | 🔴 **[solo]** | No git tag / GitHub Release yet. Green = tag v0.5.0 + release notes + SBOM attached. |
+| A3.2 | Versioned releases | 🟢 | Tag v0.5.1-v2deploy + GitHub Release with CycloneDX SBOM asset (2026-10-06). |
 | A3.3 | Incident-response SOP + drill | 🔴 **[solo to draft]** | Write the SOP; run one tabletop drill; record it. |
 | A3.4 | Data-retention / deletion SOP | 🔴 **[solo to draft]** | Needed for any PHI-adjacent use. |
 | A3.5 | Training records / roles | 🔴 **[institutional]** | Named trained staff. |
@@ -70,7 +70,7 @@
 |---|---|---|---|
 | A5.1 | Secret hygiene | 🟢 | gitleaks full-history scan in CI, green. |
 | A5.2 | Dependency CVE scanning | 🟢 | pip-audit in CI (with pip self-upgrade fix). |
-| A5.3 | SBOM | 🟡 | CycloneDX SBOM generated per CI run (artifact); green = attached to every release. |
+| A5.3 | SBOM | 🟢 | CycloneDX SBOM in CI (per run) AND attached to the v0.5.1 release asset. |
 | A5.4 | Auth enforced by default | 🔴 **[solo]** | JWT framework exists but optional; green = default-on with escape hatch for local eval. |
 | A5.5 | Rate limiting | 🔴 **[solo]** | Middleware per service. |
 | A5.6 | PHI-flow security assessment | 🔴 **[solo to draft]** | Threat model exists (`CYBERSECURITY_THREAT_MODEL.md`); PHI-flow mapping for a deployment context does not. |
@@ -131,7 +131,7 @@
 | C3 | Deploy esm-only v2 feature order (ECE 0.040 vs 0.125) | Best-calibrated model is the deployed model | 🟢 **DONE 2026-10-06** (logistic-v2, post_hoc provenance) |
 | C4 | v1-rule sensitivity export | Pre-registered robustness claim for the paper | 🔴 |
 | C5 | PKP2 remap to MANE transcript (SEED-009) | Closes the last golden-set caveat | 🔴 |
-| C6 | Tag + GitHub Release v0.5.0 (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🔴 |
+| C6 | Tag + GitHub Release (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🟢 **DONE 2026-10-06** (tag v0.5.1-v2deploy + release + CycloneDX SBOM asset) |
 | C7 | docker compose mesh smoke test | A8.3; "9 services" must run as a stack once | 🔴 |
 | C8 | Auth default-on + rate limiting | A5.4/A5.5 | 🔴 |
 | C9 | Load/perf harness + baseline numbers | A8.4 | 🔴 |
