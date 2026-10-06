@@ -97,7 +97,7 @@
 | # | Item | Verdict | Evidence / what green requires |
 |---|---|---|---|
 | A8.1 | Install/restore runbook | 🟢 | `make install && make restore-data && make test && make demo` — verified by use after environment wipes. |
-| A8.2 | Monitoring / alerting | 🟡 | Health endpoints on all 9 services; no metrics/alerting stack. |
+| A8.2 | Monitoring / alerting | 🟡 | Health endpoints + compose healthchecks + drift plan (docs/MONITORING_DRIFT.md); no metrics/alerting stack yet. |
 | A8.3 | Docker mesh E2E | 🔴 **[solo]** | `docker compose` stack has never been exercised. Green = compose up → demo green in containers. |
 | A8.4 | Load/perf baseline | 🔴 **[solo]** | Green = p95 latency + throughput numbers for the mesh. |
 | A8.5 | DR drill | 🟡 | Restore path tested repeatedly (env wipes); full DR runbook not drilled. |
@@ -137,7 +137,7 @@
 | C9 | Load/perf harness + baseline numbers | A8.4 | 🔴 |
 | C10 | Fairness/ancestry stratified analysis (honest proxy design) | A1.5; first-class paper claim | 🔴 |
 | C11 | AlphaMissense eval-only baseline (Kaggle source) | A1.6 without licensing problems | 🔴 |
-| C12 | Drift monitoring plan + hooks | B4 | 🔴 |
+| C12 | Drift monitoring plan + hooks | B4 | 🟡 plan DONE 2026-10-06 (docs/MONITORING_DRIFT.md: 5 drift surfaces, 4 existing gates, 4 deployment hooks); hooks land with first long-running deployment |
 | C13 | Pivot paper draft (CardioVarBench flagship) | The academic deliverable of the pivot | 🔴 outline in PAPER_A.md |
 | C14 | OSF pre-registration deposit (public timestamp) | B4; makes the discipline claim external | 🔴 |
 | C15 | Incident-response + data-retention SOPs; tabletop drill record | A3.3/A3.4 | 🔴 |
