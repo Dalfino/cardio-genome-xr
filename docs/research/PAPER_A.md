@@ -312,3 +312,16 @@ files; the leaked-run cautionary note stays in the methods appendix.
 train-only fit, complete-case) — the service now serves honest calibrated
 probabilities with ECE 0.125 documented in the weights meta; an
 esm-only v2 feature order is queued to improve ECE/coverage.
+
+**POST-HOC SERVING DEPLOY (2026-10-06, labeled post_hoc=true)**: per the
+pivot decision above, the deployed serving model is now the sequence-only
+arm — `logistic-v2`, features `["esm_llr"]`, weights/bias/isotonic refit on
+the same locked v2 train split (train n=3,252 complete-case vs 1,372 for
+the v1 four-feature schema; test evaluated n=4,682 vs 2,026 — 2.3x
+coverage), test ECE of the calibrated model **0.040** (vs 0.125). Deploy
+provenance: scripts/deploy_calibration.py (deterministic, separate from
+this frozen benchmark record) + eval/exports/calibration_deploy.json
+history + sha 91865325cffcb23a1d710c88190dbb67b78025e4885a99cd31b3c0a6d722c415
+(supersedes the v1 document, sha recorded in its meta). The v1 schema
+remains served-compatible (declared-feature-order LogisticModel); the
+structure-aware arm stays a research result, not the serving model.

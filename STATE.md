@@ -6,20 +6,20 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.5.0-a3bench (A3 benchmark UNBLINDED: ESM 0.887 AUROC; structure +0.017 sub-margin -> pre-registered PIVOT; calibrated probabilities deployed; FHIR R4 bundles E2E) |
-| Date | 2026-10-05 |
+| Version | 0.5.1-v2deploy (post-pivot serving deploy: esm-only logistic-v2, ECE 0.040, 2.3x coverage; coverage gate 90, measured 93%) |
+| Date | 2026-10-06 |
 | Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E |
 | Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed through 1c2654f (gitleaks syntax + data-spine skips); c9d821e (pip-audit pip-upgrade fix) LOCAL-READY, push blocked: PAT went stale mid-session (flapping 401s) — re-push with a fresh PAT via the runbook one-liner |
-| Blockers | none integrity — vcv_dates.tsv restored BYTE-IDENTICAL (sha 7f007dbf… = pin; official NCBI md5 verified; gz deleted post-parse). gnomAD clinical licensing = the standing deployment blocker (research-only terms) |
-| Next actions | 1) v1-rule sensitivity export (queued NOT_RUN) · 2) pivot paper per PAPER_A decision (CardioVarBench flagship) · 3) esm-only v2 deployed feature order (ECE 0.040 vs 0.125) · 4) fairness/ancestry stratification · 5) REVEL/CADD/AlphaMissense eval-only baselines |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed through a0e82d4, CI GREEN (coverage gate 90, 93% measured; gitleaks+pip-audit green). Push via compute_runbook subtree-split one-liner (oauth2:<PAT>@ form; PAT never stored). |
+| Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms) |
+| Next actions | 1) v1-rule sensitivity export (queued NOT_RUN — needs v1 bucket export; vcv_dates.tsv refetch ~5.85GB if spine absent) · 2) pivot paper per PAPER_A decision (CardioVarBench flagship) · 3) ✅ DONE 2026-10-06: esm-only v2 deployed (ECE 0.040 vs 0.125; see eval/exports/calibration_deploy.json) · 4) fairness/ancestry stratification · 5) REVEL/CADD/AlphaMissense eval-only baselines · 6) docker-compose mesh smoke test · 7) release tag v0.5.1 + SBOM attached |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
 
 | Gate | Status |
 |---|---|
-| P0: fresh-clone bootstrap green | ✅ **201/201 tests** (was 176 — report-builder + orchestrator tests were silently uncollected; fixed), ruff clean, Makefile recipes repaired (spaces→tabs — `make *` was silently broken), CI now + gitleaks + pip-audit |
+| P0: fresh-clone bootstrap green | ✅ **289/289 tests** offline suite (+15 data-spine drift-guard skips by design), ruff clean, **CI GREEN on remote (a0e82d4): coverage gate ≥90 (93% measured) + gitleaks + pip-audit**. Hermetic mini-spine suites keep the orchestrator + structure-mapper serving paths exercised in data-light CI. |
 | A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.1.0 verified |
 | A2: feature table complete for golden set | ✅ REAL DATA: 46 missense resolved; **41 real ESM-2 3B LLRs** (0 stubs); 43 structure+hotspot (GLA restored, 0 mismatches); 37 gnomAD AFs; 0 fabricated |
 | A3-partial: evidence table | ✅ golden_evidence.json: 48/50 with ≥1 ACMG code (PM1 40, PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1, PVS1_supporting 1); rebuilt + orchestrator-parity-locked (drift-guard test) |
@@ -57,8 +57,12 @@
 2. PKP2 SEED-009 sits on legacy transcript NM_004572.4 — genomic truth
    pinned (chr12:32802558 A/G, splice_acceptor, VEP-verified); MANE c.
    remap queued for A4 (transcript-map task, not blocking).
-3. Calibration weights deliberately NOT fitted yet — needs whole-panel ESM
-   features on the ClinVar train split (no fake probabilities anywhere).
+3. Calibration: v1 four-feature weights were fitted at unblinding
+   (2026-10-05); post-pivot the SERVING model is the esm-only logistic-v2
+   (2026-10-06, post_hoc=true, ECE 0.040, 2.3x coverage). History:
+   eval/exports/calibration_deploy.json; deployer:
+   scripts/deploy_calibration.py (deterministic, never mutates the frozen
+   a3_benchmark.json record).
 4. Exome-only AF: gnomAD v4.1 exomes AN ≈ 1.46M; official gnomAD AF merges
    genomes — documented in every frequency artifact. **Clinical-use
    licensing of gnomAD data is a deployment blocker** (research-only terms);

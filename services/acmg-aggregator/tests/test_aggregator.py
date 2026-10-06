@@ -353,3 +353,105 @@ def test_calibrated_probability_absent_when_feature_missing(client, monkeypatch,
     )
     assert r.status_code == 200
     assert r.json()["calibrated_probability"]["p"] is None
+
+
+# --- v2 deployed feature order (post-pivot esm-only serving) ----------------------
+
+
+def test_v2_esm_only_weights_predict_without_structure(tmp_path):
+    """The deployed logistic-v2 (features ["esm_llr"]) must produce a
+    calibrated probability when ONLY a real ESM score exists — the 2.3x
+    coverage win over the v1 four-feature complete-case schema."""
+    from acmg_aggregator.calibration import Calibrator
+
+    weights = tmp_path / "weights.json"
+    weights.write_text(
+        json.dumps(
+            {
+                "weights": {"esm_llr": -0.4034},
+                "bias": -1.3923,
+                "features": ["esm_llr"],
+                "type": "logistic-v2",
+            }
+        )
+    )
+    cal = Calibrator(weights)
+    res = cal.predict(
+        {
+            "esm": {"llr": -3.4, "is_stub": False},
+            "structure": {},  # no structure features at all
+            "splice": {"class": "deep_intron"},
+        }
+    )
+    assert res.calibrated_p is not None
+    assert 0.0 <= res.calibrated_p <= 1.0
+    # stub ESM scores never reach the model (kill-switch honesty)
+    res_stub = cal.predict({"esm": {"llr": -3.4, "is_stub": True}, "structure": {}, "splice": {}})
+    assert res_stub.calibrated_p is None
+
+
+def test_v1_four_feature_weights_still_serve(tmp_path):
+    """Backward compat: legacy logistic-v1 documents (implicit four-feature
+    order, no 'features' key) keep serving after the v2 schema change."""
+    from acmg_aggregator.calibration import Calibrator
+
+    weights = tmp_path / "weights_v1.json"
+    weights.write_text(
+        json.dumps(
+            {
+                "weights": {
+                    "esm_llr": -2.6759,
+                    "hotspot_z": 8.3174,
+                    "plddt": 0.3624,
+                    "splice_ordinal": 0.0,
+                },
+                "bias": 5.0,
+                "type": "logistic-v1",
+            }
+        )
+    )
+    cal = Calibrator(weights)
+    feats = {
+        "esm_llr": -7.24,
+        "hotspot_z": 2.5,
+        "plddt": 92.0,
+        "splice_ordinal": 0.0,
+    }
+    assert cal.model.features == (
+        "esm_llr",
+        "hotspot_z",
+        "plddt",
+        "splice_ordinal",
+    )
+    res = cal.predict(
+        {
+            "esm": {"llr": feats["esm_llr"], "is_stub": False},
+            "structure": {
+                "hotspot_z": feats["hotspot_z"],
+                "hotspot_leave_one_out": True,
+                "plddt_at_position": feats["plddt"],
+            },
+            "splice": {"class": "deep_intron"},
+        }
+    )
+    assert res.calibrated_p is not None
+    # incomplete bundle (no structure) still honestly refused under v1
+    res_missing = cal.predict({"esm": {"llr": feats["esm_llr"], "is_stub": False}})
+    assert res_missing.calibrated_p is None
+
+
+def test_shipped_weights_are_the_v2_pivot_model():
+    """The repo ships the post-pivot esm-only serving model (STATE
+    next-action executed): features ['esm_llr'], logistic-v2, with the
+    isotonic recalibration and honest post_hoc provenance."""
+    from acmg_aggregator.calibration import Calibrator
+
+    repo_root = Path(__file__).resolve().parents[3]
+    cal = Calibrator(repo_root / "data/calibration/weights.json")
+    assert cal.model is not None
+    assert cal.model.features == ("esm_llr",)
+    assert cal.meta["type"] == "logistic-v2"
+    assert cal.meta["meta"]["post_hoc"] is True
+    assert cal.isotonic is not None
+    assert cal.meta["meta"]["test_ece_calibrated"] == 0.04
+    assert cal.meta["meta"]["n_train_complete_case"] == 3252

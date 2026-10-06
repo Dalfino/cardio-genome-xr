@@ -24,6 +24,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 FEATURE_ORDER = ("esm_llr", "hotspot_z", "plddt", "splice_ordinal")
+# v2 (post-pivot deploy, 2026-10-06): weights documents carry their own
+# feature order ("features" list); LogisticModel honors it. The deployed
+# serving model is esm-only ("logistic-v2", features ["esm_llr"]) — ECE
+# 0.040 vs 0.125 and 2.3x cohort coverage vs the v1 4-feature model.
+FEATURE_ORDER_V1 = FEATURE_ORDER  # backward-compat alias
 
 
 def splice_ordinal(splice_class: str | None) -> float:
@@ -55,15 +60,19 @@ class LogisticModel:
         iterations: int = 4000,
         lr: float = 0.1,
         l2: float = 1e-3,
+        features: list[str] | tuple[str, ...] | None = None,
     ) -> None:
         self.weights = dict(weights or {})
         self.bias = bias
         self.iterations = iterations
         self.lr = lr
         self.l2 = l2
+        # v2: the model's feature order is declared by the weights document
+        # (defaults to the v1 four-feature schema for legacy documents).
+        self.features = tuple(features) if features else FEATURE_ORDER
 
     def fit(self, rows: list[dict[str, float | None]], labels: list[int]) -> LogisticModel:
-        cols = FEATURE_ORDER
+        cols = self.features
         w = {c: 0.0 for c in cols}
         b = 0.0
         xs, ys = [], []
@@ -93,17 +102,17 @@ class LogisticModel:
     def predict(self, features: dict[str, float | None]) -> float | None:
         if not self.weights:
             return None
-        if any(features.get(c) is None for c in FEATURE_ORDER):
+        if any(features.get(c) is None for c in self.features):
             return None  # complete-case only: no silent imputation
-        z = self.bias + sum(self.weights[c] * float(features[c]) for c in FEATURE_ORDER)
+        z = self.bias + sum(self.weights[c] * float(features[c]) for c in self.features)
         return 1.0 / (1.0 + pow(2.718281828459045, -z))
 
     def to_json(self) -> dict:
         return {
             "weights": self.weights,
             "bias": self.bias,
-            "features": list(FEATURE_ORDER),
-            "type": "logistic-v1",
+            "features": list(self.features),
+            "type": "logistic-v1" if self.features == FEATURE_ORDER_V1 else "logistic-v2",
         }
 
 
@@ -165,7 +174,11 @@ class Calibrator:
         if weights_path and Path(weights_path).exists():
             doc = json.loads(Path(weights_path).read_text(encoding="utf-8"))
             self.meta = doc
-            self.model = LogisticModel(weights=doc.get("weights"), bias=doc.get("bias", 0.0))
+            self.model = LogisticModel(
+                weights=doc.get("weights"),
+                bias=doc.get("bias", 0.0),
+                features=doc.get("features"),
+            )
             iso = doc.get("isotonic") or {}
             if iso.get("x") and iso.get("y"):
                 self.isotonic = (list(map(float, iso["x"])), list(map(float, iso["y"])))
