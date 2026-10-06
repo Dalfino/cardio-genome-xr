@@ -18,6 +18,9 @@ filterwarnings = ["ignore::DeprecationWarning"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Frozen Kaggle run artifacts (byte-exact .pushed.py originals, pass logs,
+# notebook) are historical evidence — never linted, never reformatted.
+extend-exclude = ["scripts/kaggle/run-records"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP"]
