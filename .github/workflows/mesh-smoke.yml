@@ -1,0 +1,74 @@
+name: mesh-smoke
+
+# A8.3: the 9-service docker stack must actually RUN as a stack. Builds all
+# images from the repo-root Dockerfiles, waits for health, then exercises
+# every health endpoint + one end-to-end pipeline run through the
+# orchestrator (data-light honest mode — the spine is intentionally absent
+# in CI; the contract is verified by the pytest suite, this job verifies
+# the CONTAINERS).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docker-compose.yml"
+      - "services/**"
+      - "packages/**"
+      - ".github/workflows/mesh-smoke.yml"
+
+jobs:
+  mesh-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compose config sanity
+        run: docker compose config --quiet
+
+      - name: Build the 9-service stack
+        run: docker compose build
+
+      - name: Up + wait for health
+        run: docker compose up -d --wait --wait-timeout 180
+
+      - name: Health-check every service
+        run: |
+          set -e
+          for port in 8201 8202 8203 8204 8205 8206 8207 8208 8280; do
+            echo "--- :$port/healthz"
+            curl -fsS "http://localhost:${port}/healthz" | tee -a /tmp/health.jsonl
+            echo
+          done
+          python3 - <<'EOF'
+          import json
+          rows = [json.loads(line) for line in open("/tmp/health.jsonl")]
+          assert len(rows) == 9, f"expected 9 healthy services, got {len(rows)}"
+          assert all(r["status"] == "ok" for r in rows), rows
+          print("9/9 services healthy:", sorted(r["service"] for r in rows))
+          EOF
+
+      - name: End-to-end pipeline run through the orchestrator container
+        run: |
+          set -e
+          curl -fsS -X POST http://localhost:8280/v1/pipeline/run \
+            -H 'Content-Type: application/json' \
+            -d '{"variants":[{"id":"SMOKE-1","hgvs":"NM_000257.4:c.1208G>A","protein":"p.Arg403Gln","gene":"MYH7","condition":"HCM"},{"id":"SMOKE-2","hgvs":"not-an-hgvs"}]}' \
+            -o /tmp/run.json
+          python3 - <<'EOF'
+          import json
+          out = json.load(open("/tmp/run.json"))
+          assert out["n_variants"] == 2, out["n_variants"]
+          assert out["n_parsed"] == 1, out["n_parsed"]  # honest parse failure
+          assert "RESEARCH USE ONLY" in out["advisory_note"]
+          # data-light spine: structure honestly absent, never fabricated
+          row = out["rows"][0]
+          assert row["gene"] == "MYH7"
+          print("mesh E2E ok:", out["n_parsed"], "parsed;",
+                out["n_with_evidence"], "with evidence; codes", out["code_counts"])
+          EOF
+
+      - name: Down
+        if: always()
+        run: docker compose down -v --remove-orphans

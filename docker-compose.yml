@@ -1,0 +1,118 @@
+# CardioGenome XR — full 9-service mesh (smoke-testable stack).
+#
+# The orchestrator wires all services IN-PROCESS (no HTTP hops on the
+# serving path); the other eight services are independently queryable.
+# This compose file exists so the stack has actually been run as a stack
+# (readiness A8.3) — CI exercises it in .github/workflows/mesh-smoke.yml.
+#
+# Data-light by design: the gitignored spine (AFDB/ClinVar TSV) is absent
+# in fresh clones; services start and answer honestly (structure_available
+# false, corpus 0) — the same contract the CI test suite verifies.
+#
+# Usage: docker compose up -d --wait && curl localhost:8280/healthz
+
+x-env: &env
+  CGX_OFFLINE: "1"
+
+x-health: &health
+  interval: 5s
+  timeout: 5s
+  retries: 12
+  start_period: 15s
+
+services:
+  variant-ingest:
+    build: { context: ., dockerfile: services/variant-ingest/Dockerfile }
+    image: cgx-variant-ingest:latest
+    ports: ["8201:8201"]
+    environment: *env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8201/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  gene-panel:
+    build: { context: ., dockerfile: services/gene-panel/Dockerfile }
+    image: cgx-gene-panel:latest
+    ports: ["8202:8202"]
+    environment: *env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8202/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  esm-scorer:
+    build: { context: ., dockerfile: services/esm-scorer/Dockerfile }
+    image: cgx-esm-scorer:latest
+    ports: ["8203:8203"]
+    environment:
+      <<: *env
+      CGX_ESM_BACKEND: stub
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8203/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  structure-mapper:
+    build: { context: ., dockerfile: services/structure-mapper/Dockerfile }
+    image: cgx-structure-mapper:latest
+    ports: ["8204:8204"]
+    environment: *env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8204/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  splice-scorer:
+    build: { context: ., dockerfile: services/splice-scorer/Dockerfile }
+    image: cgx-splice-scorer:latest
+    ports: ["8205:8205"]
+    environment: *env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8205/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  frequency-annotator:
+    build: { context: ., dockerfile: services/frequency-annotator/Dockerfile }
+    image: cgx-frequency-annotator:latest
+    ports: ["8206:8206"]
+    environment:
+      <<: *env
+      CGX_FREQ_SOURCE: "null"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8206/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  acmg-aggregator:
+    build: { context: ., dockerfile: services/acmg-aggregator/Dockerfile }
+    image: cgx-acmg-aggregator:latest
+    ports: ["8207:8207"]
+    environment: *env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8207/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  report-builder:
+    build: { context: ., dockerfile: services/report-builder/Dockerfile }
+    image: cgx-report-builder:latest
+    ports: ["8208:8208"]
+    environment: *env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8208/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
+
+  orchestrator:
+    build: { context: ., dockerfile: services/orchestrator/Dockerfile }
+    image: cgx-orchestrator:latest
+    ports: ["8280:8280"]
+    environment:
+      <<: *env
+      CGX_ESM_BACKEND: stub
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8280/healthz', timeout=3)"]
+      <<: *health
+    restart: unless-stopped
