@@ -1,0 +1,149 @@
+[{"stream_name":"stdout","time":0.699997484,"data":"using dataset at /kaggle/input/datasets/aminurhakim/cgx-cohort\n"}
+,{"stream_name":"stdout","time":1.124023806,"data":"Mon Oct  5 04:40:26 2026       \n"}
+,{"stream_name":"stdout","time":1.1240491910000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.124054396,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.124058443,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.124080461,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.124084443,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.124087862,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.124209014,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.124216667,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.1242212679999999,"data":"| N/A   48C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.124227181,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.124231768,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.124235275,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.124239428,"data":"| N/A   46C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.124243009,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.124247027,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.124251251,"data":"\n"}
+,{"stream_name":"stdout","time":1.124254729,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.124259156,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.124263848,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.124268146,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.124272416,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.124276795,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.124282676,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.124286828,"data":"\n"}
+,{"stream_name":"stderr","time":30.780596205,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":31.867552932,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":32.593728551,"data":"=== ESM-2 COHORT pass plan ===\n"}
+,{"stream_name":"stdout","time":32.593753214,"data":"genes: 81  variants: 7934  unique positions: 5502\n"}
+,{"stream_name":"stdout","time":32.593756946,"data":"ref-aa mismatches (will be skipped): 0\n"}
+,{"stream_name":"stdout","time":32.593759891,"data":"genes needing windows (\u003e 1022 aa): 23 -\u003e AKAP9, ALPK3, ANK2, CACNA1C, COL3A1, DSG2, DSP, FBN1, FHOD3, FLNC, HCN4, KCNH2, MYBPC3, MYH11, MYH6, MYH7, MYLK, MYPN, RBM20, RYR2, SCN5A, TTN, VCL\n"}
+,{"stream_name":"stdout","time":32.59376404,"data":"estimated GPU time: 0.46 T4-h (budget: \u003c15 T4-h project, 30 h/wk Kaggle)\n"}
+,{"stream_name":"stdout","time":32.593767026,"data":"loading facebook/esm2_t36_3B_UR50D @ 476b639933c8baad5ad09a60ac1a87f987b656fc on cuda (torch.float16) ...\n"}
+,{"stream_name":"stderr","time":83.943015,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:06\u003c00:06,  6.52s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:51\u003c00:00, 29.05s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:51\u003c00:00, 25.67s/it]\n"}
+,{"stream_name":"stderr","time":98.407084084,"data":"\rLoading weights:   0%|          | 0/588 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/588 [00:06\u003c03:51,  2.47it/s]\rLoading weights:  96%|█████████▌| 564/588 [00:06\u003c00:00, 111.24it/s]\rLoading weights: 100%|██████████| 588/588 [00:07\u003c00:00, 75.04it/s] \n"}
+,{"stream_name":"stdout","time":103.861604969,"data":"[04:42:10] ACTA2: wrote 35 (19 fwd, 0 wt-skip, 0 err) — running total 35\n"}
+,{"stream_name":"stdout","time":106.272755763,"data":"[04:42:12] ACTC1: wrote 19 (18 fwd, 0 wt-skip, 0 err) — running total 54\n"}
+,{"stream_name":"stdout","time":120.452098323,"data":"[04:42:26] ACTN2: wrote 39 (39 fwd, 0 wt-skip, 0 err) — running total 93\n"}
+,{"stream_name":"stdout","time":191.304132055,"data":"[04:43:37] AKAP9: wrote 166 (162 fwd, 0 wt-skip, 0 err) — running total 259\n"}
+,{"stream_name":"stdout","time":213.611461969,"data":"[04:43:59] ALPK3: wrote 43 (43 fwd, 0 wt-skip, 0 err) — running total 302\n"}
+,{"stream_name":"stdout","time":284.486176159,"data":"[04:45:10] ANK2: wrote 150 (145 fwd, 0 wt-skip, 0 err) — running total 452\n"}
+,{"stream_name":"stdout","time":285.39187573,"data":"[04:45:11] ANKRD1: wrote 5 (5 fwd, 0 wt-skip, 0 err) — running total 457\n"}
+,{"stream_name":"stdout","time":291.909832906,"data":"[04:45:18] BAG3: wrote 25 (21 fwd, 0 wt-skip, 0 err) — running total 482\n"}
+,{"stream_name":"stdout","time":347.129899732,"data":"[04:46:13] CACNA1C: wrote 127 (113 fwd, 0 wt-skip, 0 err) — running total 609\n"}
+,{"stream_name":"stdout","time":348.327568474,"data":"[04:46:14] CALM1: wrote 20 (12 fwd, 0 wt-skip, 0 err) — running total 629\n"}
+,{"stream_name":"stdout","time":349.622058035,"data":"[04:46:15] CALM2: wrote 21 (13 fwd, 0 wt-skip, 0 err) — running total 650\n"}
+,{"stream_name":"stdout","time":350.215515013,"data":"[04:46:16] CALM3: wrote 9 (6 fwd, 0 wt-skip, 0 err) — running total 659\n"}
+,{"stream_name":"stdout","time":353.156501501,"data":"[04:46:19] CASQ2: wrote 14 (14 fwd, 0 wt-skip, 0 err) — running total 673\n"}
+,{"stream_name":"stdout","time":354.674089687,"data":"[04:46:20] CAV3: wrote 18 (15 fwd, 0 wt-skip, 0 err) — running total 691\n"}
+,{"stream_name":"stdout","time":366.18736052,"data":"[04:46:32] CDH2: wrote 26 (24 fwd, 0 wt-skip, 0 err) — running total 717\n"}
+,{"stream_name":"stdout","time":508.504552763,"data":"[04:48:54] COL3A1: wrote 474 (290 fwd, 0 wt-skip, 0 err) — running total 1191\n"}
+,{"stream_name":"stdout","time":509.25209814,"data":"[04:48:55] CRYAB: wrote 9 (7 fwd, 0 wt-skip, 0 err) — running total 1200\n"}
+,{"stream_name":"stdout","time":509.816731448,"data":"[04:48:55] CSRP3: wrote 5 (5 fwd, 0 wt-skip, 0 err) — running total 1205\n"}
+,{"stream_name":"stdout","time":518.329424039,"data":"[04:49:04] DES: wrote 46 (37 fwd, 0 wt-skip, 0 err) — running total 1251\n"}
+,{"stream_name":"stdout","time":527.89478283,"data":"[04:49:14] DSC2: wrote 20 (20 fwd, 0 wt-skip, 0 err) — running total 1271\n"}
+,{"stream_name":"stdout","time":548.437394805,"data":"[04:49:34] DSG2: wrote 45 (42 fwd, 0 wt-skip, 0 err) — running total 1316\n"}
+,{"stream_name":"stdout","time":613.300244972,"data":"[04:50:39] DSP: wrote 138 (133 fwd, 0 wt-skip, 0 err) — running total 1454\n"}
+,{"stream_name":"stdout","time":622.880774067,"data":"[04:50:49] ELN: wrote 22 (22 fwd, 0 wt-skip, 0 err) — running total 1476\n"}
+,{"stream_name":"stdout","time":960.486865752,"data":"[04:56:26] FBN1: wrote 1589 (691 fwd, 0 wt-skip, 0 err) — running total 3065\n"}
+,{"stream_name":"stdout","time":974.250977699,"data":"[04:56:40] FHOD3: wrote 28 (28 fwd, 0 wt-skip, 0 err) — running total 3093\n"}
+,{"stream_name":"stdout","time":1030.140697466,"data":"[04:57:36] FLNC: wrote 117 (114 fwd, 0 wt-skip, 0 err) — running total 3210\n"}
+,{"stream_name":"stdout","time":1080.044623943,"data":"[04:58:26] GLA: wrote 593 (231 fwd, 0 wt-skip, 0 err) — running total 3803\n"}
+,{"stream_name":"stdout","time":1080.381201211,"data":"[04:58:26] GPD1L: wrote 2 (2 fwd, 0 wt-skip, 0 err) — running total 3805\n"}
+,{"stream_name":"stdout","time":1098.333788643,"data":"[04:58:44] HCN4: wrote 41 (37 fwd, 0 wt-skip, 0 err) — running total 3846\n"}
+,{"stream_name":"stdout","time":1106.761643296,"data":"[04:58:52] JPH2: wrote 22 (22 fwd, 0 wt-skip, 0 err) — running total 3868\n"}
+,{"stream_name":"stdout","time":1110.73177607,"data":"[04:58:56] JUP: wrote 10 (10 fwd, 0 wt-skip, 0 err) — running total 3878\n"}
+,{"stream_name":"stdout","time":1121.653460497,"data":"[04:59:07] KCND3: wrote 37 (30 fwd, 0 wt-skip, 0 err) — running total 3915\n"}
+,{"stream_name":"stdout","time":1122.303467553,"data":"[04:59:08] KCNE1: wrote 8 (7 fwd, 0 wt-skip, 0 err) — running total 3923\n"}
+,{"stream_name":"stdout","time":1122.581598295,"data":"[04:59:08] KCNE2: wrote 4 (4 fwd, 0 wt-skip, 0 err) — running total 3927\n"}
+,{"stream_name":"stdout","time":1185.827076329,"data":"[05:00:12] KCNH2: wrote 192 (130 fwd, 0 wt-skip, 0 err) — running total 4119\n"}
+,{"stream_name":"stdout","time":1193.427180851,"data":"[05:00:19] KCNJ2: wrote 56 (35 fwd, 0 wt-skip, 0 err) — running total 4175\n"}
+,{"stream_name":"stdout","time":1195.783480186,"data":"[05:00:21] KCNJ5: wrote 14 (11 fwd, 0 wt-skip, 0 err) — running total 4189\n"}
+,{"stream_name":"stdout","time":1243.746693478,"data":"[05:01:09] KCNQ1: wrote 248 (127 fwd, 0 wt-skip, 0 err) — running total 4437\n"}
+,{"stream_name":"stdout","time":1247.774238421,"data":"[05:01:13] LAMP2: wrote 21 (19 fwd, 0 wt-skip, 0 err) — running total 4458\n"}
+,{"stream_name":"stdout","time":1265.134604805,"data":"[05:01:31] LDB3: wrote 47 (44 fwd, 0 wt-skip, 0 err) — running total 4505\n"}
+,{"stream_name":"stdout","time":1314.38648704,"data":"[05:02:20] LMNA: wrote 220 (131 fwd, 0 wt-skip, 0 err) — running total 4725\n"}
+,{"stream_name":"stdout","time":1318.909466101,"data":"[05:02:25] LOX: wrote 21 (21 fwd, 0 wt-skip, 0 err) — running total 4746\n"}
+,{"stream_name":"stdout","time":1319.746417113,"data":"[05:02:25] MAT2A: wrote 4 (4 fwd, 0 wt-skip, 0 err) — running total 4750\n"}
+,{"stream_name":"stdout","time":1348.7979041,"data":"[05:02:54] MYBPC3: wrote 67 (59 fwd, 0 wt-skip, 0 err) — running total 4817\n"}
+,{"stream_name":"stdout","time":1360.621335384,"data":"[05:03:06] MYH11: wrote 24 (24 fwd, 0 wt-skip, 0 err) — running total 4841\n"}
+,{"stream_name":"stdout","time":1377.901329876,"data":"[05:03:24] MYH6: wrote 38 (35 fwd, 0 wt-skip, 0 err) — running total 4879\n"}
+,{"stream_name":"stdout","time":1507.811231261,"data":"[05:05:33] MYH7: wrote 393 (266 fwd, 0 wt-skip, 0 err) — running total 5272\n"}
+,{"stream_name":"stdout","time":1508.529931528,"data":"[05:05:34] MYL2: wrote 8 (7 fwd, 0 wt-skip, 0 err) — running total 5280\n"}
+,{"stream_name":"stdout","time":1508.860683076,"data":"[05:05:35] MYL3: wrote 4 (3 fwd, 0 wt-skip, 0 err) — running total 5284\n"}
+,{"stream_name":"stdout","time":1529.25529708,"data":"[05:05:55] MYLK: wrote 45 (42 fwd, 0 wt-skip, 0 err) — running total 5329\n"}
+,{"stream_name":"stdout","time":1547.720101438,"data":"[05:06:13] MYPN: wrote 39 (38 fwd, 0 wt-skip, 0 err) — running total 5368\n"}
+,{"stream_name":"stdout","time":1562.123947581,"data":"[05:06:28] PKP2: wrote 31 (31 fwd, 0 wt-skip, 0 err) — running total 5399\n"}
+,{"stream_name":"stdout","time":1562.227668712,"data":"[05:06:28] PLN: wrote 3 (2 fwd, 0 wt-skip, 0 err) — running total 5402\n"}
+,{"stream_name":"stdout","time":1571.751607212,"data":"[05:06:37] PRKAG2: wrote 38 (32 fwd, 0 wt-skip, 0 err) — running total 5440\n"}
+,{"stream_name":"stdout","time":1572.847890584,"data":"[05:06:39] PRKG1: wrote 3 (3 fwd, 0 wt-skip, 0 err) — running total 5443\n"}
+,{"stream_name":"stdout","time":1593.721299994,"data":"[05:06:59] PTPN11: wrote 140 (67 fwd, 0 wt-skip, 0 err) — running total 5583\n"}
+,{"stream_name":"stdout","time":1610.067613192,"data":"[05:07:16] RAF1: wrote 73 (45 fwd, 0 wt-skip, 0 err) — running total 5656\n"}
+,{"stream_name":"stdout","time":1610.176060795,"data":"[05:07:16] RANGRF: wrote 1 (1 fwd, 0 wt-skip, 0 err) — running total 5657\n"}
+,{"stream_name":"stdout","time":1651.161812377,"data":"[05:07:57] RBM20: wrote 98 (84 fwd, 0 wt-skip, 0 err) — running total 5755\n"}
+,{"stream_name":"stdout","time":1768.04778534,"data":"[05:09:54] RYR2: wrote 296 (238 fwd, 0 wt-skip, 0 err) — running total 6051\n"}
+,{"stream_name":"stdout","time":1769.232331017,"data":"[05:09:55] SCN1B: wrote 11 (10 fwd, 0 wt-skip, 0 err) — running total 6062\n"}
+,{"stream_name":"stdout","time":1770.289003229,"data":"[05:09:56] SCN2B: wrote 9 (9 fwd, 0 wt-skip, 0 err) — running total 6071\n"}
+,{"stream_name":"stdout","time":1770.639019806,"data":"[05:09:56] SCN3B: wrote 3 (3 fwd, 0 wt-skip, 0 err) — running total 6074\n"}
+,{"stream_name":"stdout","time":1830.878967165,"data":"[05:10:57] SCN5A: wrote 156 (124 fwd, 0 wt-skip, 0 err) — running total 6230\n"}
+,{"stream_name":"stdout","time":1849.323420949,"data":"[05:11:15] SKI: wrote 59 (47 fwd, 0 wt-skip, 0 err) — running total 6289\n"}
+,{"stream_name":"stdout","time":1855.978040177,"data":"[05:11:22] SMAD3: wrote 41 (31 fwd, 0 wt-skip, 0 err) — running total 6330\n"}
+,{"stream_name":"stdout","time":1860.080209313,"data":"[05:11:26] SNTA1: wrote 18 (18 fwd, 0 wt-skip, 0 err) — running total 6348\n"}
+,{"stream_name":"stdout","time":1860.592245787,"data":"[05:11:26] TCAP: wrote 5 (5 fwd, 0 wt-skip, 0 err) — running total 6353\n"}
+,{"stream_name":"stdout","time":1863.554685153,"data":"[05:11:29] TGFB2: wrote 18 (14 fwd, 0 wt-skip, 0 err) — running total 6371\n"}
+,{"stream_name":"stdout","time":1865.240907487,"data":"[05:11:31] TGFB3: wrote 10 (8 fwd, 0 wt-skip, 0 err) — running total 6381\n"}
+,{"stream_name":"stdout","time":1875.474798344,"data":"[05:11:41] TGFBR1: wrote 60 (45 fwd, 0 wt-skip, 0 err) — running total 6441\n"}
+,{"stream_name":"stdout","time":1895.957831844,"data":"[05:12:02] TGFBR2: wrote 107 (69 fwd, 0 wt-skip, 0 err) — running total 6548\n"}
+,{"stream_name":"stdout","time":1899.285840099,"data":"[05:12:05] TMEM43: wrote 17 (16 fwd, 0 wt-skip, 0 err) — running total 6565\n"}
+,{"stream_name":"stdout","time":1900.101128416,"data":"[05:12:06] TNNC1: wrote 8 (8 fwd, 0 wt-skip, 0 err) — running total 6573\n"}
+,{"stream_name":"stdout","time":1904.573729357,"data":"[05:12:10] TNNI3: wrote 57 (39 fwd, 0 wt-skip, 0 err) — running total 6630\n"}
+,{"stream_name":"stdout","time":1910.235336767,"data":"[05:12:16] TNNT2: wrote 54 (34 fwd, 0 wt-skip, 0 err) — running total 6684\n"}
+,{"stream_name":"stdout","time":1916.739346638,"data":"[05:12:22] TPM1: wrote 49 (43 fwd, 0 wt-skip, 0 err) — running total 6733\n"}
+,{"stream_name":"stdout","time":1929.776830707,"data":"[05:12:35] TRDN: wrote 34 (33 fwd, 0 wt-skip, 0 err) — running total 6767\n"}
+,{"stream_name":"stdout","time":2419.423969878,"data":"[05:20:45] TTN: wrote 1031 (1001 fwd, 0 wt-skip, 0 err) — running total 7798\n"}
+,{"stream_name":"stdout","time":2425.148599614,"data":"[05:20:51] TTR: wrote 129 (58 fwd, 0 wt-skip, 0 err) — running total 7927\n"}
+,{"stream_name":"stdout","time":2428.573819765,"data":"[05:20:54] VCL: wrote 7 (7 fwd, 0 wt-skip, 0 err) — running total 7934\n"}
+,{"stream_name":"stdout","time":2445.620844614,"data":"golden rescore under window rule: 45 scores -\u003e /kaggle/working/esm2_golden_windowed.jsonl\n"}
+,{"stream_name":"stdout","time":2445.620873294,"data":"{\n"}
+,{"stream_name":"stdout","time":2445.620898022,"data":"  \"model\": \"facebook/esm2_t36_3B_UR50D\",\n"}
+,{"stream_name":"stdout","time":2445.62090579,"data":"  \"hf_revision_sha\": \"476b639933c8baad5ad09a60ac1a87f987b656fc\",\n"}
+,{"stream_name":"stdout","time":2445.620909222,"data":"  \"device\": \"cuda\",\n"}
+,{"stream_name":"stdout","time":2445.620912289,"data":"  \"window_rule\": \"centered-1022-or-full (proteins \u003c= 1022 aa scored full-length)\",\n"}
+,{"stream_name":"stdout","time":2445.620915752,"data":"  \"cohort_criteria\": \"see eval/exports/esm_cohort/manifest.json (locked v2 split)\",\n"}
+,{"stream_name":"stdout","time":2445.62091917,"data":"  \"n_variants\": 7934,\n"}
+,{"stream_name":"stdout","time":2445.620922228,"data":"  \"n_unique_positions\": 5502,\n"}
+,{"stream_name":"stdout","time":2445.62092515,"data":"  \"n_scores\": 7934,\n"}
+,{"stream_name":"stdout","time":2445.620928106,"data":"  \"skipped_wt_mismatch\": 0,\n"}
+,{"stream_name":"stdout","time":2445.620931078,"data":"  \"errors\": 0,\n"}
+,{"stream_name":"stdout","time":2445.620933976,"data":"  \"wall_seconds\": 2345.2,\n"}
+,{"stream_name":"stdout","time":2445.620937006,"data":"  \"gpu_seconds\": 2310.9,\n"}
+,{"stream_name":"stdout","time":2445.620939948,"data":"  \"ts\": \"2026-10-05T05:21:11+0000\",\n"}
+,{"stream_name":"stdout","time":2445.620942939,"data":"  \"budget_note\": \"0.642 T4-hours spent this pass (project budget \u003c15)\",\n"}
+,{"stream_name":"stdout","time":2445.620946091,"data":"  \"golden_rescore\": {\n"}
+,{"stream_name":"stdout","time":2445.620949039,"data":"    \"forwards\": 42,\n"}
+,{"stream_name":"stdout","time":2445.62095199,"data":"    \"written\": 45,\n"}
+,{"stream_name":"stdout","time":2445.620954989,"data":"    \"skipped_wt\": 1,\n"}
+,{"stream_name":"stdout","time":2445.620957922,"data":"    \"errors\": 0,\n"}
+,{"stream_name":"stdout","time":2445.620960832,"data":"    \"gpu_s\": 16.905109405517578\n"}
+,{"stream_name":"stdout","time":2445.62096382,"data":"  }\n"}
+,{"stream_name":"stdout","time":2445.620966639,"data":"}\n"}
+,{"stream_name":"stdout","time":2450.049626355,"data":"pass exit code: 0\n"}
+,{"stream_name":"stderr","time":2452.275572299,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2452.275619598,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2452.603247583,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2452.603289783,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2453.489161563,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2454.542415728,"data":"[NbConvertApp] Writing 280298 bytes to __results__.html\n"}
+]
