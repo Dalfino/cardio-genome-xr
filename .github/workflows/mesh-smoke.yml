@@ -36,10 +36,13 @@ jobs:
       - name: Health-check every service
         run: |
           set -e
+          rm -f /tmp/health.jsonl
           for port in 8201 8202 8203 8204 8205 8206 8207 8208 8280; do
             echo "--- :$port/healthz"
-            curl -fsS "http://localhost:${port}/healthz" | tee -a /tmp/health.jsonl
-            echo
+            # FastAPI JSON bodies carry no trailing newline; echo adds it so
+            # one line == one JSON object in the health log.
+            body="$(curl -fsS "http://localhost:${port}/healthz")"
+            echo "$body" | tee -a /tmp/health.jsonl
           done
           python3 - <<'EOF'
           import json
