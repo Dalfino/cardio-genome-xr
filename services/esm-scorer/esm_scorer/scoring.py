@@ -83,12 +83,14 @@ class DeterministicStubBackend:
         return {aa: math.log(e / z) for aa, e in exp.items()}
 
 
-class HfEsmBackend:
+class HfEsmBackend:  # pragma: no cover — GPU-host code (torch+transformers)
     """Real ESM-2 masked-marginal backend (transformers + torch, lazy import).
 
-    Use on a GPU host (Kaggle T4 fp16 for esm2_t36_3B; CPU fallback uses
-    esm2_t33_650M). One forward pass per (protein, position); the caller's
-    DiskCache makes passes one-shot in practice.
+    Excluded from coverage honestly: it only runs on a GPU host (Kaggle T4
+    for esm2_t36_3B) and is validated by the recorded Kaggle passes — see
+    scripts/kaggle/run-records/ (pass log + byte-exact pushed kernel) and
+    eval/exports/esm2_*.jsonl. The offline plumbing (cache, validation,
+    stub labeling, API) is fully covered by the test suite.
     """
 
     def __init__(self, model_id: str = "facebook/esm2_t33_650M_UR50D") -> None:

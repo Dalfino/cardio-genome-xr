@@ -36,7 +36,7 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
-      - name: Test (coverage gate ≥ 85%)
+      - name: Test (coverage gate ≥ 90%)
         run: |
           python -m pip install pytest-cov
           python -m pytest -q \
@@ -47,7 +47,7 @@ jobs:
             --cov=acmg_aggregator --cov=report_builder \
             --cov=orchestrator \
             --cov-report=term \
-            --cov-fail-under=85
+            --cov-fail-under=90
       - name: Golden-set eval gate (offline)
         run: python scripts/run_eval.py --suite golden_ingest
 
