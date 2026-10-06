@@ -4,6 +4,36 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
+## [0.5.1-v2deploy] — 2026-10-06
+
+### Fixed
+- **Red main restored to green**: the orchestrator drift-guard suite skips
+  without the gitignored data spine, so CI never exercised pipeline.py /
+  main.py and coverage slid to 79% vs the 80% gate. Added hermetic
+  mini-spine suites (orchestrator E2E + structure-mapper API): real
+  sequences / real committed ESM+frequency rows, synthetic geometry;
+  TPM1 structure-absent + PKP2 no-accession honest paths; fragment
+  fallback with experimental-semantics guards.
+- Coverage completion pass (esm dispatch contract, gnomAD GraphQL source
+  mocked-socket parsing, LocalTsvSource null handling, VariantValidator
+  branches). **Measured 93%; CI gate raised 80 -> 90.** 289 offline tests.
+- Kaggle whole-cohort run records preserved in-repo (byte-exact pushed
+  kernel + wrapper, kernel/dataset metadata, T4 pass log, GPU pilot
+  notebook) — recovered from an automated workspace snapshot; frozen
+  artifacts ruff-excluded, never reformatted.
+
+### Changed
+- **Post-pivot serving deploy**: data/calibration/weights.json is now the
+  esm-only `logistic-v2` (features ["esm_llr"]) — ECE 0.040 vs 0.125 and
+  2.3x complete-case coverage vs the v1 four-feature schema. LogisticModel
+  honors the weights document's declared feature order (v1 documents
+  remain served-compatible). Labeled post_hoc=true with full provenance
+  (scripts/deploy_calibration.py + eval/exports/calibration_deploy.json);
+  the frozen a3_benchmark.json record is never mutated.
+- docs/DEPLOYMENT_READINESS.md rewritten as the master deployability
+  checklist (Parts A clinical gates / B commercial dimensions / C solo
+  execution queue, item-by-item verdicts).
+
 ## [0.5.0-a3bench] — 2026-10-05
 
 ### A3 milestone (the pre-registered benchmark ran; the discipline held)

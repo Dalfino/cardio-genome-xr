@@ -1,6 +1,6 @@
 # Deployment Readiness — Master Checklist (v2)
 
-> Living document. Last updated: 2026-10-06 (v0.5.0-a3bench era).
+> Living document. Last updated: 2026-10-06 (v0.5.1-v2deploy era).
 > This file exists so nobody — including us — can talk themselves into a
 > deployment the evidence does not support. Verdicts are engineering
 > judgments against named criteria, not marketing.
@@ -14,7 +14,7 @@
 
 | Question | Answer |
 |---|---|
-| Commercial-standard **software quality**? | **~68%** and climbing. Hygiene + evidence layers at/above bar; validation layer now producing real evidence (A3 benchmark, calibration, FHIR). Blocking: CI red on coverage (fix in flight), no release engineering, no mesh-level ops. |
+| Commercial-standard **software quality**? | **~73%** and climbing. CI green on remote with coverage gate ≥90 (93% measured); evidence layer producing real results (A3 benchmark, v2 calibrated serving, FHIR E2E); release engineering + mesh-level ops still open. |
 | Green light for **in-house clinical deployment**? | **NO.** Readiness ~40%. The scientific core (calibration, benchmark, time-split) is green; deployment is blocked by gnomAD licensing, QMS gaps, security enforcement, and institutional items that cannot be soloed. |
 | What we ARE ready for | Research use, external benchmark publication (CardioVarBench pivot paper), reproducibility audits, evaluation partnerships. |
 | The discipline competition thesis | Holds. Every green item below is verifiable from this repo alone (hashes, pre-registration, tests, logs). No competitor can say the same at $0 infra. |
@@ -109,13 +109,13 @@
 | # | Dimension | Weight | Score | Delta since v0.2.0 | What moves it to 90%+ |
 |---|---|---|---|---|---|
 | B1 | Data & evidence backbone | 20% | **82%** | +10 (whole-cohort ESM 7,934/7,934; gnomAD golden 37/13/0; run records preserved) | TTN/RYR2 structures (ESMFold), genomes+exomes merged AF, SpliceAI |
-| B2 | Engineering quality | 20% | **80%** | −2 (**CI red: coverage 79 < gate 80** — hermetic orchestrator tests in flight) | Fix coverage → raise gate to 90; load tests; compose mesh; external review |
+| B2 | Engineering quality | 20% | **90%** | +10 (**CI GREEN: coverage gate 90, 93% measured** — hermetic mini-spine suites keep the serving paths exercised in data-light CI; 289 offline tests) | Load tests, compose mesh, external review |
 | B3 | Security | 15% | **62%** | +4 (gitleaks+pip-audit green) | Auth default-on, rate limits, release SBOM, PHI-flow doc, pen test |
-| B4 | AI governance | 15% | **78%** | +8 (model card, pre-reg honored, leakage self-catch, calibration deployed) | Fairness audit, OSF deposit, drift monitoring, external baselines |
+| B4 | AI governance | 15% | **80%** | +2 (post-hoc v2 deploy with full provenance; frozen benchmark record never mutated) | Fairness audit, OSF deposit, drift monitoring, external baselines |
 | B5 | Ops/UX smoothness | 10% | **64%** | +2 (FHIR E2E) | Release tags, GHCR images, dashboard, docs site |
 | B6 | Efficiency | 10% | **95%** | +7 (0.642 of 15 T4-h total spend; $0 infra) | Maintain |
 | B7 | Clinical readiness | 10% | **45%** | +15 (A1.1–A1.3 green) | A4.1 licensing + QMS + institutional items |
-| | **Weighted commercial total** | | **~68%** | +6 | |
+| | **Weighted commercial total** | | **~73%** | +5 | |
 | | **Clinical deployment readiness** | | **~40%** | +10 | |
 
 ---
@@ -126,9 +126,9 @@
 
 | # | Task | Why it matters | Status |
 |---|---|---|---|
-| C1 | Restore CI green: coverage ≥80 (hermetic orchestrator + mesh tests; mini-spine fixtures) | Red main = zero commercial credibility | 🔴 **in flight** |
-| C2 | Raise coverage gate to 90% after C1 | Commercial bar for medical code | 🔴 |
-| C3 | Deploy esm-only v2 feature order (ECE 0.040 vs 0.125) | Best-calibrated model is the deployed model | 🔴 quick win |
+| C1 | Restore CI green: coverage ≥80 (hermetic orchestrator + mesh tests; mini-spine fixtures) | Red main = zero commercial credibility | 🟢 **DONE 2026-10-06** (CI green a0e82d4) |
+| C2 | Raise coverage gate to 90% after C1 | Commercial bar for medical code | 🟢 **DONE 2026-10-06** (93% measured, gate 90) |
+| C3 | Deploy esm-only v2 feature order (ECE 0.040 vs 0.125) | Best-calibrated model is the deployed model | 🟢 **DONE 2026-10-06** (logistic-v2, post_hoc provenance) |
 | C4 | v1-rule sensitivity export | Pre-registered robustness claim for the paper | 🔴 |
 | C5 | PKP2 remap to MANE transcript (SEED-009) | Closes the last golden-set caveat | 🔴 |
 | C6 | Tag + GitHub Release v0.5.0 (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🔴 |

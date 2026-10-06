@@ -1,0 +1,15 @@
+{
+  "deploys": [
+    {
+      "date": "2026-10-06",
+      "features": [
+        "esm_llr"
+      ],
+      "n_train_complete_case": 3252,
+      "n_test_complete_case": 4682,
+      "sha256": "91865325cffcb23a1d710c88190dbb67b78025e4885a99cd31b3c0a6d722c415",
+      "test_ece_calibrated": 0.04,
+      "type": "logistic-v2"
+    }
+  ]
+}
