@@ -116,7 +116,10 @@ class TestApi:
         assert r.status_code == 422
 
     def test_auth_enforced_when_token_set(self, monkeypatch):
+        # Production posture (A5.4, fail-closed): CGX_AUTH_MODE=required +
+        # token set — data endpoints 401 without the token, pass with it.
         monkeypatch.setenv("CGX_API_TOKEN", "seekrit")
+        monkeypatch.setenv("CGX_AUTH_MODE", "required")
         import importlib
 
         import cgen_core.config as cfg

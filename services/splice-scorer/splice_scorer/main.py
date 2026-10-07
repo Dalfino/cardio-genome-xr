@@ -10,8 +10,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from cgen_core.audit import AuditLogger
-from cgen_core.auth import make_auth_dependency
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.config import Settings
+from cgen_core.ratelimit import wire_security
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -20,6 +21,7 @@ from splice_scorer.rules import UnparseablePosition, classify_splice_position
 SERVICE = "splice-scorer"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 app = FastAPI(
@@ -28,6 +30,7 @@ app = FastAPI(
     description="Coordinate-based splice-region evidence (advisory, research use only).",
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 
 
 class ChangeIn(BaseModel):
@@ -41,7 +44,7 @@ class BatchIn(BaseModel):
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])

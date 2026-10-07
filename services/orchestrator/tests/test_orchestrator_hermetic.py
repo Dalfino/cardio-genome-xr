@@ -212,7 +212,12 @@ def test_api_healthz(api):
     client, _ = api
     r = client.get("/healthz")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "service": "orchestrator"}
+    body = r.json()
+    # healthz discloses the auth posture honestly (A5.4); the hermetic
+    # suite boots with CGX_AUTH_MODE=off via the root conftest.
+    assert body["status"] == "ok"
+    assert body["service"] == "orchestrator"
+    assert body["auth"] == "off"
 
 
 def test_api_readyz_counts(api):

@@ -19,9 +19,10 @@ from functools import lru_cache
 from pathlib import Path
 
 from cgen_core.audit import AuditLogger
-from cgen_core.auth import make_auth_dependency
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.caching import DiskCache
 from cgen_core.config import Settings
+from cgen_core.ratelimit import wire_security
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -41,6 +42,7 @@ from structure_mapper.pdb import Structure, parse_pdb_file
 SERVICE = "structure-mapper"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -82,6 +84,7 @@ app = FastAPI(
     description="Precomputed-structure per-residue features (advisory, research use only).",
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 _cache = DiskCache(_resolve(settings.cache_root), "structure")
 
 
@@ -106,7 +109,7 @@ def _sasa_for(st: Structure, gene: str) -> dict:
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])

@@ -15,10 +15,11 @@ import os
 from pathlib import Path
 
 from cgen_core.audit import AuditLogger
-from cgen_core.auth import make_auth_dependency
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.config import Settings
 from cgen_core.fhir import build_diagnostic_report
-from fastapi import FastAPI
+from cgen_core.ratelimit import wire_security
+from fastapi import Depends, FastAPI
 from pydantic import BaseModel, Field
 
 from .calibration import Calibrator
@@ -28,6 +29,7 @@ from .rules import evaluate
 SERVICE = "acmg-aggregator"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 
 app = FastAPI(
     title="CardioGenome XR — acmg-aggregator",
@@ -38,6 +40,7 @@ app = FastAPI(
     ),
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 
 _CALIB_DIR = Path(os.environ.get("CGX_CALIB_DIR", "data/calibration"))
 calibrator = Calibrator(_CALIB_DIR / "weights.json")
@@ -68,7 +71,7 @@ def _codes_to_json(evidence: list[Code]) -> list[dict]:
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])
@@ -81,7 +84,7 @@ def readyz() -> dict:
 
 
 @app.post("/v1/variant/evidence", tags=["acmg"])
-def variant_evidence(req: VariantRequest) -> dict:
+def variant_evidence(req: VariantRequest, subject: dict = Depends(require_bearer)) -> dict:
     bundle = req.model_dump()
     evidence = evaluate(bundle)
     verdict = classify(evidence)
@@ -113,7 +116,7 @@ def variant_evidence(req: VariantRequest) -> dict:
 
 
 @app.post("/v1/variant/evidence/fhir", tags=["acmg"])
-def evidence_fhir(req: VariantRequest) -> dict:
+def evidence_fhir(req: VariantRequest, subject: dict = Depends(require_bearer)) -> dict:
     """Evidence bundle as a FHIR R4 DiagnosticReport (genomics profile)."""
     bundle = req.model_dump()
     evidence = evaluate(bundle)

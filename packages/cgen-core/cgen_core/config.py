@@ -28,6 +28,8 @@ class Settings:
     gnomad_dir: Path = Path("data/gnomad")
     model_registry_path: Path = Path("data/model_registry.json")
     api_token: str | None = None
+    auth_mode: str = "required"  # CGX_AUTH_MODE: required (fail-closed) | off
+    rate_limit: str = "120/60"  # CGX_RATE_LIMIT: <limit>/<window-s> or 'off'
     extra: dict[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -51,6 +53,8 @@ class Settings:
             gnomad_dir=Path(_env("CGX_GNOMAD_DIR", "data/gnomad")),
             model_registry_path=Path(_env("CGX_MODEL_REGISTRY", "data/model_registry.json")),
             api_token=token if token else None,
+            auth_mode=_env("CGX_AUTH_MODE", "required").strip().lower() or "required",
+            rate_limit=_env("CGX_RATE_LIMIT", "120/60").strip() or "120/60",
         )
 
 

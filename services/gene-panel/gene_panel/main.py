@@ -13,13 +13,15 @@ from functools import lru_cache
 from pathlib import Path
 
 from cgen_core.audit import AuditLogger
-from cgen_core.auth import make_auth_dependency
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.config import Settings
-from fastapi import FastAPI, HTTPException, Query
+from cgen_core.ratelimit import wire_security
+from fastapi import Depends, FastAPI, HTTPException, Query
 
 SERVICE = "gene-panel"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -80,11 +82,12 @@ app = FastAPI(
     description="ICC gene panel registry v1 (advisory, research use only).",
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])
@@ -94,7 +97,7 @@ def readyz() -> dict:
 
 
 @app.get("/v1/panel", tags=["panel"])
-def panel_summary() -> dict:
+def panel_summary(subject: dict = Depends(require_bearer)) -> dict:
     data = panel_data()
     genes = data["genes"]
     return {
@@ -120,6 +123,7 @@ def list_genes(
     category: str | None = Query(default=None, description="filter, e.g. HCM"),
     tier: int | None = Query(default=None, ge=1, le=3),
     inheritance: str | None = None,
+    subject: dict = Depends(require_bearer),
 ) -> list[dict]:
     genes = panel_data()["genes"]
     out = []
@@ -141,7 +145,7 @@ def list_genes(
 
 
 @app.get("/v1/panel/genes/{symbol}", tags=["panel"])
-def get_gene(symbol: str) -> dict:
+def get_gene(symbol: str, subject: dict = Depends(require_bearer)) -> dict:
     sym = symbol.upper()
     for g in panel_data()["genes"]:
         if g["symbol"] == sym:
@@ -151,14 +155,14 @@ def get_gene(symbol: str) -> dict:
 
 
 @app.get("/v1/panel/transcripts", tags=["panel"])
-def transcripts() -> dict:
+def transcripts(subject: dict = Depends(require_bearer)) -> dict:
     """Transcript -> symbol index (used by variant-ingest; MANE only)."""
     idx = transcript_index()
     return {"count": len(idx), "transcripts": idx}
 
 
 @app.get("/v1/panel/transcripts/{accession}", tags=["panel"])
-def transcript_lookup(accession: str) -> dict:
+def transcript_lookup(accession: str, subject: dict = Depends(require_bearer)) -> dict:
     base = accession.split(".")[0].upper()
     symbol = transcript_index().get(base)
     if symbol is None:

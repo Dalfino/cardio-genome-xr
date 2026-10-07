@@ -15,9 +15,10 @@ Normalization strategy (honest, offline-first):
 from __future__ import annotations
 
 from cgen_core.audit import AuditLogger
-from cgen_core.auth import make_auth_dependency
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.config import Settings
-from fastapi import FastAPI, HTTPException
+from cgen_core.ratelimit import wire_security
+from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .parser import parse_hgvs, parse_vcf_row
@@ -25,6 +26,7 @@ from .parser import parse_hgvs, parse_vcf_row
 SERVICE = "variant-ingest"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 
 VV_URL = "https://rest.variantvalidator.org/VariantValidator/variantvalidator/{genome}/{hgvs}/mane"
 
@@ -43,6 +45,7 @@ app = FastAPI(
     description="HGVS/VCF ingestion, parsing, and normalization (research use only).",
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 
 # Transcript index is loaded lazily from the shared panel file (same repo;
 # service-to-service HTTP orchestration arrives with `orchestrator` in A4).
@@ -96,7 +99,7 @@ def _resolve_gene(parsed: dict) -> str | None:
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])
@@ -109,7 +112,7 @@ def readyz() -> dict:
 
 
 @app.post("/v1/ingest/hgvs", tags=["ingest"])
-async def ingest_hgvs(req: HgvsRequest) -> dict:
+async def ingest_hgvs(req: HgvsRequest, subject: dict = Depends(require_bearer)) -> dict:
     try:
         parsed = parse_hgvs(req.hgvs)
     except ValueError as exc:
@@ -139,7 +142,7 @@ async def ingest_hgvs(req: HgvsRequest) -> dict:
 
 
 @app.post("/v1/ingest/vcf", tags=["ingest"])
-async def ingest_vcf(req: VcfRequest) -> dict:
+async def ingest_vcf(req: VcfRequest, subject: dict = Depends(require_bearer)) -> dict:
     records, rejected = [], []
     for row in req.rows:
         try:

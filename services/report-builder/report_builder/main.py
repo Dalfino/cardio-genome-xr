@@ -15,9 +15,10 @@ import base64
 from datetime import UTC, datetime
 
 from cgen_core.audit import AuditLogger
-from cgen_core.auth import make_auth_dependency
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.config import Settings
 from cgen_core.fhir import build_bundle_document, build_diagnostic_report
+from cgen_core.ratelimit import wire_security
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel
 
@@ -26,6 +27,7 @@ from .render import RUO_BANNER, render_evidence_report, report_sha256
 SERVICE = "report-builder"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 
 
 def _now_iso() -> str:
@@ -41,6 +43,7 @@ app = FastAPI(
     ),
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 
 
 class ReportRequest(BaseModel):
@@ -59,7 +62,7 @@ class ReportRequest(BaseModel):
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])

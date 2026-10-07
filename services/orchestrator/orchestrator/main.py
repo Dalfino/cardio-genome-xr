@@ -21,8 +21,9 @@ if str(_SERVICE_ROOT) not in sys.path:
     sys.path.insert(0, str(_SERVICE_ROOT))
 
 from cgen_core.audit import AuditLogger  # noqa: E402
-from cgen_core.auth import make_auth_dependency  # noqa: E402
+from cgen_core.auth import enforce_auth_boot, make_auth_dependency  # noqa: E402
 from cgen_core.config import Settings  # noqa: E402
+from cgen_core.ratelimit import wire_security  # noqa: E402
 from fastapi import Depends, FastAPI  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
@@ -31,6 +32,7 @@ from .pipeline import get_orchestrator  # noqa: E402
 SERVICE = "orchestrator"
 settings = Settings.from_env()
 require_bearer = make_auth_dependency(settings)
+enforce_auth_boot(settings, SERVICE)
 
 app = FastAPI(
     title="CardioGenome XR — orchestrator",
@@ -41,6 +43,7 @@ app = FastAPI(
     ),
 )
 audit = AuditLogger(settings.audit_path, SERVICE)
+wire_security(app, settings)
 
 STAGES = [
     {"n": 1, "service": "variant-ingest", "what": "strict HGVS grammar parse"},
@@ -78,7 +81,7 @@ class RunRequest(BaseModel):
 
 @app.get("/healthz", tags=["meta"])
 def healthz() -> dict:
-    return {"status": "ok", "service": SERVICE}
+    return {"status": "ok", "service": SERVICE, "auth": settings.auth_mode}
 
 
 @app.get("/readyz", tags=["meta"])

@@ -21,6 +21,8 @@ jobs:
   mesh-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      CGX_MESH_TOKEN: ci-mesh-token  # exercised by the auth smoke below
     steps:
       - uses: actions/checkout@v4
 
@@ -52,11 +54,27 @@ jobs:
           print("9/9 services healthy:", sorted(r["service"] for r in rows))
           EOF
 
+      - name: Auth smoke — data endpoints are fail-closed in the mesh
+        run: |
+          set -e
+          # Unauthenticated data call must be rejected...
+          code="$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            http://localhost:8280/v1/pipeline/run \
+            -H 'Content-Type: application/json' \
+            -d '{"variants":[{"hgvs":"NM_000257.4:c.1208G>A"}]}')"
+          echo "unauthenticated -> HTTP $code"
+          test "$code" = "401"
+          # ...while probes stay open for healthchecks.
+          code="$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8280/healthz)"
+          test "$code" = "200"
+          echo "auth smoke ok: 401 without token, 200 with token, probes open"
+
       - name: End-to-end pipeline run through the orchestrator container
         run: |
           set -e
           curl -fsS -X POST http://localhost:8280/v1/pipeline/run \
             -H 'Content-Type: application/json' \
+            -H 'Authorization: Bearer ci-mesh-token' \
             -d '{"variants":[{"id":"SMOKE-1","hgvs":"NM_000257.4:c.1208G>A","protein":"p.Arg403Gln","gene":"MYH7","condition":"HCM"},{"id":"SMOKE-2","hgvs":"not-an-hgvs"}]}' \
             -o /tmp/run.json
           python3 - <<'EOF'

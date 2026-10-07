@@ -13,6 +13,10 @@
 
 x-env: &env
   CGX_OFFLINE: "1"
+  # A5.4 fail-closed auth: services default to CGX_AUTH_MODE=required, so
+  # the mesh must carry a token. Default is a clearly-labeled dev value —
+  # override CGX_MESH_TOKEN for anything beyond a laptop demo.
+  CGX_API_TOKEN: ${CGX_MESH_TOKEN:-mesh-dev-change-me}
 
 x-health: &health
   interval: 5s
