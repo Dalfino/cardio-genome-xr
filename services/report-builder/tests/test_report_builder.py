@@ -69,6 +69,14 @@ class TestRenderDeterminism:
         html = render_evidence_report(BUNDLE)
         assert "RESEARCH USE ONLY" in html
 
+    def test_signoff_block_and_draft_watermark_present(self):
+        """A7.2/RC3: every pack carries the reviewer sign-off block and
+        renders as DRAFT until signed (SOP_HITL_REVIEW)."""
+        html = render_evidence_report(BUNDLE)
+        assert "Reviewer sign-off (required before any use)" in html
+        assert "DRAFT — NOT REVIEWED" in html
+        assert "SOP_HITL_REVIEW.md" in html
+
     def test_stub_never_rendered_as_real(self):
         bundle = dict(BUNDLE)
         bundle["esm"] = {"llr": -1.0, "is_stub": True, "backend": "deterministic-stub"}

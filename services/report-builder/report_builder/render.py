@@ -6,7 +6,9 @@ Rules that make this auditable:
 - every structure feature names its source (AFDB prediction vs PDB
   experimental fragment with resolution);
 - absent features are rendered as explicitly missing, never omitted;
-- the document footer names the provenance registries.
+- the document footer names the provenance registries;
+- every pack ships with a reviewer sign-off block and renders as DRAFT —
+  NOT REVIEWED until a qualified human signs (SOP_HITL_REVIEW, RC3).
 """
 
 from __future__ import annotations
@@ -37,6 +39,10 @@ _CSS = (
     ".miss{color:#64748b;font-style:italic}\n"
     ".footer{margin-top:1.5rem;font-size:.7rem;color:#475569;"
     "border-top:1px solid #cbd5e1;padding-top:.6rem}\n"
+    ".draft{background:#b45309;color:#fff;padding:.35rem .8rem;font-weight:600;"
+    "font-size:.75rem;display:inline-block;margin:.8rem 0 .2rem}\n"
+    ".signoff table{margin-top:.4rem}\n"
+    ".signoff .note{font-size:.72rem;color:#475569;margin:.4rem 0 0}\n"
     "code{background:#e2e8f0;padding:0 .2rem}\n"
 )
 
@@ -191,6 +197,21 @@ def render_evidence_report(bundle: dict) -> str:
 </table>
 <h2>Verdict basis</h2>
 <p>{_esc(verdict.get("basis") or "No codes asserted; default VUS.")}{conflicts}</p>
+<h2>Reviewer sign-off (required before any use)</h2>
+<div class="signoff">
+<span class="draft">DRAFT — NOT REVIEWED</span>
+<table><tr><th>Field</th><th>Reviewer entry</th></tr>
+<tr><td>Reviewer name / credentials</td><td>______________________________</td></tr>
+<tr><td>Decision</td><td>[ ] agree &nbsp; [ ] upgrade &nbsp; [ ] downgrade<br>
+[ ] VUS / insufficient evidence</td></tr>
+<tr><td>Rationale (one line)</td><td>_______________________________________________</td></tr>
+<tr><td>Date / signature</td><td>______________________________</td></tr>
+</table>
+<p class="note">Engine output is ADVISORY. This signature, not the engine, is the
+record. Disagreement protocol and reviewer qualifications:
+<code>docs/regulatory/SOP_HITL_REVIEW.md</code>. Signed packs are immutable;
+corrections are new versions, never edits.</p>
+</div>
 <div class="footer">
 Advisory only — {_esc(verdict.get("suggestion") or "uncertain_significance")}.
 Feature sources pinned in <code>data/model_registry.json</code>; dataset snapshot
