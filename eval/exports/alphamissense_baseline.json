@@ -1,0 +1,78 @@
+{
+  "task": "C11 \u2014 AlphaMissense eval-only external baseline",
+  "generated_utc": "2026-10-07T03:04:53.033140+00:00",
+  "post_hoc": true,
+  "frozen_benchmark": "eval/exports/a3_benchmark.json (v2 time-split, 7,934 variants)",
+  "join": {
+    "key": "(UniProt accession, UniProt position, wt, mt)",
+    "n_cohort_rows": 7934,
+    "n_matched": 7895,
+    "n_no_am_row": 39,
+    "n_wt_sequence_mismatch": 0,
+    "n_no_sequence_for_accession": 0,
+    "n_missing_structure_feature": 0,
+    "n_no_accession": 0,
+    "am_table_rows": 2013354
+  },
+  "circularity_caveat": "AlphaMissense was trained with ClinVar-derived labels; the truth labels here are ClinVar. This is NOT an independent baseline \u2014 shared-label leakage makes it an upper-bound context number. REVEL/CADD (independent, licensed) remain blocked on licensing.",
+  "test_pooled_primary": {
+    "n": 4645,
+    "am_auroc": [
+      0.9446042500170351,
+      0.9386845880325336,
+      0.9507298114383426
+    ],
+    "esm_auroc_same_subset": [
+      0.8863605213717646,
+      0.8767913424337026,
+      0.8955362507132307
+    ],
+    "delta_am_minus_esm_ci95": [
+      0.050601795012995554,
+      0.06709601969731105
+    ]
+  },
+  "train_context_only": {
+    "n": 3250,
+    "am_auroc": [
+      0.9436557540079559,
+      0.9339798642686402,
+      0.9526938544338696
+    ],
+    "esm_auroc_same_subset": [
+      0.8988766518060813,
+      0.8865633415890263,
+      0.910533104168893
+    ]
+  },
+  "am_class_vs_clinvar_test": {
+    "pathogenic": {
+      "PLP": 2381,
+      "BLB": 206
+    },
+    "likely-pathogenic": {
+      "PLP": 0,
+      "BLB": 0
+    },
+    "ambiguous": {
+      "PLP": 204,
+      "BLB": 137
+    },
+    "likely-benign": {
+      "PLP": 0,
+      "BLB": 0
+    },
+    "benign": {
+      "PLP": 245,
+      "BLB": 1472
+    }
+  },
+  "am_provenance": {
+    "source_url": "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_aa_substitutions.tsv.gz",
+    "source_sha256_compressed": "bc18d954a9aa6b9efab8e40d6d1912e32b774906cd3846a1f51066588e9c176d",
+    "source_sha256_decompressed": "e6b9ae6eaa8aac14085649ffe98a50bfabde025e3c691109a528cc3d2945c6fe",
+    "kept_rows": 2013354,
+    "output_sha256": "44175f45ae6d9d040ca43579fab5ff29ca05fb443d3f15f7873acf050903326a",
+    "license": "cc-by-nc-sa 4.0 \u2014 eval-only use in this repo"
+  }
+}

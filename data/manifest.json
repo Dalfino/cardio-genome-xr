@@ -466,8 +466,8 @@
       "sha256": "0af254c26129cd4da861bf0734811286e45cd2696639889defc98fa922acd01d"
     },
     "eval/golden_sets/golden50.json": {
-      "bytes": 21070,
-      "sha256": "20c52844a48d653c9c69df26614f40d191d215f78990f8872de46947dd3f1ce8"
+      "bytes": 21648,
+      "sha256": "405517f0bb52e43de50fcb6a601a22e17e9b1101ce7e4fe7a375d721eec61ac7"
     },
     "eval/golden_sets/seed_variants.json": {
       "bytes": 5039,

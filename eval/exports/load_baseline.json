@@ -1,0 +1,98 @@
+{
+  "task": "C9 \u2014 orchestrator load/perf baseline (single node, 1 uvicorn worker)",
+  "generated": "2026-10-07T04:03:26+0000",
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "cpu_count": 2
+  },
+  "server": {
+    "app": "orchestrator.main:app (in-process mesh of all 9 services)",
+    "workers": 1,
+    "auth": "required (bearer token on)",
+    "rate_limit": "off (load harness; the limiter is unit-tested separately)",
+    "offline": true
+  },
+  "workload": {
+    "source": "eval/golden_sets/golden50.json",
+    "batch_size": 10,
+    "duration_per_level_s": 20.0,
+    "levels": [
+      1,
+      4,
+      16
+    ]
+  },
+  "cold_path": {
+    "first_request_ms": 2120.3,
+    "warmup_all_50_variants_s": 73.96,
+    "note": "Per-gene lazy load (structure parse + feature build). The steady-state numbers below are WARM; production should warm the panel at deploy time (documented in the runbook)."
+  },
+  "pipeline_run": [
+    {
+      "concurrency": 1,
+      "n_requests": 2485,
+      "n_errors": 0,
+      "wall_s": 20.0,
+      "throughput_rps": 124.24,
+      "latency_ms": {
+        "p50": 5.5,
+        "p95": 14.1,
+        "p99": 14.7,
+        "max": 25.8
+      }
+    },
+    {
+      "concurrency": 4,
+      "n_requests": 2397,
+      "n_errors": 0,
+      "wall_s": 20.03,
+      "throughput_rps": 119.66,
+      "latency_ms": {
+        "p50": 29.3,
+        "p95": 61.8,
+        "p99": 70.1,
+        "max": 82.0
+      }
+    },
+    {
+      "concurrency": 16,
+      "n_requests": 2531,
+      "n_errors": 0,
+      "wall_s": 20.06,
+      "throughput_rps": 126.2,
+      "latency_ms": {
+        "p50": 120.0,
+        "p95": 204.5,
+        "p99": 238.4,
+        "max": 309.7
+      }
+    }
+  ],
+  "pipeline_report_single_html": {
+    "concurrency": 4,
+    "n_requests": 7784,
+    "n_errors": 0,
+    "wall_s": 20.01,
+    "throughput_rps": 389.07,
+    "latency_ms": {
+      "p50": 9.0,
+      "p95": 20.8,
+      "p99": 27.5,
+      "max": 75.5
+    }
+  },
+  "budget": {
+    "metric": "p95 ms, /v1/pipeline/run batch-10, concurrency 1, warm caches",
+    "budget_ms": 500,
+    "measured_ms": 14.1,
+    "verdict": "PASS"
+  },
+  "notes": [
+    "Single-node, single-worker: the documented deployment unit.",
+    "Rate limiting disabled for the harness only; auth kept ON.",
+    "Warm steady-state (feature caches hot) is the primary number;",
+    "the cold first-request cost is recorded separately above.",
+    "Numbers are for the offline-honest pipeline (no live gnomAD)."
+  ]
+}

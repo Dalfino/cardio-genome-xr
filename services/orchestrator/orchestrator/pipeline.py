@@ -88,6 +88,8 @@ class Orchestrator:
         self.repo = repo_root or REPO_ROOT
         self.settings = Settings.from_env()
         self._loaded = False
+        self._geom_cache: dict[int, tuple] = {}
+        self._frag_cache: dict[tuple, tuple] = {}
         self.src: StructureSource | None = None
         self.structures: dict[str, object] = {}
         self.corpora: dict = {}
@@ -247,6 +249,20 @@ class Orchestrator:
 
     # -- per-variant feature row (mirrors build_feature_table.py steps 1-6) ---
 
+    def _geometry(self, st):
+        """Memoized (plddt_map, relative_sasa) per structure object.
+
+        Both are whole-structure computations over thousands of residues;
+        recomputing them per request dominated warm latency (C9 finding).
+        Keyed by id(st): structures load once per process, so this is a
+        bounded cache (one entry per loaded structure).
+        """
+        cached = self._geom_cache.get(id(st))
+        if cached is None:
+            cached = (plddt_map(st), relative_sasa(st))
+            self._geom_cache[id(st)] = cached
+        return cached
+
     def feature_row(self, v: dict) -> dict:
         self._ensure_loaded()
         row = {
@@ -292,7 +308,20 @@ class Orchestrator:
         st = self.structures.get(gene or "")
         experimental_meta = None
         if st is None and p["missense"]:
-            st, experimental_meta = self.src.load_fragment_for(gene or "", acc, p["position"])
+            # C9 finding: experimental-fragment fallback re-parsed (and
+            # re-ran whole-structure geometry) on EVERY request — a 66 s
+            # tail for FBN1-sized fragments. Memoize per (gene, acc, pos);
+            # values are identical, computed once. Bounded, oldest-first.
+            fkey = (gene or "", acc, p["position"])
+            if fkey in self._frag_cache:
+                st, experimental_meta = self._frag_cache[fkey]
+            else:
+                st, experimental_meta = self.src.load_fragment_for(
+                    gene or "", acc, p["position"]
+                )
+                if len(self._frag_cache) >= 64:
+                    self._frag_cache.pop(next(iter(self._frag_cache)))
+                self._frag_cache[fkey] = (st, experimental_meta)
         if st is None:
             row["structure_available"] = False
             if p["missense"] and acc is None:
@@ -318,8 +347,7 @@ class Orchestrator:
                     row["structure_position_in_model"] = False
                     row["position_or_residue_mismatch"] = True
                 else:
-                    plddt = plddt_map(st)
-                    rel = relative_sasa(st)
+                    plddt, rel = self._geometry(st)
                     corpus = self.corpora.get(gene or "", {})
                     sfeat = {
                         "position_uniprot": resolved,

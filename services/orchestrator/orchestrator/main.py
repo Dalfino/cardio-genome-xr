@@ -20,6 +20,7 @@ _SERVICE_ROOT = Path(__file__).resolve().parents[1]
 if str(_SERVICE_ROOT) not in sys.path:
     sys.path.insert(0, str(_SERVICE_ROOT))
 
+from cgen_core import __version__ as cgen_version  # noqa: E402
 from cgen_core.audit import AuditLogger  # noqa: E402
 from cgen_core.auth import enforce_auth_boot, make_auth_dependency  # noqa: E402
 from cgen_core.config import Settings  # noqa: E402
@@ -121,6 +122,9 @@ def run(req: RunRequest, subject: dict = Depends(require_bearer)) -> dict:
             "parsed": out["n_parsed"],
             "with_evidence": out["n_with_evidence"],
             "reports": bool(req.reports),
+            # incident-scoping surface (C20): what exactly flowed through
+            "variants": [v.hgvs for v in req.variants][:500],
+            "engine_version": cgen_version,
         },
     )
     return out
@@ -136,6 +140,10 @@ def report(v: VariantIn, subject: dict = Depends(require_bearer)) -> dict:
         subject=subject.get("subject", "anonymous"),
         resource=v.hgvs,
         outcome="ok",
-        detail={"sha256": out["sha256"][:16], "codes": len(row.get("codes") or [])},
+        detail={
+            "sha256": out["sha256"][:16],
+            "codes": len(row.get("codes") or []),
+            "engine_version": cgen_version,
+        },
     )
     return out
