@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.6.0-sologreen (C9/C10/C11/C13/C18-PHI/C20 DONE: load baseline warm p95 14.1ms + 2 perf fixes; ancestry AF-sensitivity n=120; AlphaMissense 0.9446 vs ESM 0.8864 same-subset, circularity-pinned; paper draft v0.1; PHI-flow analysis; incident scoping; golden50 manifest pin regression fixed; 334 tests; commercial ~86% / clinical ~62% NO GO) |
+| Version | 0.7.0-soloboundary (C21/C22/C23/C24/C13v0.2/C14-package DONE: HL7v2 ORU^R01 export; SQLite shared-store rate limiting with 6-process budget proof; gnomAD genomes+exomes merged AF zero-drift + evidence-code invariant; remote re-synced + CI GREEN; paper v0.2 + cover letter; OSF prereg package frozen+tooled; 351 tests; commercial ~89% / clinical ~65% NO GO — **solo queue exhausted to the user boundary**) |
 | Date | 2026-10-07 |
-| Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E · **solo engineering queue exhausted to PAT/user boundaries (C9/C10/C11/C13/C18½/C20)** |
-| Track focus | Track A — CardioVar (+ CardioVarBench paper draft v0.1) |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — last push through 1d3eee2 (CI+MESH GREEN). 42 local commits ready incl. 0.6.0-sologreen; **PAT re-supplied 2026-10-07 was DEAD (API 401)** — push blocked on a fresh PAT (runbook subtree-split one-liner unchanged). GHCR images additionally need a classic PAT (write:packages). |
-| Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms). Remote push blocked on fresh PAT. |
-| Next actions | 1) **USER: re-supply GitHub PAT** (fine-grained, repo R/W; classic PAT if GHCR images wanted) → subtree-split push 42 commits → CI + mesh-auth smoke · 2) **USER: sign IEC 62304 classification record** (docs/regulatory/IEC_62304_CLASSIFICATION_RECORD.md — one signature line) · 3) **USER: OSF account (10 min) → C14 pre-registration deposit** · 4) paper polish: references + venue formatting + cover letter (solo continues) · 5) optional solo backlog: A6.2 HL7v2 flat-file export, C18 GHCR/docs-site (PAT-blocked), multi-worker shared-store rate limiting (deployment item), TTN/RYR2 structures (beyond free tier), SpliceAI, genomes+exomes merged AF · 6) everything else = EXTERNAL_PATHWAY.md (institutional) |
+| Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (PIVOT_CANDIDATE honored; calibration deployed)** · A4 mesh ✅ + FHIR E2E + HL7v2 E2E · **solo engineering queue EXHAUSTED (C1–C24 all green or operator/institutional-boundary)** |
+| Track focus | Track A — CardioVar (+ CardioVarBench paper v0.2) |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — **PAT REVIVED + SYNCED: main @ 8603585 CI GREEN (43 commits pushed 2026-10-07 after PAT came alive; first push 444f256 had CI-red ruff-format — caught + fixed same day)**. GHCR images still need a classic PAT (write:packages). |
+| Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms). Everything else remaining = operator actions + EXTERNAL_PATHWAY.md (institutional). |
+| Next actions | 1) **USER: OSF deposit** (account acquired — 5 min: `docs/OSF_DEPOSIT_GUIDE.md` web UI or `scripts/osf_deposit.py` with token) → record DOI → paper DOI-verify refs 7/13/15/17 → submit bioRxiv → npj Genomic Medicine · 2) **USER: classic PAT** (write:packages) → GHCR images + docs site · 3) **USER: sign IEC 62304 record** (one line) · 4) everything else = EXTERNAL_PATHWAY.md (institutional) — **the solo queue is exhausted; nothing engineering-side remains** |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
@@ -32,9 +32,13 @@
 - UniProt reviewed human: 82/82 accessions resolved (FBN1 = P35555, verified).
 - ClinVar variant_summary snapshot 2026-09-30 (sha256 a6a58df4…): 382,055
   panel rows / 866 two-star; **now with GRCh38 coordinate columns**.
-- gnomAD v4.1 exomes (GCS public bucket): pure-Python tabix reader
-  (`cgen_core.tabix_remote`) — golden set 37 found / 13 absent / 0
-  unresolved; .tbi hashes in manifest; strand-agnostic REF/ALT matching.
+- gnomAD v4.1 exomes+genomes (GCS public buckets): pure-Python tabix reader
+  (`cgen_core.tabix_remote`) — golden set merged report v2: 37 found
+  (21 in both callsets / 16 exomes-only / 0 genomes-only) / 13 absent in
+  both / 0 unresolved; combined AF = site-level AC/AN union (approximation
+  of the official joint AF, labeled); exomes records byte-identical to the
+  frozen v1 evidence (zero bucket drift); evidence code set invariant
+  across the upgrade; .tbi hashes in manifest.
 - AlphaFold DB: 82 genes indexed; 81 PDB files; **TTN/RYR2/FBN1 confirmed
   beyond the AFDB ~2,700 aa cutoff** (systematic boundary, not transient —
   verified live 2026-09-30). ESMAtlas/ESMFold = documented A4 alternative
@@ -125,6 +129,14 @@
    comparison is CIRCULAR (AM trains on ClinVar-derived labels) and is
    labeled as an upper-bound context in every artifact citing it. Restore
    chain in compute_runbook (1.2 GB source cached, never committed).
+15. Merged AF upgrade (2026-10-07, golden frequency source v2): combined
+   AF = (AC_ex+AC_gn)/(AN_ex+AN_gn) — a site-level union APPROXIMATING the
+   official gnomAD joint AF, never claimed to be the official number.
+   TTR Val30Met moved 0.000494 → 0.000888 (+80%, genomes carriers); 12
+   both-found variants shifted >5%; no ACMG code flipped (13 PM2 variants
+   absent in BOTH callsets). v1 report kept frozen; feature table
+   frequency blocks surgically upgraded (ESM/structure untouched);
+   orchestrator cache loader v2-aware (v1 fallback).
 
 ## Kill criteria (signed — from brief §12)
 

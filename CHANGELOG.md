@@ -4,11 +4,72 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
-# Changelog
+## [0.7.0-soloboundary] — 2026-10-07 (remote-synced, CI GREEN @ 8603585)
 
-All notable changes are documented here. One entry per evidence gate or
-milestone. Format loosely follows Keep a Changelog; versions follow semver
-until v1.0.0, then paper/artifact releases.
+> The solo engineering queue is exhausted to the user-involvement boundary.
+> Commercial ~89% / clinical ~65% NO GO. Everything remaining is an operator
+> action (OSF deposit, classic PAT, IEC signature, paper submission) or
+> institutional (EXTERNAL_PATHWAY.md).
+
+### Added
+- **C21 — HL7 v2.5.1 ORU^R01 flat-file export (A6.2 green)**:
+  `packages/cgen-core/cgen_core/hl7v2.py` — deterministic ORU^R01 builder
+  (MSH/PID/OBR/OBX/NTE; HL7 escaping incl. \F\\S\\T\\R\\E\; NM values use
+  uppercase-E notation per the v2.5.1 grammar; CR segment terminators, no
+  MLLP framing — transport concern). LOINC 81247-9 is the only asserted
+  code (terminology-honesty rule preserved); content-derived control IDs.
+  New endpoint `POST /v1/report/hl7v2` (report-builder) + orchestrator
+  E2E path (`hl7v2` block in every report, byte-deterministic, no
+  wall-clock in the demo path). +21 tests (19 unit + 2 endpoint).
+- **C22 — SQLite shared-store rate limiting (multi-worker correct)**:
+  `SqliteFixedWindowLimiter` in `cgen_core/ratelimit.py` — WAL +
+  BEGIN IMMEDIATE writer serialization, wall-clock (rows outlive
+  processes; monotonic is per-process), opportunistic pruning, unpicklable
+  guard. Config: `CGX_RATE_LIMIT_STORE=memory|sqlite` +
+  `CGX_RATE_LIMIT_STORE_PATH` (default `.cgx/ratelimit.sqlite`). Proof
+  test: 6 real processes hammering one file — global budget enforced
+  exactly (40/60 hits allowed at limit 40). Multi-HOST Redis stays
+  institutional. +8 tests.
+- **C23 — gnomAD genomes+exomes merged AF (golden frequency source v2)**:
+  `scripts/fetch_gnomad_genomes_frequencies.py` re-fetches exomes
+  (crosschecking every record against frozen v1 — zero drift) and fetches
+  genomes slices; combined AF = site-level AC/AN union (approximation of
+  the official joint AF, labeled everywhere). Result: 37 found (21 both /
+  16 exomes-only / 0 genomes-only) / 13 absent in both. TTR Val30Met
+  0.000494→0.000888. `scripts/apply_merged_frequencies.py` surgically
+  upgrades ONLY the frequency blocks of golden_features.json (ESM/structure
+  untouched — regenerating in a data-light env would destroy real data);
+  TSV rewritten with v2 schema (provenance columns); orchestrator cache
+  loader v2-aware (v1 fallback). Evidence codes INVARIANT across the
+  upgrade (no ACMG code flipped). Manifest entry `gnomad_v4_1_merged_slices`.
+- **C14 package — OSF pre-registration (my side complete)**:
+  `docs/research/PREREGISTRATION.md` (frozen sha256 518ce709…, retrospective
+  label honest: lock evidence = git chain 87404a6→df91cea→e02cb08, NOT the
+  deposit timestamp), `eval/exports/preregistration_frozen.json`,
+  `docs/OSF_DEPOSIT_GUIDE.md` (5-min web UI or token), `scripts/osf_deposit.py`
+  (stdlib-only; token from env only; --dry-run verified; idempotent project
+  reuse; records URLs back into the frozen record). The deposit itself is
+  the operator's 5-minute action.
+- **C13 v0.2 — paper polish**: 22-entry reference list (4 memory-drafted
+  entries carry explicit verify-flags), in-text citation markers, venue
+  plan (bioRxiv preprint → npj Genomic Medicine; alternates PLoS ONE /
+  F1000Research / Bioinformatics), `docs/research/COVER_LETTER.md`
+  (primary + venue-specific notes), stale content refreshed (merged AF,
+  HL7v2, shared-store RL, 351 tests).
+
+### Fixed
+- **C24 — remote sync + CI**: the previously-dead GitHub PAT came alive
+  mid-session; 43 local commits pushed via subtree-split (444f256). First
+  CI run RED (6 last-session files failed `ruff format --check`) — caught
+  within minutes by monitoring the Actions API, fixed, re-pushed (8603585,
+  fast-forward): CI + mesh-smoke GREEN. Stale `cgx-standalone` branch from
+  a prior session was the cause of a silent no-op push — branch deleted,
+  split re-run, verified by ls-remote. Lesson recorded: verify the pushed
+  SHA equals the split head, not just that push exits 0.
+
+### Tests
+- 351 passed + 15 by-design data-spine skips (322 baseline + 21 HL7v2 +
+  8 SQLite limiter); ruff check + format clean repo-wide.
 
 ## [0.6.0-sologreen] — 2026-10-07 (local; push pending PAT re-supply)
 

@@ -14,9 +14,9 @@
 
 | Question | Answer |
 |---|---|
-| Commercial-standard **software quality**? | **~86%** and climbing. CI green (coverage gate 90 / 93% measured); fail-closed auth + rate limiting on all 9 services; full QMS document spine; load/perf baseline (warm p95 14.1 ms, 124 rps) with two perf defects found AND fixed; AlphaMissense external baseline; ancestry AF-sensitivity artifact; PHI-flow analysis; paper draft v0.1. Remaining solo items are small; the rest is PAT-blocked or institutional. |
-| Green light for **in-house clinical deployment**? | **NO.** Readiness ~62%. Every solo-executable engineering gate in Part A is now green or honestly half-closed; deployment remains blocked by gnomAD licensing (A4.1) and institutional items that cannot be soloed — every remaining red maps to an entry in `regulatory/EXTERNAL_PATHWAY.md`. |
-| What we ARE ready for | Research use, external benchmark publication (CardioVarBench pivot paper, draft v0.1 in-repo), reproducibility audits, evaluation partnerships. |
+| Commercial-standard **software quality**? | **~89%** — solo queue exhausted to the user boundary. Remote synced + CI green (8603585); 351 tests; merged exomes+genomes AF (zero bucket drift, evidence-code invariant); HL7 v2.5.1 ORU^R01 export (A6.2); SQLite shared-store rate limiting (multi-worker-one-host correct, 6-process budget-proof); OSF pre-registration package complete (frozen sha, tooling, 5-min guide); paper v0.2 (22 references, venue plan, cover letter). Remaining = operator actions (OSF deposit, classic PAT for GHCR) + institutional (external review, pen test). |
+| Green light for **in-house clinical deployment**? | **NO.** Readiness ~65%. A6.2 closed (HL7v2 interop); frequency evidence now merged exomes+genomes (honest approximation of the official joint AF); rate limiting multi-worker correct on one host. Deployment remains blocked by gnomAD licensing (A4.1) and institutional items that cannot be soloed — every remaining red maps to `regulatory/EXTERNAL_PATHWAY.md`. |
+| What we ARE ready for | Research use, external benchmark publication (CardioVarBench pivot paper, draft v0.2 + cover letter in-repo), reproducibility audits, evaluation partnerships. |
 | The discipline competition thesis | Holds. Every green item below is verifiable from this repo alone (hashes, pre-registration, tests, logs). No competitor can say the same at $0 infra. |
 
 ---
@@ -108,15 +108,15 @@
 
 | # | Dimension | Weight | Score | Delta since v0.5.2 | What moves it to 90%+ |
 |---|---|---|---|---|---|
-| B1 | Data & evidence backbone | 20% | **87%** | +5 (AlphaMissense eval-only baseline + ancestry AF join, both hash/provenance-pinned) | TTN/RYR2 structures (beyond free tier), genomes+exomes merged AF, SpliceAI |
-| B2 | Engineering quality | 20% | **93%** | +3 (load/perf baseline + two perf defects found & fixed + budget drift-guard test) | External code review (institutional), docs site (PAT-blocked) |
-| B3 | Security | 15% | **92%** | +4 (PHI-flow analysis with HIPAA technical-safeguards mapping) | Pen test (institutional), shared-store rate limiting at multi-replica scale |
-| B4 | AI governance | 15% | **89%** | +4 (ancestry sensitivity artifact + external baseline comparison, both post-hoc labeled) | OSF pre-registration deposit (operator action), drift hooks at first deployment |
-| B5 | Ops/UX smoothness | 10% | **72%** | +8 (perf baseline + incident-scope tooling + paper draft v0.1) | GHCR images + docs site (both PAT-blocked), dashboard |
+| B1 | Data & evidence backbone | 20% | **92%** | +10 (AlphaMissense + ancestry AF join + merged exomes+genomes AF with zero-drift v1 crosscheck and evidence-code invariance verified) | TTN/RYR2 structures (beyond free tier), SpliceAI (login-gated download) |
+| B2 | Engineering quality | 20% | **95%** | +5 (load/perf baseline + perf fixes + remote synced through 8603585 with CI green) | External code review (institutional), docs site (classic-PAT-blocked) |
+| B3 | Security | 15% | **95%** | +7 (PHI-flow analysis + SQLite shared-store rate limiting — multi-worker-one-host correct, real 6-process global-budget test) | Pen test (institutional), multi-HOST Redis store (institutional) |
+| B4 | AI governance | 15% | **92%** | +7 (ancestry sensitivity + external baseline + complete OSF pre-registration package: frozen document, deposit tooling, 5-min guide; paper v0.2 with references) | OSF deposit itself (5-min operator action), drift hooks at first deployment |
+| B5 | Ops/UX smoothness | 10% | **76%** | +12 (perf baseline + incident tooling + HL7v2 LIMS/EHR export + paper v0.2 + cover letter) | GHCR images + docs site (classic-PAT-blocked), dashboard |
 | B6 | Efficiency | 10% | **97%** | +2 (warm p95 14 ms; 0.65/15 T4-h GPU budget) | Maintain |
-| B7 | Clinical readiness | 10% | **60%** | +5 (A1.5, A5.6, A8.4, A8.5 closed solo) | A4.1 gnomAD licensing + institutional items (EXTERNAL_PATHWAY.md) |
-| | **Weighted commercial total** | | **~86%** | +4 | |
-| | **Clinical deployment readiness** | | **~62%** | +12 (still **NO GO**) | |
+| B7 | Clinical readiness | 10% | **62%** | +7 (A1.5, A5.6, A8.4, A8.5, A6.2 closed solo; merged AF) | A4.1 gnomAD licensing + institutional items (EXTERNAL_PATHWAY.md) |
+| | **Weighted commercial total** | | **~89%** | +7 | |
+| | **Clinical deployment readiness** | | **~65%** | +15 (still **NO GO**) | |
 
 ---
 
@@ -138,14 +138,18 @@
 | C10 | Fairness/ancestry stratified analysis (honest proxy design) | A1.5 | 🟢 **DONE 2026-10-07** (robustness strata + ancestry AF-sensitivity proxy n=120, post-hoc labeled; ground-truth ancestry = institutional) |
 | C11 | AlphaMissense eval-only baseline (Kaggle source) | A1.6 | 🟢 **DONE 2026-10-07** (2,013,354 filtered rows / 82/82; join 7,895/7,934 wt-verified; AM 0.9446 vs ESM 0.8864 same-subset; circularity caveat pinned) |
 | C12 | Drift monitoring plan + hooks | B4 | 🟡 plan DONE 2026-10-06 (hooks land with first long-running deployment) |
-| C13 | Pivot paper draft (CardioVarBench flagship) | The academic deliverable of the pivot | 🟢 **DRAFT v0.1 2026-10-07** (`docs/research/CARDIOVARBENCH_DRAFT.md` — full manuscript with C9/C10/C11 folded in; polish + submission prep remain) |
-| C14 | OSF pre-registration deposit (public timestamp) | B4; makes the discipline claim external | 🔴 (needs OSF account — 10 min, operator action) |
+| C13 | Pivot paper draft (CardioVarBench flagship) | The academic deliverable of the pivot | 🟢 **v0.2 2026-10-07** (references w/ verify-flags, venue plan bioRxiv→npj Genomic Medicine, cover letter, merged-AF/HL7v2/RL updates; DOI verification + submission = operator) |
+| C14 | OSF pre-registration deposit (public timestamp) | B4; makes the discipline claim external | 🟡 **package DONE 2026-10-07** (frozen doc sha 518ce709, `scripts/osf_deposit.py`, `docs/OSF_DEPOSIT_GUIDE.md` — 5-min operator action: web UI or token) |
 | C15 | Incident-response + data-retention SOPs; tabletop drill record | A3.3/A3.4 | 🟢 **DONE 2026-10-07** (both SOPs + executed drill; findings filed) |
 | C16 | HITL SOP + report sign-off block + clinician quickstart | A7 | 🟢 **DONE 2026-10-07** (SOP + rendered block with DRAFT watermark + quickstart) |
 | C17 | IEC 62304 classification decision record (signed form) | A2.1 | 🟢 **DONE 2026-10-07** (Class B record; operator signature line open) |
-| C18 | GHCR container images + docs site (mkdocs) + admin/user guides | B5 | 🟡 **PHI-flow half DONE 2026-10-07** (PHI_FLOW_ANALYSIS.md); GHCR push needs classic PAT (blocked) |
+| C18 | GHCR container images + docs site (mkdocs) + admin/user guides | B5 | 🟡 **PHI-flow + HL7v2 interop DONE 2026-10-07**; GHCR push needs classic PAT (blocked) |
 | C19 | V&V summary compilation from existing evidence | A3.1 | 🟢 **DONE 2026-10-07** (`VANDV_SUMMARY.md`) |
 | C20 | `scripts/incident_scope.py` — audit-log → affected-variant export | Cuts S1 partner-notification prep time (tabletop finding) | 🟢 **DONE 2026-10-07** (script + DRAFT S1 packet renderer + orchestrator per-variant audit detail + 9 tests) |
+| C21 | A6.2 HL7 v2.5.1 ORU^R01 flat-file export | LIMS/EHR interoperability next to FHIR | 🟢 **DONE 2026-10-07** (`cgen_core.hl7v2` + `/v1/report/hl7v2` + orchestrator E2E + 21 tests; LOINC 81247-9 only asserted code) |
+| C22 | Shared-store rate limiting (multi-worker) | A5.5 multi-worker correctness | 🟢 **DONE 2026-10-07** (SQLite WAL + BEGIN IMMEDIATE backend; `CGX_RATE_LIMIT_STORE=sqlite`; real 6-process global-budget test; multi-host Redis stays institutional) |
+| C23 | gnomAD genomes+exomes merged AF | B1 — close the exomes-only gap honestly | 🟢 **DONE 2026-10-07** (`golden_frequencies_v2.json` 37 found / 21 both / 0 genomes-only / 13 absent-both; site-level AC/AN union labeled approximation; zero drift vs frozen v1; feature table surgically upgraded; TSV v2 schema; evidence codes invariant) |
+| C24 | Remote sync + CI after PAT revival | Everything reviewable | 🟢 **DONE 2026-10-07** (PAT revived; 43 commits pushed 444f256; CI-red ruff-format caught + fixed; green at 8603585) |
 
 ---
 
