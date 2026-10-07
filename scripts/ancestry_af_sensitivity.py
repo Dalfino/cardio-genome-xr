@@ -117,9 +117,7 @@ def main() -> None:
     print(f"sample: {len(sample)} variants {by_bucket} (seed {SEED})")
 
     vids = [int(r["vcv"].lstrip("VCV0")) for r in sample]
-    coords = clinvar_spdi_coords(
-        vids, REPO / "data/variant_coords/clinvar_cache"
-    )
+    coords = clinvar_spdi_coords(vids, REPO / "data/variant_coords/clinvar_cache")
     n_res = sum(1 for v in vids if coords.get(v))
     print(f"coords resolved: {n_res}/{len(vids)} (NCBI eutils SPDI, cached)")
 
@@ -249,8 +247,9 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(export, indent=2) + "\n", encoding="utf-8")
     print(f"found {n_found}/{len(sample)} in gnomAD; with AF {n_af}")
-    print(f"BA1 flips: {len(flips_ba1)} | BS1 flips: {len(flips_bs1)} | "
-          f"PM2 flips: {len(flips_pm2)}")
+    print(
+        f"BA1 flips: {len(flips_ba1)} | BS1 flips: {len(flips_bs1)} | PM2 flips: {len(flips_pm2)}"
+    )
     print(f"subpop AF coverage: {coverage}")
     print(f"-> {OUT}")
 

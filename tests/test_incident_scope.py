@@ -32,21 +32,44 @@ def rec(ts, event, service="orchestrator", subject="rev1", resource="", detail=N
 @pytest.fixture()
 def audit_log(tmp_path):
     lines = [
-        rec(f"2026-10-06T23:59:00{OFF}", "pipeline_run",
-            detail={"variants": ["NM_001005242.3(PKP2):c.2014-2A>G"]}),  # before window
-        rec(f"2026-10-07T09:00:00{OFF}", "pipeline_run", detail={
-            "parsed": 2, "with_evidence": 2,
-            "variants": [
-                "NM_001613.4(ACTA2):c.47G>A",
-                "NM_001005242.3(PKP2):c.2014-2A>G",
-            ],
-            "engine_version": "0.5.2"}),
-        rec(f"2026-10-07T10:30:00{OFF}", "pipeline_report", subject="rev2",
-            resource="NM_000257.3(MYH7):c.1207G>A", detail={"sha256": "ab12", "codes": 2}),
-        rec(f"2026-10-07T11:00:00{OFF}", "healthz", service="gene-panel", subject="probe",
-            resource="", outcome="ok"),
-        rec(f"2026-10-08T00:00:00{OFF}", "pipeline_run", detail={"variants": [
-            "NM_000260.4(MYBPC3):c.999G>T"]}),  # after window -> excluded
+        rec(
+            f"2026-10-06T23:59:00{OFF}",
+            "pipeline_run",
+            detail={"variants": ["NM_001005242.3(PKP2):c.2014-2A>G"]},
+        ),  # before window
+        rec(
+            f"2026-10-07T09:00:00{OFF}",
+            "pipeline_run",
+            detail={
+                "parsed": 2,
+                "with_evidence": 2,
+                "variants": [
+                    "NM_001613.4(ACTA2):c.47G>A",
+                    "NM_001005242.3(PKP2):c.2014-2A>G",
+                ],
+                "engine_version": "0.5.2",
+            },
+        ),
+        rec(
+            f"2026-10-07T10:30:00{OFF}",
+            "pipeline_report",
+            subject="rev2",
+            resource="NM_000257.3(MYH7):c.1207G>A",
+            detail={"sha256": "ab12", "codes": 2},
+        ),
+        rec(
+            f"2026-10-07T11:00:00{OFF}",
+            "healthz",
+            service="gene-panel",
+            subject="probe",
+            resource="",
+            outcome="ok",
+        ),
+        rec(
+            f"2026-10-08T00:00:00{OFF}",
+            "pipeline_run",
+            detail={"variants": ["NM_000260.4(MYBPC3):c.999G>T"]},
+        ),  # after window -> excluded
     ]
     bad_line = "{not json at all"
     p = tmp_path / "audit.jsonl"
@@ -107,13 +130,26 @@ def test_packet_is_draft_and_complete(audit_log):
 def test_cli_end_to_end(tmp_path, audit_log, capsys, monkeypatch):
     out_json = tmp_path / "scope.json"
     out_md = tmp_path / "packet.md"
-    monkeypatch.setattr(sys, "argv", [
-        "incident_scope.py", str(audit_log),
-        "--since", "2026-10-07", "--until", "2026-10-07",
-        "--event", "pipeline_run",
-        "--json", str(out_json), "--packet", str(out_md),
-        "--title", "bad model release",
-    ])
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "incident_scope.py",
+            str(audit_log),
+            "--since",
+            "2026-10-07",
+            "--until",
+            "2026-10-07",
+            "--event",
+            "pipeline_run",
+            "--json",
+            str(out_json),
+            "--packet",
+            str(out_md),
+            "--title",
+            "bad model release",
+        ],
+    )
     code = main()
     assert code == 0
     payload = json.loads(out_json.read_text())
@@ -124,7 +160,16 @@ def test_cli_end_to_end(tmp_path, audit_log, capsys, monkeypatch):
 
 
 def test_cli_exit_2_when_nothing_matched(tmp_path, audit_log, monkeypatch):
-    monkeypatch.setattr(sys, "argv", [
-        "incident_scope.py", str(audit_log), "--since", "2020-01-01", "--until", "2020-01-02",
-    ])
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "incident_scope.py",
+            str(audit_log),
+            "--since",
+            "2020-01-01",
+            "--until",
+            "2020-01-02",
+        ],
+    )
     assert main() == 2

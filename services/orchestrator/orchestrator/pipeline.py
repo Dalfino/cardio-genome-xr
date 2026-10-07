@@ -316,9 +316,7 @@ class Orchestrator:
             if fkey in self._frag_cache:
                 st, experimental_meta = self._frag_cache[fkey]
             else:
-                st, experimental_meta = self.src.load_fragment_for(
-                    gene or "", acc, p["position"]
-                )
+                st, experimental_meta = self.src.load_fragment_for(gene or "", acc, p["position"])
                 if len(self._frag_cache) >= 64:
                     self._frag_cache.pop(next(iter(self._frag_cache)))
                 self._frag_cache[fkey] = (st, experimental_meta)

@@ -53,11 +53,21 @@ def start_server() -> subprocess.Popen:
     )
     proc = subprocess.Popen(
         [
-            sys.executable, "-m", "uvicorn", "orchestrator.main:app",
-            "--port", str(PORT), "--app-dir", "services/orchestrator", "--log-level", "warning",
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "orchestrator.main:app",
+            "--port",
+            str(PORT),
+            "--app-dir",
+            "services/orchestrator",
+            "--log-level",
+            "warning",
         ],
-        cwd=REPO, env=env,
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=REPO,
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
     return proc
 
@@ -78,8 +88,9 @@ async def wait_ready(proc: subprocess.Popen) -> bool:
     return False
 
 
-async def drive_level(client: httpx.AsyncClient, level: int, payloads: list[dict],
-                      endpoint: str, duration_s: float) -> dict:
+async def drive_level(
+    client: httpx.AsyncClient, level: int, payloads: list[dict], endpoint: str, duration_s: float
+) -> dict:
     """Run at `level` concurrent workers for `duration_s` wall time.
 
     Deadline-driven: total wall time is bounded no matter how slow requests
@@ -133,11 +144,8 @@ async def drive_level(client: httpx.AsyncClient, level: int, payloads: list[dict
 
 async def run(levels: list[int], batch: int, duration_s: float) -> dict:
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))["variants"]
-    variants = [
-        {"id": v["id"], "hgvs": v["hgvs"], "gene": v.get("expected_gene")}
-        for v in golden
-    ]
-    batches = [variants[i:i + batch] for i in range(0, len(variants), batch)]
+    variants = [{"id": v["id"], "hgvs": v["hgvs"], "gene": v.get("expected_gene")} for v in golden]
+    batches = [variants[i : i + batch] for i in range(0, len(variants), batch)]
     payloads = [{"variants": b, "reports": False} for b in batches]
 
     async with httpx.AsyncClient(
@@ -229,8 +237,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--levels", default="1,4,16")
     ap.add_argument("--batch", type=int, default=10)
-    ap.add_argument("--duration", type=float, default=30.0,
-                    help="wall seconds per level")
+    ap.add_argument("--duration", type=float, default=30.0, help="wall seconds per level")
     args = ap.parse_args()
     levels = [int(x) for x in args.levels.split(",")]
 
@@ -251,8 +258,10 @@ def main() -> None:
 
     if result is not None:
         OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(f"budget verdict: {result['budget']['verdict']} "
-          f"(p95 {result['budget']['measured_ms']} ms <= {BUDGET_MS} ms)")
+    print(
+        f"budget verdict: {result['budget']['verdict']} "
+        f"(p95 {result['budget']['measured_ms']} ms <= {BUDGET_MS} ms)"
+    )
     print(f"-> {OUT}")
 
 

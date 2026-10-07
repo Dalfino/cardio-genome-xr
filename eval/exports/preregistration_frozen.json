@@ -1,0 +1,30 @@
+{
+ "artifact": "docs/research/PREREGISTRATION.md",
+ "version": "1.0.0",
+ "frozen_local": "2026-10-07",
+ "sha256": "518ce709d35acc94952784569cf4748fba184a92f135f7580a6b2a27be6d2c08",
+ "bytes": 10504,
+ "purpose": "C14 OSF deposit package — retrospective registration of the locked A3 analysis plan (lock evidence = git chain, see doc section 10)",
+ "evidence_chain": {
+  "timesplit_locked_commit": "87404a6",
+  "cohort_export_commit": "66e353c",
+  "plan_locked_commit": "df91cea",
+  "unblinded_commit": "e02cb08",
+  "calibration_deploy_commit": "4521891",
+  "remote_head_at_freeze": "444f256",
+  "frozen_benchmark_sha256_prefix": "e49cfeee18adfc9c"
+ },
+ "frozen_results_summary": {
+  "sequence_only_pooled_test_auroc": 0.8868,
+  "structure_aware_complete_case_auroc": 0.8880,
+  "delta_auroc": 0.0173,
+  "delta_ci95": [0.0011, 0.0345],
+  "ge_margin_002": false,
+  "verdict": "PIVOT_CANDIDATE"
+ },
+ "deposit_targets": [
+  "OSF registration (title/description in docs/OSF_DEPOSIT_GUIDE.md)",
+  "upload files: PREREGISTRATION.md, a3_benchmark.json, time_split_refined.json, calibration_deploy.json"
+ ],
+ "post_registration_policy": "post-hoc changes labeled alongside, never replacing, the registered result"
+}

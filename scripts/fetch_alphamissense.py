@@ -91,9 +91,11 @@ def run(out_dir: Path) -> None:
 
     feeder = _Feeder()
     req = urllib.request.Request(URL, headers={"User-Agent": "cgx/0.5 (eval-only)"})
-    with urllib.request.urlopen(req, timeout=120) as resp, gzip.GzipFile(
-        fileobj=feeder
-    ) as gz, open(tsv_path, "wb") as out:
+    with (
+        urllib.request.urlopen(req, timeout=120) as resp,
+        gzip.GzipFile(fileobj=feeder) as gz,
+        open(tsv_path, "wb") as out,
+    ):
         for chunk in iter(lambda: resp.read(CHUNK), b""):
             sha.update(chunk)
             comp_bytes += len(chunk)

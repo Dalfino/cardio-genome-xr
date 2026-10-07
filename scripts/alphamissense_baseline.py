@@ -166,9 +166,7 @@ def main() -> None:
             deltas.sort()
             out = [deltas[int(0.025 * len(deltas))], deltas[int(0.975 * len(deltas))]]
             return out
-        vals = (
-            [rr["am_score"] for rr in rows] if key == "am" else [-rr["esm_llr"] for rr in rows]
-        )
+        vals = [rr["am_score"] for rr in rows] if key == "am" else [-rr["esm_llr"] for rr in rows]
         base = auroc(vals, [y(rr) for rr in rows])
         boots = []
         for _ in range(BOOT_N):
@@ -239,15 +237,19 @@ def main() -> None:
     OUT.write_text(json.dumps(export, indent=2) + "\n", encoding="utf-8")
 
     print(f"AM table rows: {n_am_rows:,} (canonical, {len(table):,} unique keys)")
-    print(f"cohort join: {len(matched):,}/{len(joined):,} matched "
-          f"(no-row {no_am_row:,}, wt-seq mismatch {wt_mismatch:,})")
+    print(
+        f"cohort join: {len(matched):,}/{len(joined):,} matched "
+        f"(no-row {no_am_row:,}, wt-seq mismatch {wt_mismatch:,})"
+    )
     a, e = res_test["am_auroc"], res_test["esm_auroc_same_subset"]
     print(f"TEST (n={res_test['n']:,}): AM AUROC {a[0]:.4f} [{a[1]:.4f}, {a[2]:.4f}]")
     print(f"              ESM AUROC (same subset) {e[0]:.4f} [{e[1]:.4f}, {e[2]:.4f}]")
     d = res_test["delta_am_minus_esm_ci95"]
     print(f"              Δ(AM − ESM) 95% CI [{d[0]:.4f}, {d[1]:.4f}]")
-    print(f"TRAIN (n={res_train['n']:,}): AM {res_train['am_auroc'][0]:.4f} / "
-          f"ESM {res_train['esm_auroc_same_subset'][0]:.4f} (context only)")
+    print(
+        f"TRAIN (n={res_train['n']:,}): AM {res_train['am_auroc'][0]:.4f} / "
+        f"ESM {res_train['esm_auroc_same_subset'][0]:.4f} (context only)"
+    )
     print(f"-> {OUT}")
 
 
