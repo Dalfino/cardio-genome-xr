@@ -1,0 +1,1749 @@
+{
+  "task": "C10 ancestry half \u2014 AF-availability ancestry sensitivity (proxy)",
+  "post_hoc": true,
+  "design": "True ancestry-stratified AUROC needs ancestry-labeled cohorts (external). This measures the next-best honest thing: how often the AF-threshold ACMG codes (BA1/BS1/PM2_supporting) would flip if a subpopulation AF were used instead of the global AF.",
+  "sample": {
+    "seed": 20260101,
+    "n_drawn": 120,
+    "by_bucket": {
+      "test_new": 25,
+      "test_reclassified": 46,
+      "train": 49
+    },
+    "source": "eval/exports/esm2_cohort_scores.jsonl (frozen benchmark)"
+  },
+  "thresholds": {
+    "BA1_AF": 0.05,
+    "BS1_AF_dom": 0.001,
+    "PM2_rare": 0.001
+  },
+  "coverage": {
+    "coords_resolved": 120,
+    "gnomad_found": 46,
+    "with_global_af": 46,
+    "subpop_af_available": {
+      "afr": 46,
+      "amr": 46,
+      "asj": 46,
+      "eas": 46,
+      "nfe": 46,
+      "sas": 46
+    }
+  },
+  "flips": {
+    "BA1_global_to_subpop": 0,
+    "BS1_global_to_subpop": 7,
+    "PM2_rare_globally_common_in_a_subpop": 7,
+    "ba1_vcvs": [],
+    "bs1_vcvs": [
+      "VCV003354595",
+      "VCV000047002",
+      "VCV000202893",
+      "VCV000196617",
+      "VCV000191524",
+      "VCV000047334",
+      "VCV000045627"
+    ],
+    "pm2_vcvs": [
+      "VCV003354595",
+      "VCV000047002",
+      "VCV000202893",
+      "VCV000196617",
+      "VCV000191524",
+      "VCV000047334",
+      "VCV000045627"
+    ]
+  },
+  "variants": [
+    {
+      "vcv": "VCV002925547",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002733990",
+      "gene": "LMNA",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 6.91678e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 9.05464e-07,
+        "sas": 0.0
+      },
+      "max_subpop_af": 9.05464e-07,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV003775810",
+      "gene": "MYH7",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002709050",
+      "gene": "LAMP2",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 1.5507e-05,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 2.02283e-05,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.02283e-05,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV003291606",
+      "gene": "ALPK3",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 6.84073e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 2.51889e-05,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.51889e-05,
+      "max_subpop": "eas"
+    },
+    {
+      "vcv": "VCV002927559",
+      "gene": "FLNC",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 2.05266e-06,
+      "af_pop": {
+        "afr": 8.96164e-05,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 8.96164e-05,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV003895255",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV004800083",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002791562",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003516956",
+      "gene": "AKAP9",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV004087471",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003354595",
+      "gene": "FHOD3",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000232211,
+      "af_pop": {
+        "afr": 0.00182821,
+        "amr": 0.000141707,
+        "asj": 0.0,
+        "eas": 0.00357746,
+        "nfe": 9.50516e-05,
+        "sas": 1.34775e-05
+      },
+      "max_subpop_af": 0.00357746,
+      "max_subpop": "eas",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV002918338",
+      "gene": "RBM20",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 7.1459e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 2.79814e-05,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.79814e-05,
+      "max_subpop": "eas"
+    },
+    {
+      "vcv": "VCV003754046",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003757885",
+      "gene": "DSP",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV004087474",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003386613",
+      "gene": "DSP",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 1.71012e-05,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 5.03778e-05,
+        "nfe": 0.0,
+        "sas": 0.000255049
+      },
+      "max_subpop_af": 0.000255049,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV003895079",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003894677",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003635349",
+      "gene": "RYR2",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.0,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.0,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV003754061",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003894838",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV004531893",
+      "gene": "SCN5A",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV004087545",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV003894653",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_new",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000010729",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001130753",
+      "gene": "RBM20",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 4.07308e-05,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 3.97109e-05,
+        "eas": 0.0,
+        "nfe": 1.8536e-06,
+        "sas": 0.000668888
+      },
+      "max_subpop_af": 0.000668888,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV001444496",
+      "gene": "KCNQ1",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.0,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.0,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV000047002",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000200777,
+      "af_pop": {
+        "afr": 0.00624025,
+        "amr": 0.000494515,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 2.97115e-05,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.00624025,
+      "max_subpop": "afr",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV000031798",
+      "gene": "MYPN",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.46964,
+      "af_pop": {
+        "afr": 0.20055,
+        "amr": 0.415169,
+        "asj": 0.32614,
+        "eas": 0.246247,
+        "nfe": 0.494143,
+        "sas": 0.432142
+      },
+      "max_subpop_af": 0.494143,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000052942",
+      "gene": "KCNQ1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001699339",
+      "gene": "TNNT2",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000047814",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.0104159,
+      "af_pop": {
+        "afr": 0.00209118,
+        "amr": 0.00304142,
+        "asj": 0.00417113,
+        "eas": 0.0,
+        "nfe": 0.0127045,
+        "sas": 0.000510098
+      },
+      "max_subpop_af": 0.0127045,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV001074922",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002077524",
+      "gene": "LDB3",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 5.51274e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 2.30436e-05,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 6.32675e-06,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.30436e-05,
+      "max_subpop": "amr"
+    },
+    {
+      "vcv": "VCV000202893",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000304533,
+      "af_pop": {
+        "afr": 0.00020918,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.00839045,
+        "nfe": 8.09578e-06,
+        "sas": 0.000336224
+      },
+      "max_subpop_af": 0.00839045,
+      "max_subpop": "eas",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV000190642",
+      "gene": "CACNA1C",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.0,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.0,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV000566084",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000196617",
+      "gene": "FLNC",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000279096,
+      "af_pop": {
+        "afr": 0.00755675,
+        "amr": 0.000961495,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 4.58628e-05,
+        "sas": 1.15931e-05
+      },
+      "max_subpop_af": 0.00755675,
+      "max_subpop": "afr",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV001421673",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000191540",
+      "gene": "ANK2",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.00233703,
+      "af_pop": {
+        "afr": 0.000358509,
+        "amr": 0.00049195,
+        "asj": 0.00145416,
+        "eas": 0.0,
+        "nfe": 0.0028016,
+        "sas": 0.000139121
+      },
+      "max_subpop_af": 0.0028016,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000381609",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": true,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000684574",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002138663",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.0,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.0,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV000021304",
+      "gene": "JUP",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.715946,
+      "af_pop": {
+        "afr": 0.596425,
+        "amr": 0.466059,
+        "asj": 0.694778,
+        "eas": 0.364546,
+        "nfe": 0.745002,
+        "sas": 0.73249
+      },
+      "max_subpop_af": 0.745002,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000419956",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000018331",
+      "gene": "ACTC1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": true,
+      "status": "found",
+      "af_global": 4.10428e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 2.23594e-05,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 4.49635e-06,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.23594e-05,
+      "max_subpop": "amr"
+    },
+    {
+      "vcv": "VCV000915758",
+      "gene": "DES",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 2.05218e-06,
+      "af_pop": {
+        "afr": 2.98686e-05,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 8.99277e-07,
+        "sas": 1.15931e-05
+      },
+      "max_subpop_af": 2.98686e-05,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV001916236",
+      "gene": "DES",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.0,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.0,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV000226540",
+      "gene": "COL3A1",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.999466,
+      "af_pop": {
+        "afr": 0.984827,
+        "amr": 0.999039,
+        "asj": 0.996289,
+        "eas": 1.0,
+        "nfe": 0.999968,
+        "sas": 0.999965
+      },
+      "max_subpop_af": 1.0,
+      "max_subpop": "eas"
+    },
+    {
+      "vcv": "VCV001453863",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000379130",
+      "gene": "RBM20",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 7.14593e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 2.79814e-05,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.79814e-05,
+      "max_subpop": "eas"
+    },
+    {
+      "vcv": "VCV000010763",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000689585",
+      "gene": "RBM20",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 2.86703e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 2.81088e-05,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 1.85812e-06,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.81088e-05,
+      "max_subpop": "amr"
+    },
+    {
+      "vcv": "VCV000006852",
+      "gene": "PRKAG2",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000258141",
+      "gene": "FLNC",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 6.84173e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 8.99274e-07,
+        "sas": 0.0
+      },
+      "max_subpop_af": 8.99274e-07,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV002137681",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000191524",
+      "gene": "AKAP9",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000603332,
+      "af_pop": {
+        "afr": 0.0210275,
+        "amr": 0.000939093,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 3.23738e-05,
+        "sas": 0.000173905
+      },
+      "max_subpop_af": 0.0210275,
+      "max_subpop": "afr",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV0004974827",
+      "gene": "GLA",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000920435",
+      "gene": "RYR2",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000047334",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000793111,
+      "af_pop": {
+        "afr": 0.0284254,
+        "amr": 0.00136453,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 4.94699e-05,
+        "sas": 5.7967e-05
+      },
+      "max_subpop_af": 0.0284254,
+      "max_subpop": "afr",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV000014524",
+      "gene": "LMNA",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001524375",
+      "gene": "TTR",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000196888",
+      "gene": "FLNC",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.00841592,
+      "af_pop": {
+        "afr": 0.00113501,
+        "amr": 0.00552326,
+        "asj": 0.00742271,
+        "eas": 2.51889e-05,
+        "nfe": 0.00999129,
+        "sas": 0.0015187
+      },
+      "max_subpop_af": 0.00999129,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000045003",
+      "gene": "PKP2",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.00131104,
+      "af_pop": {
+        "afr": 0.000298811,
+        "amr": 0.000805081,
+        "asj": 0.0370158,
+        "eas": 0.0,
+        "nfe": 0.000421004,
+        "sas": 0.00122907
+      },
+      "max_subpop_af": 0.0370158,
+      "max_subpop": "asj"
+    },
+    {
+      "vcv": "VCV000013444",
+      "gene": "TTR",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 6.84126e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 8.99353e-07,
+        "sas": 0.0
+      },
+      "max_subpop_af": 8.99353e-07,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000053090",
+      "gene": "KCNQ1",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 6.84639e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 1.15969e-05
+      },
+      "max_subpop_af": 1.15969e-05,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV001410725",
+      "gene": "KCND3",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 6.84045e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 1.15931e-05
+      },
+      "max_subpop_af": 1.15931e-05,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV000045627",
+      "gene": "ANKRD1",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 0.000595954,
+      "af_pop": {
+        "afr": 8.96379e-05,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 2.69789e-05,
+        "sas": 0.00933593
+      },
+      "max_subpop_af": 0.00933593,
+      "max_subpop": "sas",
+      "bs1_flip": true,
+      "pm2_flip": true
+    },
+    {
+      "vcv": "VCV000191536",
+      "gene": "ANK2",
+      "label": "BLB",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "found",
+      "af_global": 1.71019e-05,
+      "af_pop": {
+        "afr": 0.000716932,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 8.99303e-07,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.000716932,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV000040566",
+      "gene": "PTPN11",
+      "label": "PLP",
+      "bucket": "test_reclassified",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000264235",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002442933",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 1.36847e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 2.31922e-05
+      },
+      "max_subpop_af": 2.31922e-05,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV000448928",
+      "gene": "RAF1",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": true,
+      "status": "found",
+      "af_global": 1.77851e-05,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.000469547,
+        "asj": 0.0,
+        "eas": 2.51889e-05,
+        "nfe": 3.59708e-06,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.000469547,
+      "max_subpop": "amr"
+    },
+    {
+      "vcv": "VCV000574697",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002747583",
+      "gene": "TGFBR2",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000201319",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001741931",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 4.79024e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 4.49797e-06,
+        "sas": 2.31895e-05
+      },
+      "max_subpop_af": 2.31895e-05,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV001014036",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000066925",
+      "gene": "LMNA",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001483582",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000625131",
+      "gene": "SMAD3",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001207695",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 4.7913e-06,
+      "af_pop": {
+        "afr": 0.000179512,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 0.0
+      },
+      "max_subpop_af": 0.000179512,
+      "max_subpop": "afr"
+    },
+    {
+      "vcv": "VCV000053060",
+      "gene": "KCNQ1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000571004",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000067887",
+      "gene": "SCN5A",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000519770",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV0004924859",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000988272",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000101327",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000861770",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000861770",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000017216",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000017216",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000200018",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000200018",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002137685",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002137685",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000987049",
+      "gene": "TPM1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000987049",
+      "gene": "TPM1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001486385",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001486385",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002691104",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 1.36883e-05,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 1.79941e-05,
+        "sas": 0.0
+      },
+      "max_subpop_af": 1.79941e-05,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000669074",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 2.05528e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 2.70037e-06,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.70037e-06,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000935238",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000935238",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000846906",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000846906",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002691137",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002691137",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000516332",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000516332",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000222604",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": true,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000222604",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": true,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000857217",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000857217",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000101176",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000101176",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001364825",
+      "gene": "LMNA",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 2.05219e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 2.69781e-06,
+        "sas": 0.0
+      },
+      "max_subpop_af": 2.69781e-06,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV000946172",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000946172",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000979205",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000979205",
+      "gene": "RYR2",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV0004959973",
+      "gene": "DES",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV0004959973",
+      "gene": "DES",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000101311",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000101311",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV0004958792",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV0004958792",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000042322",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000042322",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000224868",
+      "gene": "SKI",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000224868",
+      "gene": "SKI",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002849569",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002849569",
+      "gene": "COL3A1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000521390",
+      "gene": "MYH6",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 9.58607e-06,
+      "af_pop": {
+        "afr": 2.99133e-05,
+        "amr": 0.0,
+        "asj": 3.82614e-05,
+        "eas": 0.0,
+        "nfe": 8.99285e-06,
+        "sas": 1.1602e-05
+      },
+      "max_subpop_af": 3.82614e-05,
+      "max_subpop": "asj"
+    },
+    {
+      "vcv": "VCV001389953",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV001389953",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000192160",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 7.02635e-07,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 0.0,
+        "sas": 1.27181e-05
+      },
+      "max_subpop_af": 1.27181e-05,
+      "max_subpop": "sas"
+    },
+    {
+      "vcv": "VCV000519780",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000519780",
+      "gene": "FBN1",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV000681113",
+      "gene": "TTN",
+      "label": "BLB",
+      "bucket": "train",
+      "two_star": false,
+      "status": "found",
+      "af_global": 9.57793e-06,
+      "af_pop": {
+        "afr": 0.0,
+        "amr": 0.0,
+        "asj": 0.0,
+        "eas": 0.0,
+        "nfe": 1.25915e-05,
+        "sas": 0.0
+      },
+      "max_subpop_af": 1.25915e-05,
+      "max_subpop": "nfe"
+    },
+    {
+      "vcv": "VCV002441718",
+      "gene": "KCND3",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    },
+    {
+      "vcv": "VCV002441718",
+      "gene": "KCND3",
+      "label": "PLP",
+      "bucket": "train",
+      "two_star": false,
+      "status": "gnomad_absent"
+    }
+  ],
+  "caveats": [
+    "AF-availability proxy \u2014 NOT ancestry-stratified discrimination.",
+    "Exomes-only (AN approx 1.46M); official gnomAD AF merges genomes.",
+    "gnomAD research-only licensing: no clinical use (deployment blocker A4.1).",
+    "Subpopulation AFs are gnomAD continental labels, not individual ancestry.",
+    "Post-hoc, labeled; the frozen benchmark and its verdict are untouched."
+  ],
+  "source": {
+    "bucket_base": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/exomes",
+    "pops": [
+      "afr",
+      "amr",
+      "asj",
+      "eas",
+      "nfe",
+      "sas"
+    ]
+  }
+}

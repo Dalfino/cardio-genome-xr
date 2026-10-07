@@ -114,3 +114,43 @@ tree over it, and commit there.
 
 v0.3.0 (commit 1ebbc7a, workspace repo) is ready; CI (tests + coverage
 gate + SBOM + gitleaks + pip-audit) runs on push.
+
+## AlphaMissense eval-only baseline fetch chain (C11 — added 2026-10-07)
+
+The filtered AlphaMissense table is gitignored (derived, cc-by-nc-sa,
+eval-only). Restore chain (~3 minutes at 14 MB/s egress):
+
+```bash
+# 1) fetch the single public GCS snapshot to the cache dir (never committed)
+mkdir -p data/cache/alphamissense
+curl -s --retry 3 -o data/cache/alphamissense/AlphaMissense_aa_substitutions.tsv.gz \
+  "https://storage.googleapis.com/dm_alphamissense/AlphaMissense_aa_substitutions.tsv.gz"
+gzip -t data/cache/alphamissense/AlphaMissense_aa_substitutions.tsv.gz   # integrity
+
+# 2) filter to the panel's UniProt accessions (zcat + grep -F, C-speed)
+bash scripts/filter_am_local.sh
+#    -> data/alphamissense/panel_aa_substitutions.tsv.gz + .meta.json
+#    (2,013,354 canonical rows / 82/82 accessions as of 2026-10-07;
+#     source sha256 in the meta; license cc-by-nc-sa, eval-only)
+
+# 3) join to the frozen benchmark + AUROC comparison (circularity caveat in
+#    the export itself)
+python scripts/alphamissense_baseline.py
+#    -> eval/exports/alphamissense_baseline.json (committed)
+```
+
+The snapshot is UniProt-keyed (uniprot_id, protein_variant, am_pathogenicity,
+am_class) — NOT the ENST/genomic file; the join runs through
+(acc, pos_uniprot, wt, mt) with wt-verification against the committed
+UniProt sequences (0 mismatches on 7,895/7,934).
+
+## Ancestry AF sensitivity fetch (C10 ancestry half — added 2026-10-07)
+
+`scripts/ancestry_af_sensitivity.py` samples the frozen benchmark (seed
+20260101), resolves coordinates via NCBI eutils SPDI (cached under
+data/variant_coords/clinvar_cache), and range-fetches per-subpopulation AFs
+from the gnomAD v4.1 exomes bucket (tabix indexes cached under
+data/cache/tabix — first run pays one multi-MB index per chromosome, ~12 s
+per variant; resumable via data/cache/ancestry_checkpoint.json, re-run until
+the progress line reaches n/n). Export:
+eval/exports/ancestry_af_sensitivity.json (committed, post-hoc labeled).

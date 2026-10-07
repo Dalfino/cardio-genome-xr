@@ -6,20 +6,20 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.5.2-qms (fail-closed auth+ratelimit all 9 services; QMS spine C15/C16/C17/C19; sign-off block; fairness robustness strata; 310 tests; commercial ~82% / clinical ~50% NO GO) |
+| Version | 0.6.0-sologreen (C9/C10/C11/C13/C18-PHI/C20 DONE: load baseline warm p95 14.1ms + 2 perf fixes; ancestry AF-sensitivity n=120; AlphaMissense 0.9446 vs ESM 0.8864 same-subset, circularity-pinned; paper draft v0.1; PHI-flow analysis; incident scoping; golden50 manifest pin regression fixed; 334 tests; commercial ~86% / clinical ~62% NO GO) |
 | Date | 2026-10-07 |
-| Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E |
-| Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — last push through 1d3eee2 (CI+MESH GREEN). 41 local commits ready incl. 0.5.2-qms; **PAT re-supplied 2026-10-07 was DEAD (API 401)** — push blocked on a fresh PAT (runbook subtree-split one-liner unchanged). GHCR images additionally need a classic PAT (write:packages). |
+| Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E · **solo engineering queue exhausted to PAT/user boundaries (C9/C10/C11/C13/C18½/C20)** |
+| Track focus | Track A — CardioVar (+ CardioVarBench paper draft v0.1) |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — last push through 1d3eee2 (CI+MESH GREEN). 42 local commits ready incl. 0.6.0-sologreen; **PAT re-supplied 2026-10-07 was DEAD (API 401)** — push blocked on a fresh PAT (runbook subtree-split one-liner unchanged). GHCR images additionally need a classic PAT (write:packages). |
 | Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms). Remote push blocked on fresh PAT. |
-| Next actions | 1) **USER: re-supply GitHub PAT** (fine-grained, repo R/W; classic PAT if GHCR images wanted) → subtree-split push 41 commits → CI + mesh-auth smoke · 2) **USER: sign IEC 62304 classification record** (docs/regulatory/IEC_62304_CLASSIFICATION_RECORD.md — one signature line) · 3) **USER: OSF account (10 min) → C14 pre-registration deposit** · 4) C9 load/perf baseline · 5) C11 AlphaMissense eval-only baseline (Kaggle token VERIFIED working 2026-10-07; cc-by-nc-sa, eval-only) · 6) C10 ancestry half (per-variant gnomAD AF join) · 7) C13 CardioVarBench paper draft · 8) C20 incident-scope script · 9) fairness/paper numbers all post-hoc labeled |
+| Next actions | 1) **USER: re-supply GitHub PAT** (fine-grained, repo R/W; classic PAT if GHCR images wanted) → subtree-split push 42 commits → CI + mesh-auth smoke · 2) **USER: sign IEC 62304 classification record** (docs/regulatory/IEC_62304_CLASSIFICATION_RECORD.md — one signature line) · 3) **USER: OSF account (10 min) → C14 pre-registration deposit** · 4) paper polish: references + venue formatting + cover letter (solo continues) · 5) optional solo backlog: A6.2 HL7v2 flat-file export, C18 GHCR/docs-site (PAT-blocked), multi-worker shared-store rate limiting (deployment item), TTN/RYR2 structures (beyond free tier), SpliceAI, genomes+exomes merged AF · 6) everything else = EXTERNAL_PATHWAY.md (institutional) |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
 
 | Gate | Status |
 |---|---|
-| P0: fresh-clone bootstrap green | ✅ **289/289 tests** offline suite (+15 data-spine drift-guard skips by design), ruff clean, **CI GREEN on remote (a0e82d4): coverage gate ≥90 (93% measured) + gitleaks + pip-audit**. Hermetic mini-spine suites keep the orchestrator + structure-mapper serving paths exercised in data-light CI. |
+| P0: fresh-clone bootstrap green | ✅ **334/334 tests** offline suite (310 + 15 data-spine skips by design when the spine is absent; spine-restored runs all green) + 3 new artifacts drift-guarded (load baseline, incident scope, manifest pin), ruff clean, **CI GREEN on remote (a0e82d4): coverage gate ≥90 (93% measured) + gitleaks + pip-audit**. Hermetic mini-spine suites keep the orchestrator + structure-mapper serving paths exercised in data-light CI. **DR drill 2026-10-07: spine wiped → restore 118/118 manifest MATCH → 334 tests green.** |
 | A1: golden 50-variant set ingests + normalizes reproducibly | ✅ 50/50 parse deterministic; seed set v1.2.0 (PKP2 remapped to MANE Select; rebuilt + parity-verified 304/304) |
 | A2: feature table complete for golden set | ✅ REAL DATA: 46 missense resolved; **41 real ESM-2 3B LLRs** (0 stubs); 43 structure+hotspot (GLA restored, 0 mismatches); 37 gnomAD AFs; 0 fabricated |
 | A3-partial: evidence table | ✅ golden_evidence.json: 48/50 with ≥1 ACMG code (PM1 40, PS3_supporting 25, PM2_supporting 13, PP3 8, BS1 1, PVS1_supporting 1); rebuilt + orchestrator-parity-locked (drift-guard test) |
@@ -107,6 +107,24 @@
    mechanisms in dedicated unit tests — the opt-out is the documented
    escape hatch, not a backdoor. Rate limiting is in-process (single-worker
    correct; multi-replica needs a shared store — deployment item).
+12. Perf memoizations (2026-10-07, C9 finding): the orchestrator now
+   memoizes whole-structure geometry (plddt_map + relative_sasa per
+   structure object) and the experimental-fragment fallback (per
+   gene/acc/position, 64-entry bounded LRU). Values are IDENTICAL — only
+   recomputation is eliminated (verified: 334 tests incl. golden parity
+   drift-guards). Without these, warm batch-10 latency was ~3 s with a 66 s
+   FBN1-fragment tail; with them, p95 14.1 ms.
+13. golden50.json manifest pin regression (fixed 2026-10-07): commit
+   9267841 (PKP2 remap, golden v1.2.0) claimed a "spine re-pin" but never
+   updated the manifest's golden50.json entry — caught by the restore
+   verifier during the DR drill; re-pinned to the committed file (sha
+   405517f0bb52, 21,648 bytes). Lesson: commit messages are not evidence;
+   the verifier is.
+14. AlphaMissense data (2026-10-07): eval-only (cc-by-nc-sa), joined via
+   (UniProt acc, pos, wt, mt) — 7,895/7,934 matched, 0 wt mismatches. The
+   comparison is CIRCULAR (AM trains on ClinVar-derived labels) and is
+   labeled as an upper-bound context in every artifact citing it. Restore
+   chain in compute_runbook (1.2 GB source cached, never committed).
 
 ## Kill criteria (signed — from brief §12)
 

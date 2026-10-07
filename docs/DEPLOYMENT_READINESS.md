@@ -14,9 +14,9 @@
 
 | Question | Answer |
 |---|---|
-| Commercial-standard **software quality**? | **~82%** and climbing. CI green (coverage gate 90 / 93% measured); fail-closed auth + rate limiting on all 9 services (mesh-auth smoke in CI); full QMS document spine (V&V summary, SOPs, IEC 62304 decision); fairness robustness strata computed. Remaining: load/perf baseline, PHI-flow doc, GHCR/docs site, external review. |
-| Green light for **in-house clinical deployment**? | **NO.** Readiness ~50%. The scientific core, security posture, and QMS artifacts are green; deployment remains blocked by gnomAD licensing (A4.1), PHI-flow mapping, load baseline, and institutional items that cannot be soloed — every remaining red maps to an entry in `regulatory/EXTERNAL_PATHWAY.md`. |
-| What we ARE ready for | Research use, external benchmark publication (CardioVarBench pivot paper), reproducibility audits, evaluation partnerships. |
+| Commercial-standard **software quality**? | **~86%** and climbing. CI green (coverage gate 90 / 93% measured); fail-closed auth + rate limiting on all 9 services; full QMS document spine; load/perf baseline (warm p95 14.1 ms, 124 rps) with two perf defects found AND fixed; AlphaMissense external baseline; ancestry AF-sensitivity artifact; PHI-flow analysis; paper draft v0.1. Remaining solo items are small; the rest is PAT-blocked or institutional. |
+| Green light for **in-house clinical deployment**? | **NO.** Readiness ~62%. Every solo-executable engineering gate in Part A is now green or honestly half-closed; deployment remains blocked by gnomAD licensing (A4.1) and institutional items that cannot be soloed — every remaining red maps to an entry in `regulatory/EXTERNAL_PATHWAY.md`. |
+| What we ARE ready for | Research use, external benchmark publication (CardioVarBench pivot paper, draft v0.1 in-repo), reproducibility audits, evaluation partnerships. |
 | The discipline competition thesis | Holds. Every green item below is verifiable from this repo alone (hashes, pre-registration, tests, logs). No competitor can say the same at $0 infra. |
 
 ---
@@ -33,8 +33,8 @@
 | A1.2 | Pre-registered benchmark executed | 🟢 | `eval/exports/a3_benchmark.json`: AUROC **0.8868** [windowed ESM, 7,934 variants]; struct ΔAUROC **+0.0173** CI [0.0011, 0.0345] — below the 0.02 pre-registered margin → **PIVOT_CANDIDATE honored** (kill criteria did their job). |
 | A1.3 | Time-split v2 locked | 🟢 | VCV LastEvaluated ≤ 2023-12-31 train / 2024+ test; decision record in PAPER_A.md locked **before** unblinding; leakage self-caught pre-publication. |
 | A1.4 | v1-rule sensitivity analysis | 🟢 | `eval/exports/a3_v1_sensitivity.json` (post-hoc, labeled): v1 record-touch rule seq AUROC 0.8979; structure ΔAUROC +0.0461 CI [0.0347, 0.0574] — reported alongside the frozen v2 primary (PIVOT_CANDIDATE stands). |
-| A1.5 | Fairness / ancestry stratification | 🟡 **[solo continues]** | **Robustness half DONE 2026-10-07** (`fairness_stratification.json`, post-hoc labeled): pooled test 0.8868 == frozen benchmark (sanity ✓); stable across buckets (new 0.8888 / reclassified 0.8860) and two-star status (0.8896 vs 0.8867); large per-gene spread (FBN1 0.991 vs ANK2 0.506, wide CI) — honest gene-dependence finding. **Ancestry half remains queued**: needs per-variant gnomAD AF join (proxy) + external cohorts for ground truth. |
-| A1.6 | External baselines (REVEL/CADD/AlphaMissense) | 🔴 **[solo]** | Eval-only comparison table. REVEL/CADD are licensed downloads — blocked on licensing; AlphaMissense cc-by-nc-sa via Kaggle is feasible (C11). |
+| A1.5 | Fairness / ancestry stratification | 🟢 **[solo done 2026-10-07]** | Robustness strata (`fairness_stratification.json`: bucket/two-star/gene + bootstrap CIs, sanity-pinned) **and** the ancestry AF-availability proxy (`ancestry_af_sensitivity.json`: n=120 seeded sample, 7 BS1 + 7 PM2 flips / 0 BA1 among 46 AF-informative, post-hoc labeled). Ground-truth ancestry stratification remains institutional (ancestry-labeled cohorts do not exist in public data) — stated in every artifact. |
+| A1.6 | External baselines (REVEL/CADD/AlphaMissense) | 🟡 | **AlphaMissense DONE 2026-10-07 (eval-only, cc-by-nc-sa)**: joined 7,895/7,934 (wt-verified, 0 mismatch); test AUROC 0.9446 [0.939, 0.951] vs ESM-same-subset 0.8864 — reported as a CIRCULAR upper-bound context (ClinVar-trained), caveat travels in the export. REVEL/CADD remain license-blocked (documented, not approximated). |
 | A1.7 | Prospective validation | 🔴 **[institutional]** | Needs a lab partner running the engine alongside standard care for N cases. |
 
 ### A2. Regulatory
@@ -73,7 +73,7 @@
 | A5.3 | SBOM | 🟢 | CycloneDX SBOM in CI (per run) AND attached to the v0.5.1 release asset. |
 | A5.4 | Auth enforced by default | 🟢 | **C8 DONE 2026-10-07**: fail-closed — `CGX_AUTH_MODE=required` default, boot refuses without token (verified live), every /v1 route guarded on all 9 services, mesh-auth smoke in CI, honest `off` escape hatch for hermetic tests. |
 | A5.5 | Rate limiting | 🟢 | **C8 DONE 2026-10-07**: `cgen_core/ratelimit` — per-IP fixed-window, default 120/60, 429 + Retry-After + X-RateLimit headers, probes exempt, 10 dedicated tests. |
-| A5.6 | PHI-flow security assessment | 🔴 **[solo to draft]** | Threat model exists (`CYBERSECURITY_THREAT_MODEL.md`); PHI-flow mapping for a deployment context does not. Next solo item after C9. |
+| A5.6 | PHI-flow security assessment | 🟢 | **DONE 2026-10-07 (solo-drafted)**: `docs/regulatory/PHI_FLOW_ANALYSIS.md` — deployment-context PHI inventory, flow map, store-by-store disposition, HIPAA 164.312 technical-safeguards mapping, honest gap list (encryption-at-rest / identity / BAA = institutional). |
 | A5.7 | Penetration test | 🔴 **[institutional]** | External tester. |
 
 ### A6. Clinical integration
@@ -99,24 +99,24 @@
 | A8.1 | Install/restore runbook | 🟢 | `make install && make restore-data && make test && make demo` — verified by use after environment wipes. |
 | A8.2 | Monitoring / alerting | 🟡 | Health endpoints + compose healthchecks + drift plan (docs/MONITORING_DRIFT.md); no metrics/alerting stack yet. |
 | A8.3 | Docker mesh E2E | 🟢 | docker-compose.yml + mesh-smoke CI job: build 9 images, up --wait, 9/9 healthz, orchestrator E2E run (data-light honest mode). GREEN 2026-10-06. |
-| A8.4 | Load/perf baseline | 🔴 **[solo]** | Green = p95 latency + throughput numbers for the mesh. |
-| A8.5 | DR drill | 🟡 | Restore path tested repeatedly (env wipes); full DR runbook not drilled. |
+| A8.4 | Load/perf baseline | 🟢 | **DONE 2026-10-07 (C9)**: `eval/exports/load_baseline.json` — warm batch-10 p50 5.5 / p95 14.1 / p99 14.7 ms at 124 rps (c=1..16, 0 errors); single-variant HTML pack p95 20.8 ms at 389 rps; cold warm-up 74 s documented; budget drift-guard test pins the artifact. The baseline itself found and fixed two whole-structure recomputation defects (566x warm speedup, 66 s FBN1 fragment tail eliminated). |
+| A8.5 | DR drill | 🟢 | **Executed 2026-10-07 by disaster**: sandbox spine wipe → `make restore-data` → manifest 118/118 MATCH → 334 tests green → demo load verified. Timings + procedure in the runbook; the restore path is the recovery and it is exercised, not assumed. |
 
 ---
 
 ## PART B — Commercial software quality (weighted dimensions)
 
-| # | Dimension | Weight | Score | Delta since v0.5.1 | What moves it to 90%+ |
+| # | Dimension | Weight | Score | Delta since v0.5.2 | What moves it to 90%+ |
 |---|---|---|---|---|---|
-| B1 | Data & evidence backbone | 20% | **82%** | +0 (fairness robustness strata add depth; ancestry join + TTN/RYR2 structures still open) | TTN/RYR2 structures (ESMFold), genomes+exomes merged AF, SpliceAI, per-variant AF join |
-| B2 | Engineering quality | 20% | **90%** | +0 | Load tests, external review, docs site |
-| B3 | Security | 15% | **88%** | +26 (auth fail-closed default-on + rate limiting + mesh-auth smoke, 2026-10-07) | PHI-flow doc (A5.6), pen test (institutional), shared-store rate limiting at multi-replica scale |
-| B4 | AI governance | 15% | **85%** | +5 (fairness robustness strata, post-hoc labeled, sanity-pinned to frozen benchmark) | OSF deposit, ancestry half of A1.5, drift hooks, external baselines |
-| B5 | Ops/UX smoothness | 10% | **64%** | +0 (C16 docs land here next release) | GHCR images, docs site, dashboard, load baseline |
-| B6 | Efficiency | 10% | **95%** | +0 | Maintain |
-| B7 | Clinical readiness | 10% | **55%** | +10 (QMS spine: SOPs, IEC decision, V&V, HITL + sign-off, clinician docs) | A4.1 gnomAD licensing + institutional items (all mapped in EXTERNAL_PATHWAY.md) |
-| | **Weighted commercial total** | | **~82%** | +9 | |
-| | **Clinical deployment readiness** | | **~50%** | +10 (still **NO GO**) | |
+| B1 | Data & evidence backbone | 20% | **87%** | +5 (AlphaMissense eval-only baseline + ancestry AF join, both hash/provenance-pinned) | TTN/RYR2 structures (beyond free tier), genomes+exomes merged AF, SpliceAI |
+| B2 | Engineering quality | 20% | **93%** | +3 (load/perf baseline + two perf defects found & fixed + budget drift-guard test) | External code review (institutional), docs site (PAT-blocked) |
+| B3 | Security | 15% | **92%** | +4 (PHI-flow analysis with HIPAA technical-safeguards mapping) | Pen test (institutional), shared-store rate limiting at multi-replica scale |
+| B4 | AI governance | 15% | **89%** | +4 (ancestry sensitivity artifact + external baseline comparison, both post-hoc labeled) | OSF pre-registration deposit (operator action), drift hooks at first deployment |
+| B5 | Ops/UX smoothness | 10% | **72%** | +8 (perf baseline + incident-scope tooling + paper draft v0.1) | GHCR images + docs site (both PAT-blocked), dashboard |
+| B6 | Efficiency | 10% | **97%** | +2 (warm p95 14 ms; 0.65/15 T4-h GPU budget) | Maintain |
+| B7 | Clinical readiness | 10% | **60%** | +5 (A1.5, A5.6, A8.4, A8.5 closed solo) | A4.1 gnomAD licensing + institutional items (EXTERNAL_PATHWAY.md) |
+| | **Weighted commercial total** | | **~86%** | +4 | |
+| | **Clinical deployment readiness** | | **~62%** | +12 (still **NO GO**) | |
 
 ---
 
@@ -134,18 +134,18 @@
 | C6 | Tag + GitHub Release (+ CHANGELOG, SBOM attached) | Release engineering = commercial hygiene | 🟢 **DONE 2026-10-06** (tag v0.5.1-v2deploy + release + CycloneDX SBOM asset) |
 | C7 | docker compose mesh smoke test | A8.3; "9 services" must run as a stack once | 🟢 **DONE 2026-10-06** (mesh-smoke GREEN; + auth smoke 2026-10-07) |
 | C8 | Auth default-on + rate limiting | A5.4/A5.5 | 🟢 **DONE 2026-10-07** (fail-closed boot verified live; 9/9 services; +20 tests; CI mesh-auth smoke) |
-| C9 | Load/perf harness + baseline numbers | A8.4 | 🔴 next up |
-| C10 | Fairness/ancestry stratified analysis (honest proxy design) | A1.5; first-class paper claim | 🟡 **HALF DONE 2026-10-07** (robustness strata: bucket/two-star/gene + bootstrap CIs, sanity-pinned; ancestry half needs per-variant AF join — queued) |
-| C11 | AlphaMissense eval-only baseline (Kaggle source) | A1.6 without licensing problems | 🔴 (Kaggle token verified working 2026-10-07) |
+| C9 | Load/perf harness + baseline numbers | A8.4 | 🟢 **DONE 2026-10-07** (warm p95 14.1 ms, 124 rps, 0 errors; budget PASS; found+fixed 2 perf defects) |
+| C10 | Fairness/ancestry stratified analysis (honest proxy design) | A1.5 | 🟢 **DONE 2026-10-07** (robustness strata + ancestry AF-sensitivity proxy n=120, post-hoc labeled; ground-truth ancestry = institutional) |
+| C11 | AlphaMissense eval-only baseline (Kaggle source) | A1.6 | 🟢 **DONE 2026-10-07** (2,013,354 filtered rows / 82/82; join 7,895/7,934 wt-verified; AM 0.9446 vs ESM 0.8864 same-subset; circularity caveat pinned) |
 | C12 | Drift monitoring plan + hooks | B4 | 🟡 plan DONE 2026-10-06 (hooks land with first long-running deployment) |
-| C13 | Pivot paper draft (CardioVarBench flagship) | The academic deliverable of the pivot | 🔴 outline in PAPER_A.md |
+| C13 | Pivot paper draft (CardioVarBench flagship) | The academic deliverable of the pivot | 🟢 **DRAFT v0.1 2026-10-07** (`docs/research/CARDIOVARBENCH_DRAFT.md` — full manuscript with C9/C10/C11 folded in; polish + submission prep remain) |
 | C14 | OSF pre-registration deposit (public timestamp) | B4; makes the discipline claim external | 🔴 (needs OSF account — 10 min, operator action) |
 | C15 | Incident-response + data-retention SOPs; tabletop drill record | A3.3/A3.4 | 🟢 **DONE 2026-10-07** (both SOPs + executed drill; findings filed) |
 | C16 | HITL SOP + report sign-off block + clinician quickstart | A7 | 🟢 **DONE 2026-10-07** (SOP + rendered block with DRAFT watermark + quickstart) |
 | C17 | IEC 62304 classification decision record (signed form) | A2.1 | 🟢 **DONE 2026-10-07** (Class B record; operator signature line open) |
-| C18 | GHCR container images + docs site (mkdocs) + admin/user guides | B5 | 🔴 (GHCR push needs classic PAT — current fine-grained PAT can't) |
+| C18 | GHCR container images + docs site (mkdocs) + admin/user guides | B5 | 🟡 **PHI-flow half DONE 2026-10-07** (PHI_FLOW_ANALYSIS.md); GHCR push needs classic PAT (blocked) |
 | C19 | V&V summary compilation from existing evidence | A3.1 | 🟢 **DONE 2026-10-07** (`VANDV_SUMMARY.md`) |
-| C20 | `scripts/incident_scope.py` — audit-log → affected-variant export | Cuts S1 partner-notification prep time (tabletop finding) | 🔴 filed 2026-10-07 |
+| C20 | `scripts/incident_scope.py` — audit-log → affected-variant export | Cuts S1 partner-notification prep time (tabletop finding) | 🟢 **DONE 2026-10-07** (script + DRAFT S1 packet renderer + orchestrator per-variant audit detail + 9 tests) |
 
 ---
 

@@ -4,6 +4,74 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
+# Changelog
+
+All notable changes are documented here. One entry per evidence gate or
+milestone. Format loosely follows Keep a Changelog; versions follow semver
+until v1.0.0, then paper/artifact releases.
+
+## [0.6.0-sologreen] — 2026-10-07 (local; push pending PAT re-supply)
+
+### Added
+- **C9 load/perf baseline (A8.4 -> green)**: `scripts/load_baseline.py` —
+  deadline-driven async harness (uvicorn server, token auth ON, limiter off
+  for the harness), cold/warm separated, budget drift-guard test
+  (tests/test_load_baseline.py). Export `eval/exports/load_baseline.json`:
+  warm batch-10 p50 5.5 / p95 14.1 / p99 14.7 ms at 124 rps (c=1..16,
+  0 errors); single-variant HTML pack p95 20.8 ms at 389 rps; cold warm-up
+  74 s / 50 variants documented as a deploy-time step.
+- **TWO perf defects found BY the baseline and fixed** (values identical,
+  recomputation eliminated; 334 tests incl. golden parity green):
+  whole-structure geometry (plddt_map + relative_sasa = Shrake-Rupley over
+  every atom) was recomputed per request -> memoized per structure
+  (warm p50 2952 ms -> 5.5 ms); experimental-fragment fallback re-parsed
+  PDBs per request (FBN1 66 s tail, deterministic) -> bounded memo per
+  (gene, acc, pos).
+- **C20 incident scoping**: `scripts/incident_scope.py` — audit-log ->
+  affected-variant/gene/service export + DRAFT S1 partner-notification
+  packet (SOP_INCIDENT_RESPONSE cross-refs; auto-generated text never
+  notifies). Orchestrator audit detail now carries the per-variant list
+  (capped 500) + engine version. 9 tests incl. CLI end-to-end.
+- **C11 AlphaMissense eval-only baseline (A1.6 feasible third -> done)**:
+  1.2 GB GCS snapshot streamed + UniProt-keyed filter (2,013,354 canonical
+  rows / 82/82 panel accessions; provenance meta with source+output
+  sha256); joined to the frozen benchmark via (acc, pos, wt, mt):
+  7,895/7,934 matched, 0 wt mismatches, 39 no-row. TEST (n=4,645):
+  AM 0.9446 [0.9387, 0.9507] vs ESM-same-subset 0.8864 [0.8768, 0.8955];
+  Delta 95% CI [0.0506, 0.0671]. CIRCULARITY caveat (AM is ClinVar-trained;
+  our truth is ClinVar -> upper-bound context, not a peer) travels in the
+  export. Fetch/restore chain in compute_runbook.
+- **C10 ancestry half (A1.5 -> green with documented institutional
+  remainder)**: `scripts/ancestry_af_sensitivity.py` — seeded stratified
+  sample (n=120; seed 20260101), NCBI eutils SPDI coords (120/120),
+  gnomAD v4.1 per-subpopulation AFs (resumable, checkpointed). Finding:
+  among 46 AF-informative variants, BA1 flips 0, BS1 flips 7, PM2 flips 7
+  -> 15% of frequency evidence is ancestry-sensitive at serving
+  thresholds. Post-hoc labeled; proxy design stated in the artifact.
+- **C13 paper draft v0.1**: `docs/research/CARDIOVARBENCH_DRAFT.md` — full
+  manuscript (abstract, methods incl. locked splits + leak self-catch,
+  results with C9/C10/C11 folded in, discussion, limitations, availability).
+- **C18 PHI-flow half (A5.6 -> green)**:
+  `docs/regulatory/PHI_FLOW_ANALYSIS.md` — deployment-context PHI
+  inventory, flow map, store-by-store disposition, HIPAA 164.312
+  technical-safeguards mapping, honest institutional gap list, and one
+  queued hardening decision (audit variant-detail hashing mode).
+
+### Fixed
+- **golden50.json manifest pin regression**: commit 9267841 claimed a
+  "spine re-pin" it never performed (manifest still pinned the v1.1 file);
+  caught by the restore verifier during the 2026-10-07 DR drill; re-pinned
+  to the committed v1.2.0 file. Restore now verifies 118/118 MATCH.
+
+### Changed
+- DR drill (A8.5 -> green): spine wiped by environment -> restore-data ->
+  118/118 manifest MATCH -> 334 tests green. The recovery path is exercised,
+  not assumed.
+- Readiness scorecard: commercial **~82% -> ~86%**, clinical **~50% -> ~62%
+  (still NO GO)**. Solo queue now exhausted to PAT/user boundaries:
+  remaining reds are C14 (OSF, operator), C18 GHCR/docs-site (PAT), and
+  institutional items (EXTERNAL_PATHWAY.md).
+
 ## [0.5.2-qms] — 2026-10-07 (local; push pending PAT re-supply)
 
 ### Added
