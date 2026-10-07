@@ -4,6 +4,44 @@ All notable changes are documented here. One entry per evidence gate or
 milestone. Format loosely follows Keep a Changelog; versions follow semver
 until v1.0.0, then paper/artifact releases.
 
+## [0.5.2-qms] — 2026-10-07 (local; push pending PAT re-supply)
+
+### Added
+- **A5.4/A5.5 security posture (C8)**: fail-closed auth —
+  `CGX_AUTH_MODE=required` is the DEFAULT; a service booting without
+  `CGX_API_TOKEN` refuses to start (verified live); every `/v1` route on
+  all 9 services guarded (9 previously-open routes closed); honest `off`
+  escape hatch for hermetic tests; healthz discloses the auth posture.
+  Per-IP fixed-window rate limiting (`cgen_core/ratelimit`), default
+  120/60, 429 + Retry-After + X-RateLimit headers, probes exempt.
+  Mesh-auth smoke added to CI (401-without-token / 200-with-token).
+  +20 dedicated tests (310 total).
+- **QMS document spine (C15/C16/C17/C19)**: IEC 62304 §4.3 Class B
+  classification decision record (RC1–RC7 controls, review triggers);
+  SOP_INCIDENT_RESPONSE (S1–S4 ladder, playbooks, reporting table,
+  executed tabletop drill, finding → C20); SOP_DATA_RETENTION (6-class
+  inventory, PHI load-bearing rule); SOP_HITL_REVIEW (reviewer trumps
+  engine, disagreement pattern triggers); CLINICIAN_QUICKSTART;
+  VANDV_SUMMARY (verification V1–V10, validation L1–L6, SOUP, residual
+  risks, requirements traceability).
+- **Reviewer sign-off block on every evidence pack (A7.2)** with
+  `DRAFT — NOT REVIEWED` watermark; determinism preserved; pinned by test.
+- **C10 robustness strata (post-hoc, labeled)**:
+  `eval/exports/fairness_stratification.json` — pooled test AUROC 0.8868
+  (sanity == frozen benchmark); stable across buckets (0.8888 new /
+  0.8860 reclassified) and two-star status (0.8896 / 0.8867); per-gene
+  spread FBN1 0.991 vs ANK2 0.506 (wide CI) — gene-dependence honestly
+  reported. Ancestry half remains queued (per-variant AF join needed).
+- `docs/regulatory/EXTERNAL_PATHWAY.md`: every item requiring external
+  involvement (FDA routes incl. LDT-vs-510(k) memo, CAP/CLIA, IVDR,
+  SOC 2/pen test, BAA servers, licensing counsel, lab partner, HF study)
+  with costs and repo-prepared artifacts per item.
+
+### Changed
+- Readiness scorecard: commercial **~73% → ~82%**, clinical **~40% →
+  ~50% (still NO GO)** — every remaining red is institutional or mapped
+  in EXTERNAL_PATHWAY.md; solo queue now C9/C11/C13/C14/C18/C20.
+
 ## [0.5.1-v2deploy] — 2026-10-06
 
 ### Fixed

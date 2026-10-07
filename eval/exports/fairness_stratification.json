@@ -1,0 +1,259 @@
+{
+  "artifact": "fairness_stratification",
+  "generated": "2026-10-07T01:46:36Z",
+  "post_hoc": true,
+  "post_hoc_note": "Computed 2026-10-07, after A3 unblinding \u2014 robustness analysis, labeled post-hoc per pre-registration discipline; never presented as pre-registered.",
+  "provenance": {
+    "source": "eval/exports/esm2_cohort_scores.jsonl",
+    "hf_revision_sha": "476b639933c8baad5ad09a60ac1a87f987b656fc",
+    "model": "facebook/esm2_t36_3B_UR50D",
+    "split": "locked v2 time-split (VCV LastEvaluated rule); test buckets only",
+    "n_total": 7934,
+    "n_test": 4682,
+    "score": "ESM-2 LLR, train-oriented (sign determined on TRAIN bucket only; damaging missense -> negative LLR, score = -llr); deployed logistic-v2 is monotone in LLR: identical AUROC",
+    "orientation_check": {
+      "train_auroc_raw_llr": 0.101,
+      "sign_applied": -1.0,
+      "train_auroc_oriented": 0.899
+    },
+    "bootstrap": {
+      "n": 1000,
+      "seed": 0,
+      "method": "percentile"
+    }
+  },
+  "overall_test": {
+    "n": 4682,
+    "n_pos": 2830,
+    "auroc": 0.8868,
+    "ci95": [
+      0.8772,
+      0.8961
+    ]
+  },
+  "by_bucket": {
+    "test_new": {
+      "n": 1642,
+      "n_pos": 981,
+      "auroc": 0.8888,
+      "ci95": [
+        0.8724,
+        0.9047
+      ]
+    },
+    "test_reclassified": {
+      "n": 3040,
+      "n_pos": 1849,
+      "auroc": 0.886,
+      "ci95": [
+        0.8752,
+        0.8981
+      ]
+    }
+  },
+  "by_two_star": {
+    "not_two_star": {
+      "n": 4594,
+      "n_pos": 2766,
+      "auroc": 0.8867,
+      "ci95": [
+        0.8774,
+        0.8956
+      ]
+    },
+    "two_star": {
+      "n": 88,
+      "n_pos": 64,
+      "auroc": 0.8896,
+      "ci95": [
+        0.823,
+        0.9482
+      ]
+    }
+  },
+  "by_gene_min_n": 50,
+  "by_gene": {
+    "AKAP9": {
+      "n": 134,
+      "n_pos": 0,
+      "auroc": null,
+      "ci95": null,
+      "note": "single-class stratum \u2014 AUROC undefined"
+    },
+    "ANK2": {
+      "n": 89,
+      "n_pos": 6,
+      "auroc": 0.506,
+      "ci95": [
+        0.1471,
+        0.8238
+      ]
+    },
+    "CACNA1C": {
+      "n": 79,
+      "n_pos": 31,
+      "auroc": 0.8958,
+      "ci95": [
+        0.7991,
+        0.9677
+      ]
+    },
+    "COL3A1": {
+      "n": 237,
+      "n_pos": 220,
+      "auroc": 0.9898,
+      "ci95": [
+        0.9701,
+        1.0
+      ]
+    },
+    "DSP": {
+      "n": 93,
+      "n_pos": 9,
+      "auroc": 0.9114,
+      "ci95": [
+        0.8065,
+        0.9846
+      ]
+    },
+    "FBN1": {
+      "n": 710,
+      "n_pos": 667,
+      "auroc": 0.9908,
+      "ci95": [
+        0.9751,
+        0.9987
+      ]
+    },
+    "FLNC": {
+      "n": 98,
+      "n_pos": 14,
+      "auroc": 0.835,
+      "ci95": [
+        0.7049,
+        0.9545
+      ]
+    },
+    "GLA": {
+      "n": 581,
+      "n_pos": 579,
+      "auroc": 0.9162,
+      "ci95": [
+        0.8241,
+        0.9931
+      ]
+    },
+    "KCNH2": {
+      "n": 99,
+      "n_pos": 88,
+      "auroc": 0.9267,
+      "ci95": [
+        0.8638,
+        0.977
+      ]
+    },
+    "KCNQ1": {
+      "n": 154,
+      "n_pos": 142,
+      "auroc": 0.9261,
+      "ci95": [
+        0.8678,
+        0.9709
+      ]
+    },
+    "LMNA": {
+      "n": 109,
+      "n_pos": 108,
+      "auroc": 0.9815,
+      "ci95": [
+        0.9533,
+        1.0
+      ]
+    },
+    "MYBPC3": {
+      "n": 54,
+      "n_pos": 19,
+      "auroc": 0.8526,
+      "ci95": [
+        0.7433,
+        0.9457
+      ]
+    },
+    "MYH7": {
+      "n": 202,
+      "n_pos": 185,
+      "auroc": 0.7609,
+      "ci95": [
+        0.6599,
+        0.8484
+      ]
+    },
+    "PTPN11": {
+      "n": 95,
+      "n_pos": 90,
+      "auroc": 0.7133,
+      "ci95": [
+        0.5538,
+        0.871
+      ]
+    },
+    "RBM20": {
+      "n": 75,
+      "n_pos": 11,
+      "auroc": 0.9375,
+      "ci95": [
+        0.8783,
+        0.9844
+      ]
+    },
+    "RYR2": {
+      "n": 142,
+      "n_pos": 93,
+      "auroc": 0.9686,
+      "ci95": [
+        0.9377,
+        0.9892
+      ]
+    },
+    "SCN5A": {
+      "n": 95,
+      "n_pos": 75,
+      "auroc": 0.9207,
+      "ci95": [
+        0.859,
+        0.9704
+      ]
+    },
+    "TTN": {
+      "n": 535,
+      "n_pos": 15,
+      "auroc": 0.7312,
+      "ci95": [
+        0.5745,
+        0.891
+      ]
+    },
+    "TTR": {
+      "n": 89,
+      "n_pos": 88,
+      "auroc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "gene_spread": {
+    "best_gene": "TTR",
+    "best_auroc": 1.0,
+    "worst_gene": "ANK2",
+    "worst_auroc": 0.506,
+    "gap": 0.494
+  },
+  "ancestry_stratification": "NOT DONE \u2014 no per-variant gnomAD join yet; the AF-availability proxy (A1.5 ancestry half) remains queued. ClinVar labels carry no patient ancestry; any future ancestry claim requires external cohorts (EXTERNAL_PATHWAY.md E2.x).",
+  "limitations": [
+    "ClinVar-as-truth bias inherited by every stratum",
+    "two-star stratum is sparse on test (n=88) \u2014 CI is wide; treat as directional",
+    "gene strata are observational, not causal: gene correlates with variant-class mix, corpus size, and ClinVar curation intensity"
+  ]
+}

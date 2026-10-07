@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.5.1-v2deploy (post-pivot serving deploy: esm-only logistic-v2, ECE 0.040, 2.3x coverage; coverage gate 90, measured 93%) |
-| Date | 2026-10-06 |
+| Version | 0.5.2-qms (fail-closed auth+ratelimit all 9 services; QMS spine C15/C16/C17/C19; sign-off block; fairness robustness strata; 310 tests; commercial ~82% / clinical ~50% NO GO) |
+| Date | 2026-10-07 |
 | Phase | 0 ✅ · A1 ✅ · A2 ✅ · A3 core ✅ · time-split v2 ✅ LOCKED · **A3 FULL ✅ (whole-cohort ESM pass 7,934/7,934; benchmark run; kill-criteria verdict PIVOT_CANDIDATE; calibration fitted+deployed)** · A4 mesh ✅ + FHIR E2E |
 | Track focus | Track A — CardioVar |
-| Remote | github.com/Dalfino/cardio-genome-xr (private) — pushed through 1d3eee2, CI GREEN + MESH-SMOKE GREEN (9-service compose stack: 9/9 healthy + E2E) (coverage gate 90, 93% measured; gitleaks+pip-audit green). Push via compute_runbook subtree-split one-liner (oauth2:<PAT>@ form; PAT never stored). |
-| Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms) |
-| Next actions | 1) v1-rule sensitivity export (queued NOT_RUN — needs v1 bucket export; vcv_dates.tsv refetch ~5.85GB if spine absent) · 2) pivot paper per PAPER_A decision (CardioVarBench flagship) · 3) ✅ DONE 2026-10-06: esm-only v2 deployed (ECE 0.040 vs 0.125; see eval/exports/calibration_deploy.json) · 4) fairness/ancestry stratification · 5) REVEL/CADD/AlphaMissense eval-only baselines · 6) ✅ DONE 2026-10-06: docker-compose mesh + CI mesh-smoke job GREEN · 7) ✅ DONE: tag/release v0.5.1-v2deploy + SBOM asset |
+| Remote | github.com/Dalfino/cardio-genome-xr (private) — last push through 1d3eee2 (CI+MESH GREEN). 41 local commits ready incl. 0.5.2-qms; **PAT re-supplied 2026-10-07 was DEAD (API 401)** — push blocked on a fresh PAT (runbook subtree-split one-liner unchanged). GHCR images additionally need a classic PAT (write:packages). |
+| Blockers | none integrity. gnomAD clinical licensing = the standing deployment blocker (research-only terms). Remote push blocked on fresh PAT. |
+| Next actions | 1) **USER: re-supply GitHub PAT** (fine-grained, repo R/W; classic PAT if GHCR images wanted) → subtree-split push 41 commits → CI + mesh-auth smoke · 2) **USER: sign IEC 62304 classification record** (docs/regulatory/IEC_62304_CLASSIFICATION_RECORD.md — one signature line) · 3) **USER: OSF account (10 min) → C14 pre-registration deposit** · 4) C9 load/perf baseline · 5) C11 AlphaMissense eval-only baseline (Kaggle token VERIFIED working 2026-10-07; cc-by-nc-sa, eval-only) · 6) C10 ancestry half (per-variant gnomAD AF join) · 7) C13 CardioVarBench paper draft · 8) C20 incident-scope script · 9) fairness/paper numbers all post-hoc labeled |
 | Recovery | Fresh clone → `make install && make restore-data && make test && make demo` (offline-safe) must be green before anything else |
 
 ## Evidence gates status
@@ -93,6 +93,20 @@
 9. Remote push pending: the GitHub PAT is intentionally not stored
    (ephemeral push URLs only). All commits are local and ready; the push
    command is documented in docs/compute_runbook.md.
+10. **Fairness stratification (2026-10-07) is POST-HOC, labeled**: robustness
+   strata only (bucket / two-star / gene); score orientation derived from
+   TRAIN only (-llr; damaging missense -> negative LLR); pooled test
+   AUROC 0.8868 sanity-matches the frozen benchmark. Ancestry stratification
+   NOT done — needs per-variant gnomAD AF join + external cohorts. Under the
+   v1 record-touch sensitivity rule the structure increment EXCEEDS the
+   margin (+0.046 CI [0.035, 0.057]) — reported alongside, never replacing
+   the frozen v2 primary verdict (PIVOT_CANDIDATE stands).
+11. Auth flip (2026-10-07): production defaults are fail-closed
+   (CGX_AUTH_MODE=required + CGX_RATE_LIMIT=120/60). The hermetic test
+   suite opts out via root conftest env defaults and exercises both
+   mechanisms in dedicated unit tests — the opt-out is the documented
+   escape hatch, not a backdoor. Rate limiting is in-process (single-worker
+   correct; multi-replica needs a shared store — deployment item).
 
 ## Kill criteria (signed — from brief §12)
 
