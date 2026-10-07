@@ -3,6 +3,8 @@
 POST /v1/report/html   -> self-contained HTML evidence pack (byte-deterministic)
 POST /v1/report/fhir   -> FHIR R4 DiagnosticReport + DocumentReference with the
                           HTML embedded (base64) in presentedForm
+POST /v1/report/hl7v2  -> HL7 v2.5.1 ORU^R01 flat-file message (CR-terminated
+                          segments, no MLLP framing — LIMS/EHR adapter feeds)
 GET  /healthz /readyz
 
 The service never stores patient data; the audit log records report hashes
@@ -18,6 +20,7 @@ from cgen_core.audit import AuditLogger
 from cgen_core.auth import enforce_auth_boot, make_auth_dependency
 from cgen_core.config import Settings
 from cgen_core.fhir import build_bundle_document, build_diagnostic_report
+from cgen_core.hl7v2 import build_oru_r01, hl7_sha256
 from cgen_core.ratelimit import wire_security
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel
@@ -86,6 +89,51 @@ def report_html(req: ReportRequest, subject: dict = Depends(require_bearer)) -> 
         "sha256": digest,
         "deterministic": True,
         "html": html,
+    }
+
+
+@app.post("/v1/report/hl7v2", tags=["report"])
+def report_hl7v2(req: ReportRequest, subject: dict = Depends(require_bearer)) -> dict:
+    """A6.2: classic LIMS/EHR interoperability alongside FHIR R4.
+
+    Byte-deterministic for identical payloads: the message control ID is
+    content-derived; the wall-clock timestamp (MSH-7/OBR-7) is passed as
+    `issued` from this serving path but the builder accepts none for
+    reproducible fixtures. Segments are CR-terminated per HL7 v2; MLLP
+    framing is a transport concern and is NOT included.
+    """
+    verdict = req.classification_suggestion or {}
+    codes_line = ", ".join(e.get("code", "") for e in req.evidence) or "none asserted"
+    message = build_oru_r01(
+        variant_key=req.hgvs_c or req.gene or "unknown",
+        gene=req.gene,
+        hgvs_c=req.hgvs_c,
+        conclusions=[
+            f"Advisory suggestion: {verdict.get('suggestion', 'uncertain_significance')}.",
+            f"Evidence codes: {codes_line}.",
+            RUO_BANNER,
+        ],
+        evidence_codes=req.evidence,
+        esm=req.esm,
+        frequency=req.frequency,
+        structure=req.structure,
+        calibrated_probability=req.calibrated_probability,
+        issued=_now_iso(),
+    )
+    digest = hl7_sha256(message)
+    audit.log(
+        "report_hl7v2",
+        subject=subject.get("subject", "anonymous"),
+        resource=req.hgvs_c or req.gene or "unknown",
+        outcome="ok",
+        detail={"sha256": digest[:16]},
+    )
+    return {
+        "content_type": "x-hl7-v2; charset=ascii",
+        "sha256": digest,
+        "deterministic": True,
+        "message": message,
+        "segments": [s.split("|")[0] for s in message.rstrip("\r").split("\r")],
     }
 
 

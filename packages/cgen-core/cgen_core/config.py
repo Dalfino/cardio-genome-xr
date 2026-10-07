@@ -30,6 +30,8 @@ class Settings:
     api_token: str | None = None
     auth_mode: str = "required"  # CGX_AUTH_MODE: required (fail-closed) | off
     rate_limit: str = "120/60"  # CGX_RATE_LIMIT: <limit>/<window-s> or 'off'
+    rate_limit_store: str = "memory"  # CGX_RATE_LIMIT_STORE: memory | sqlite
+    rate_limit_store_path: Path = Path(".cgx/ratelimit.sqlite")
     extra: dict[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -55,6 +57,8 @@ class Settings:
             api_token=token if token else None,
             auth_mode=_env("CGX_AUTH_MODE", "required").strip().lower() or "required",
             rate_limit=_env("CGX_RATE_LIMIT", "120/60").strip() or "120/60",
+            rate_limit_store=_env("CGX_RATE_LIMIT_STORE", "memory").strip().lower() or "memory",
+            rate_limit_store_path=Path(_env("CGX_RATE_LIMIT_STORE_PATH", ".cgx/ratelimit.sqlite")),
         )
 
 

@@ -232,22 +232,31 @@
         "position_uniprot": 403
       },
       "frequency": {
-        "af_total": 6.84045e-07,
+        "af_total": 6.840450594161539e-07,
         "ac": 1,
         "an": 1461892,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99272e-07,
+          "nfe": 8.992724885567576e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84045e-07,
+          "an": 1461892
+        },
+        "joint_af": 6.840450594161539e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -301,22 +310,31 @@
         "position_uniprot": 502
       },
       "frequency": {
-        "af_total": 0.00015051,
-        "ac": 220,
-        "an": 1461698,
-        "grpmax": "nfe",
+        "af_total": 0.000144371136677952,
+        "ac": 233,
+        "an": 1613896,
+        "grpmax": null,
         "af_pop": {
-          "afr": 5.97372e-05,
-          "amr": 0.0,
+          "afr": 4.003736821032964e-05,
+          "amr": 1.6666666666666667e-05,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 0.000187973,
-          "sas": 2.31863e-05
+          "nfe": 0.00018645711147423163,
+          "sas": 2.1955342832678332e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 8.54151e-05,
+          "an": 152198
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.00015051,
+          "an": 1461698
+        },
+        "joint_af": 0.000144371136677952,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -370,22 +388,31 @@
         "position_uniprot": 341
       },
       "frequency": {
-        "af_total": 1.57535e-05,
+        "af_total": 1.575353255844218e-05,
         "ac": 23,
         "an": 1459990,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 2.07134e-05,
+          "nfe": 2.0713443024522917e-05,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 1.57535e-05,
+          "an": 1459990
+        },
+        "joint_af": 1.575353255844218e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -439,22 +466,31 @@
         "position_uniprot": 142
       },
       "frequency": {
-        "af_total": 0.000493894,
-        "ac": 722,
-        "an": 1461852,
-        "grpmax": "afr",
+        "af_total": 0.000887811152097601,
+        "ac": 1433,
+        "an": 1614082,
+        "grpmax": null,
         "af_pop": {
-          "afr": 0.017503,
-          "amr": 0.000827296,
+          "afr": 0.01696926071076275,
+          "amr": 0.0009163306787511246,
           "asj": 0.0,
-          "eas": 0.0,
-          "nfe": 2.6079e-05,
-          "sas": 0.000127524
+          "eas": 2.228759917981635e-05,
+          "nfe": 2.542329791020491e-05,
+          "sas": 0.00014273479874393378
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 0.00467056,
+          "an": 152230
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.000493894,
+          "an": 1461852
+        },
+        "joint_af": 0.000887811152097601,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -521,9 +557,18 @@
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.0,
+          "an": 1441368
+        },
+        "joint_af": 0.0,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -580,22 +625,31 @@
         "position_uniprot": 1193
       },
       "frequency": {
-        "af_total": 0.00284878,
-        "ac": 4151,
-        "an": 1457116,
-        "grpmax": "eas",
+        "af_total": 0.0028495091338386976,
+        "ac": 4586,
+        "an": 1609400,
+        "grpmax": null,
         "af_pop": {
-          "afr": 0.000239363,
-          "amr": 0.000407646,
+          "afr": 0.00017337494331973007,
+          "amr": 0.0005381769256643121,
           "asj": 0.0,
-          "eas": 0.0611218,
-          "nfe": 0.00110453,
-          "sas": 0.000867974
+          "eas": 0.06055997853117452,
+          "nfe": 0.0011163082878462465,
+          "sas": 0.0009546645353225878
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 0.0028565,
+          "an": 152284
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.00284878,
+          "an": 1457116
+        },
+        "joint_af": 0.0028495091338386976,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -649,22 +703,31 @@
         "position_uniprot": 628
       },
       "frequency": {
-        "af_total": 6.84054e-07,
+        "af_total": 6.840544178970525e-07,
         "ac": 1,
         "an": 1461872,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99276e-07,
+          "nfe": 8.992757233324281e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84054e-07,
+          "an": 1461872
+        },
+        "joint_af": 6.840544178970525e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -717,22 +780,31 @@
         "position_uniprot": 215
       },
       "frequency": {
-        "af_total": 3.48666e-05,
+        "af_total": 3.4866639690898066e-05,
         "ac": 38,
         "an": 1089867,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 4.42916e-05,
+          "nfe": 4.429164491986804e-05,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 3.48666e-05,
+          "an": 1089867
+        },
+        "joint_af": 3.4866639690898066e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -759,9 +831,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -797,9 +878,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -835,9 +925,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -891,22 +990,31 @@
         "position_uniprot": 288
       },
       "frequency": {
-        "af_total": 0.000522947,
-        "ac": 763,
-        "an": 1459038,
-        "grpmax": "nfe",
+        "af_total": 0.0005132788401263647,
+        "ac": 827,
+        "an": 1611210,
+        "grpmax": null,
         "af_pop": {
-          "afr": 0.000119546,
-          "amr": 0.000337853,
+          "afr": 0.00018690590622663677,
+          "amr": 0.0003519238503820888,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 0.000641646,
-          "sas": 1.17589e-05
+          "nfe": 0.0006427901502161573,
+          "sas": 1.1126688474976078e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 0.000420577,
+          "an": 152172
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.000522947,
+          "an": 1459038
+        },
+        "joint_af": 0.0005132788401263647,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -960,22 +1068,31 @@
         "position_uniprot": 192
       },
       "frequency": {
-        "af_total": 6.84095e-07,
+        "af_total": 6.84094662282988e-07,
         "ac": 1,
         "an": 1461786,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99319e-07,
+          "nfe": 8.993193950818021e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84095e-07,
+          "an": 1461786
+        },
+        "joint_af": 6.84094662282988e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1011,9 +1128,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1040,9 +1166,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1096,22 +1231,31 @@
         "position_uniprot": 308
       },
       "frequency": {
-        "af_total": 7.53407e-06,
-        "ac": 11,
-        "an": 1460034,
-        "grpmax": "nfe",
+        "af_total": 7.443282189714377e-06,
+        "ac": 12,
+        "an": 1612192,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
-          "asj": 7.65638e-05,
+          "asj": 6.75812664729337e-05,
           "eas": 0.0,
-          "nfe": 3.6025e-06,
+          "nfe": 4.243163838739407e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.57212e-06,
+          "an": 152158
+        },
+        "exomes": {
+          "found": true,
+          "af": 7.53407e-06,
+          "an": 1460034
+        },
+        "joint_af": 7.443282189714377e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1165,22 +1309,31 @@
         "position_uniprot": 279
       },
       "frequency": {
-        "af_total": 6.87525e-07,
+        "af_total": 6.875252665535458e-07,
         "ac": 1,
         "an": 1454492,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 9.04506e-07,
+          "nfe": 9.045058865243095e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.87525e-07,
+          "an": 1454492
+        },
+        "joint_af": 6.875252665535458e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1234,22 +1387,31 @@
         "position_uniprot": 62
       },
       "frequency": {
-        "af_total": 6.84473e-07,
+        "af_total": 6.844730037002611e-07,
         "ac": 1,
         "an": 1460978,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99891e-07,
+          "nfe": 8.998907532625539e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84473e-07,
+          "an": 1460978
+        },
+        "joint_af": 6.844730037002611e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1303,22 +1465,31 @@
         "position_uniprot": 468
       },
       "frequency": {
-        "af_total": 4.79215e-06,
-        "ac": 7,
-        "an": 1460722,
-        "grpmax": "nfe",
+        "af_total": 4.960329762722626e-06,
+        "ac": 8,
+        "an": 1612796,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 6.30071e-06,
+          "nfe": 5.937204730086191e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.57575e-06,
+          "an": 152074
+        },
+        "exomes": {
+          "found": true,
+          "af": 4.79215e-06,
+          "an": 1460722
+        },
+        "joint_af": 4.960329762722626e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1372,22 +1543,31 @@
         "position_uniprot": 63
       },
       "frequency": {
-        "af_total": 8.21378e-06,
-        "ac": 12,
-        "an": 1460960,
-        "grpmax": "eas",
+        "af_total": 8.678704443000749e-06,
+        "ac": 14,
+        "an": 1613144,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
-          "amr": 2.23654e-05,
+          "amr": 1.6671668167116803e-05,
           "asj": 0.0,
-          "eas": 2.51953e-05,
-          "nfe": 8.09919e-06,
-          "sas": 1.15977e-05
+          "eas": 2.2277668864729994e-05,
+          "nfe": 8.479894170920747e-06,
+          "sas": 1.0981529068107443e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 1.3142e-05,
+          "an": 152184
+        },
+        "exomes": {
+          "found": true,
+          "af": 8.21378e-06,
+          "an": 1460960
+        },
+        "joint_af": 8.678704443000749e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1447,9 +1627,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1509,9 +1698,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1565,22 +1763,31 @@
         "position_uniprot": 510
       },
       "frequency": {
-        "af_total": 9.57668e-06,
+        "af_total": 9.576683238888995e-06,
         "ac": 14,
         "an": 1461884,
-        "grpmax": "eas",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
-          "amr": 2.23594e-05,
+          "amr": 2.2359359627940255e-05,
           "asj": 0.0,
-          "eas": 2.51889e-05,
-          "nfe": 1.07913e-05,
+          "eas": 2.5188916876574308e-05,
+          "nfe": 1.0791328088747882e-05,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 9.57668e-06,
+          "an": 1461884
+        },
+        "joint_af": 9.576683238888995e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1634,22 +1841,31 @@
         "position_uniprot": 18
       },
       "frequency": {
-        "af_total": 5.95154e-05,
-        "ac": 87,
-        "an": 1461806,
-        "grpmax": "sas",
+        "af_total": 5.575966345945343e-05,
+        "ac": 90,
+        "an": 1614070,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
           "nfe": 0.0,
-          "sas": 0.000973868
+          "sas": 0.0009551832414747151
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 1.97026e-05,
+          "an": 152264
+        },
+        "exomes": {
+          "found": true,
+          "af": 5.95154e-05,
+          "an": 1461806
+        },
+        "joint_af": 5.575966345945343e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1718,9 +1934,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1741,22 +1966,31 @@
       },
       "structure_available": true,
       "frequency": {
-        "af_total": 4.8608e-05,
-        "ac": 71,
-        "an": 1460666,
-        "grpmax": "amr",
+        "af_total": 4.526059562943848e-05,
+        "ac": 73,
+        "an": 1612882,
+        "grpmax": null,
         "af_pop": {
-          "afr": 0.0,
-          "amr": 0.00134156,
+          "afr": 1.3338668800853676e-05,
+          "amr": 0.0010164633739918683,
           "asj": 0.0,
-          "eas": 0.000100756,
-          "nfe": 4.49639e-06,
+          "eas": 8.914244963451596e-05,
+          "nfe": 4.23720195521447e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 1.31392e-05,
+          "an": 152216
+        },
+        "exomes": {
+          "found": true,
+          "af": 4.8608e-05,
+          "an": 1460666
+        },
+        "joint_af": 4.526059562943848e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1777,22 +2011,31 @@
       },
       "structure_available": true,
       "frequency": {
-        "af_total": 3.07875e-05,
-        "ac": 45,
-        "an": 1461632,
-        "grpmax": "amr",
+        "af_total": 2.850514084018283e-05,
+        "ac": 46,
+        "an": 1613744,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
-          "amr": 0.000760422,
+          "amr": 0.0005834500233380009,
           "asj": 0.0,
-          "eas": 2.51902e-05,
-          "nfe": 6.29603e-06,
-          "sas": 1.15942e-05
+          "eas": 2.2274691495522786e-05,
+          "nfe": 5.932977693699008e-06,
+          "sas": 1.0980564401010211e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.5741e-06,
+          "an": 152112
+        },
+        "exomes": {
+          "found": true,
+          "af": 3.07875e-05,
+          "an": 1461632
+        },
+        "joint_af": 2.850514084018283e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1852,9 +2095,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1914,9 +2166,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -1976,9 +2237,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2032,22 +2302,31 @@
         "position_uniprot": 403
       },
       "frequency": {
-        "af_total": 6.84045e-07,
+        "af_total": 6.840450594161539e-07,
         "ac": 1,
         "an": 1461892,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99272e-07,
+          "nfe": 8.992724885567576e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84045e-07,
+          "an": 1461892
+        },
+        "joint_af": 6.840450594161539e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2101,22 +2380,31 @@
         "position_uniprot": 453
       },
       "frequency": {
-        "af_total": 3.42023e-06,
-        "ac": 5,
-        "an": 1461892,
-        "grpmax": "eas",
+        "af_total": 3.717246412547441e-06,
+        "ac": 6,
+        "an": 1614098,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
-          "eas": 2.51889e-05,
-          "nfe": 3.59709e-06,
+          "eas": 2.228064702998975e-05,
+          "nfe": 4.237108597093343e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.57004e-06,
+          "an": 152206
+        },
+        "exomes": {
+          "found": true,
+          "af": 3.42023e-06,
+          "an": 1461892
+        },
+        "joint_af": 3.717246412547441e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2170,22 +2458,31 @@
         "position_uniprot": 584
       },
       "frequency": {
-        "af_total": 4.78831e-06,
+        "af_total": 4.7883088650750325e-06,
         "ac": 7,
         "an": 1461894,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 6.2949e-06,
+          "nfe": 6.2948960982435445e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 4.78831e-06,
+          "an": 1461894
+        },
+        "joint_af": 4.7883088650750325e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2239,22 +2536,31 @@
         "position_uniprot": 949
       },
       "frequency": {
-        "af_total": 6.84045e-07,
+        "af_total": 6.840450594161539e-07,
         "ac": 1,
         "an": 1461892,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99271e-07,
+          "nfe": 8.992708711776492e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84045e-07,
+          "an": 1461892
+        },
+        "joint_af": 6.840450594161539e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2308,22 +2614,31 @@
         "position_uniprot": 723
       },
       "frequency": {
-        "af_total": 2.25772e-05,
-        "ac": 33,
-        "an": 1461652,
-        "grpmax": "nfe",
+        "af_total": 2.2307182293054412e-05,
+        "ac": 36,
+        "an": 1613830,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 2.78815e-05,
-          "sas": 1.15942e-05
+          "nfe": 2.8816440966130513e-05,
+          "sas": 1.0979117718100173e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 1.97138e-05,
+          "an": 152178
+        },
+        "exomes": {
+          "found": true,
+          "af": 2.25772e-05,
+          "an": 1461652
+        },
+        "joint_af": 2.2307182293054412e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2377,22 +2692,31 @@
         "position_uniprot": 908
       },
       "frequency": {
-        "af_total": 2.7362e-06,
-        "ac": 4,
-        "an": 1461882,
-        "grpmax": "nfe",
+        "af_total": 3.7172325946779144e-06,
+        "ac": 6,
+        "an": 1614104,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 3.59709e-06,
+          "nfe": 5.084538934009464e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 1.31387e-05,
+          "an": 152222
+        },
+        "exomes": {
+          "found": true,
+          "af": 2.7362e-06,
+          "an": 1461882
+        },
+        "joint_af": 3.7172325946779144e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2446,22 +2770,31 @@
         "position_uniprot": 741
       },
       "frequency": {
-        "af_total": 1.3683e-06,
+        "af_total": 1.3682960335834579e-06,
         "ac": 2,
         "an": 1461672,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99408e-07,
+          "nfe": 8.994083691747569e-07,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 1.3683e-06,
+          "an": 1461672
+        },
+        "joint_af": 1.3682960335834579e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2515,22 +2848,31 @@
         "position_uniprot": 403
       },
       "frequency": {
-        "af_total": 3.42023e-06,
+        "af_total": 3.4202252970807693e-06,
         "ac": 5,
         "an": 1461892,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 4.49636e-06,
+          "nfe": 4.496362442783788e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 3.42023e-06,
+          "an": 1461892
+        },
+        "joint_af": 3.4202252970807693e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2584,22 +2926,31 @@
         "position_uniprot": 719
       },
       "frequency": {
-        "af_total": 2.73691e-06,
-        "ac": 4,
-        "an": 1461500,
-        "grpmax": "afr",
+        "af_total": 3.098469356138068e-06,
+        "ac": 5,
+        "an": 1613700,
+        "grpmax": null,
         "af_pop": {
-          "afr": 2.98793e-05,
+          "afr": 1.3348996155489107e-05,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 2.69782e-06,
+          "nfe": 3.3897270930717368e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.5703e-06,
+          "an": 152200
+        },
+        "exomes": {
+          "found": true,
+          "af": 2.73691e-06,
+          "an": 1461500
+        },
+        "joint_af": 3.098469356138068e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2659,9 +3010,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2721,9 +3081,18 @@
         "grpmax": null,
         "af_pop": {},
         "found": false,
-        "genomes": null,
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
         "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2777,22 +3146,31 @@
         "position_uniprot": 532
       },
       "frequency": {
-        "af_total": 6.84053e-07,
+        "af_total": 6.840534820374396e-07,
         "ac": 1,
         "an": 1461874,
-        "grpmax": "amr",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
-          "amr": 2.23604e-05,
+          "amr": 2.2360359554581637e-05,
           "asj": 0.0,
           "eas": 0.0,
           "nfe": 0.0,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84053e-07,
+          "an": 1461874
+        },
+        "joint_af": 6.840534820374396e-07,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2846,22 +3224,31 @@
         "position_uniprot": 1712
       },
       "frequency": {
-        "af_total": 6.15825e-06,
-        "ac": 9,
-        "an": 1461454,
-        "grpmax": "nfe",
+        "af_total": 6.1971768141305546e-06,
+        "ac": 10,
+        "an": 1613638,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 7.19424e-06,
-          "sas": 0.0
+          "nfe": 6.779442695913182e-06,
+          "sas": 1.0979358805445763e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.57099e-06,
+          "an": 152184
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.15825e-06,
+          "an": 1461454
+        },
+        "joint_af": 6.1971768141305546e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2915,22 +3302,31 @@
         "position_uniprot": 870
       },
       "frequency": {
-        "af_total": 6.84053e-07,
-        "ac": 1,
-        "an": 1461876,
-        "grpmax": "nfe",
+        "af_total": 1.8586370242973424e-06,
+        "ac": 3,
+        "an": 1614086,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 8.99272e-07,
+          "nfe": 2.5422608495218853e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 1.31397e-05,
+          "an": 152210
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.84053e-07,
+          "an": 1461876
+        },
+        "joint_af": 1.8586370242973424e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -2984,22 +3380,31 @@
         "position_uniprot": 441
       },
       "frequency": {
-        "af_total": 6.63523e-05,
-        "ac": 97,
-        "an": 1461894,
-        "grpmax": "eas",
+        "af_total": 6.629155148251451e-05,
+        "ac": 107,
+        "an": 1614082,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
-          "amr": 2.23594e-05,
+          "amr": 1.6663333999866694e-05,
           "asj": 0.0,
-          "eas": 0.00128463,
-          "nfe": 3.41723e-05,
-          "sas": 3.47794e-05
+          "eas": 0.0013144410283830146,
+          "nfe": 3.2202134493062135e-05,
+          "sas": 4.3913578078341826e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.57082e-05,
+          "an": 152188
+        },
+        "exomes": {
+          "found": true,
+          "af": 6.63523e-05,
+          "an": 1461894
+        },
+        "joint_af": 6.629155148251451e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -3053,22 +3458,31 @@
         "position_uniprot": 906
       },
       "frequency": {
-        "af_total": 1.91534e-05,
+        "af_total": 1.9153392681488655e-05,
         "ac": 28,
         "an": 1461882,
-        "grpmax": "nfe",
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 2.51796e-05,
+          "nfe": 2.5179629679589212e-05,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": false,
+          "af": null,
+          "an": null
+        },
+        "exomes": {
+          "found": true,
+          "af": 1.91534e-05,
+          "an": 1461882
+        },
+        "joint_af": 1.9153392681488655e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -3122,22 +3536,31 @@
         "position_uniprot": 453
       },
       "frequency": {
-        "af_total": 3.42023e-06,
-        "ac": 5,
-        "an": 1461892,
-        "grpmax": "eas",
+        "af_total": 3.717246412547441e-06,
+        "ac": 6,
+        "an": 1614098,
+        "grpmax": null,
         "af_pop": {
           "afr": 0.0,
           "amr": 0.0,
           "asj": 0.0,
-          "eas": 2.51889e-05,
-          "nfe": 3.59709e-06,
+          "eas": 2.228064702998975e-05,
+          "nfe": 4.237108597093343e-06,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 6.57004e-06,
+          "an": 152206
+        },
+        "exomes": {
+          "found": true,
+          "af": 3.42023e-06,
+          "an": 1461892
+        },
+        "joint_af": 3.717246412547441e-06,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -3191,22 +3614,31 @@
         "position_uniprot": 1053
       },
       "frequency": {
-        "af_total": 1.50496e-05,
-        "ac": 22,
-        "an": 1461832,
-        "grpmax": "sas",
+        "af_total": 2.044629934373575e-05,
+        "ac": 33,
+        "an": 1613984,
+        "grpmax": null,
         "af_pop": {
-          "afr": 0.0,
+          "afr": 1.3352204448954523e-05,
           "amr": 0.0,
           "asj": 0.0,
           "eas": 0.0,
-          "nfe": 1.7986e-06,
-          "sas": 1.15931e-05
+          "nfe": 2.5423384089707258e-06,
+          "sas": 1.0978635575170717e-05
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 7.22961e-05,
+          "an": 152152
+        },
+        "exomes": {
+          "found": true,
+          "af": 1.50496e-05,
+          "an": 1461832
+        },
+        "joint_af": 2.044629934373575e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -3260,22 +3692,31 @@
         "position_uniprot": 619
       },
       "frequency": {
-        "af_total": 0.0,
-        "ac": 0,
-        "an": 1450042,
+        "af_total": 3.245282171043845e-05,
+        "ac": 52,
+        "an": 1602326,
         "grpmax": null,
         "af_pop": {
-          "afr": 0.0,
-          "amr": 0.0,
-          "asj": 0.0,
+          "afr": 4.0106951871657754e-05,
+          "amr": 0.00013699568463593396,
+          "asj": 0.0006136642574662485,
           "eas": 0.0,
-          "nfe": 0.0,
+          "nfe": 1.872837723718979e-05,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 0.000341467,
+          "an": 152284
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.0,
+          "an": 1450042
+        },
+        "joint_af": 3.245282171043845e-05,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     },
     {
@@ -3329,23 +3770,39 @@
         "position_uniprot": 5
       },
       "frequency": {
-        "af_total": 0.000867999,
-        "ac": 1254,
-        "an": 1444702,
-        "grpmax": "nfe",
+        "af_total": 0.0008347444041440394,
+        "ac": 1333,
+        "an": 1596896,
+        "grpmax": null,
         "af_pop": {
-          "afr": 0.000216303,
-          "amr": 7.04953e-05,
-          "asj": 7.81067e-05,
+          "afr": 0.00023012155832904675,
+          "amr": 8.643042350907519e-05,
+          "asj": 6.878052135635188e-05,
           "eas": 0.0,
-          "nfe": 0.00107253,
+          "nfe": 0.0010674662566321994,
           "sas": 0.0
         },
         "found": true,
-        "genomes": null,
-        "joint_af": null,
-        "source": "gnomad v4.1 exomes (GCS slice)"
+        "genomes": {
+          "found": true,
+          "af": 0.000519074,
+          "an": 152194
+        },
+        "exomes": {
+          "found": true,
+          "af": 0.000867999,
+          "an": 1444702
+        },
+        "joint_af": 0.0008347444041440394,
+        "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)"
       }
     }
-  ]
+  ],
+  "frequency_source": {
+    "upgraded": "2026-10-07",
+    "from": "gnomad v4.1 exomes (GCS slice)",
+    "to": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)",
+    "report": "eval/reports/golden_frequencies_v2.json",
+    "note": "site-level AC/AN union \u2014 approximation of the official joint AF"
+  }
 }

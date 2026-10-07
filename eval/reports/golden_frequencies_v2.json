@@ -1,0 +1,3672 @@
+{
+  "bucket_drift_vs_v1": [],
+  "honesty_notes": [
+    "combined AF = (AC_ex+AC_gn)/(AN_ex+AN_gn) \u2014 site-level union, approximation of the official gnomAD v4.1 joint AF, never the official number",
+    "absence in BOTH callsets is NOT evidence of absence (PM2 needs coverage)",
+    "per-population combined AF uses the same AC/AN union per subpopulation"
+  ],
+  "n_absent": 13,
+  "n_exomes_found": 37,
+  "n_found": 37,
+  "n_found_in_both": 21,
+  "n_found_in_neither": 13,
+  "n_genomes_found": 21,
+  "n_genomes_only": 0,
+  "n_unresolved": 0,
+  "n_variants": 50,
+  "rows": [
+    {
+      "condition": "HCM",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 6.84045e-07,
+        "an": 1461892,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "e7fbeb4a318f8262",
+        "rsid": "rs121913624"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "id": "SEED-001",
+      "merged": {
+        "ac": 1,
+        "af": 6.840450594161539e-07,
+        "af_exomes": 6.84045e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.992724885567576e-07,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "an_exomes": 1461892,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23429278,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "HCM",
+      "exomes": {
+        "ac": 220,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 2,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44722
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26132
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 209,
+            "an": 1111864
+          },
+          "sas": {
+            "ac": 2,
+            "an": 86258
+          }
+        },
+        "af": 0.00015051,
+        "an": 1461698,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "bb7564a222c89402",
+        "rsid": "rs375882485"
+      },
+      "gene": "MYBPC3",
+      "genomes": {
+        "ac": 13,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 1,
+            "an": 41450
+          },
+          "amr": {
+            "ac": 1,
+            "an": 15278
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5194
+          },
+          "nfe": {
+            "ac": 11,
+            "an": 68032
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4836
+          }
+        },
+        "af": 8.54151e-05,
+        "an": 152198,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "37ac776b4d177c60",
+        "rsid": "rs375882485"
+      },
+      "hgvs": "NM_000256.3:c.1504C>T",
+      "id": "SEED-002",
+      "merged": {
+        "ac": 233,
+        "af": 0.000144371136677952,
+        "af_exomes": 0.00015051,
+        "af_genomes": 8.54151e-05,
+        "af_pop": {
+          "afr": 4.003736821032964e-05,
+          "amr": 1.6666666666666667e-05,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.00018645711147423163,
+          "sas": 2.1955342832678332e-05
+        },
+        "an": 1613896,
+        "an_exomes": 1461698,
+        "an_genomes": 152198,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr11",
+        "pos": 47342698,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "LQT1",
+      "exomes": {
+        "ac": 23,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33424
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44722
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26126
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39686
+          },
+          "nfe": {
+            "ac": 23,
+            "an": 1110390
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86232
+          }
+        },
+        "af": 1.57535e-05,
+        "an": 1459990,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "06cfcb702710a111",
+        "rsid": "rs12720459"
+      },
+      "gene": "KCNQ1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000218.3:c.1022C>T",
+      "id": "SEED-003",
+      "merged": {
+        "ac": 23,
+        "af": 1.575353255844218e-05,
+        "af_exomes": 1.57535e-05,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.0713443024522917e-05,
+          "sas": 0.0
+        },
+        "an": 1459990,
+        "an_exomes": 1459990,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr11",
+        "pos": 2583535,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Hereditary ATTR amyloidosis (cardiac)",
+      "exomes": {
+        "ac": 722,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 586,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 37,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39698
+          },
+          "nfe": {
+            "ac": 29,
+            "an": 1112006
+          },
+          "sas": {
+            "ac": 11,
+            "an": 86258
+          }
+        },
+        "af": 0.000493894,
+        "an": 1461852,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "afr",
+        "record_sha256": "ec3199b375fcaeed",
+        "rsid": "rs76992529"
+      },
+      "gene": "TTR",
+      "genomes": {
+        "ac": 711,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 687,
+            "an": 41538
+          },
+          "amr": {
+            "ac": 18,
+            "an": 15298
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 1,
+            "an": 5170
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68014
+          },
+          "sas": {
+            "ac": 2,
+            "an": 4820
+          }
+        },
+        "af": 0.00467056,
+        "an": 152230,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "afr",
+        "record_sha256": "29686fe2dce9ec9f",
+        "rsid": "rs76992529"
+      },
+      "hgvs": "NM_000371.4:c.424G>A",
+      "id": "SEED-004",
+      "merged": {
+        "ac": 1433,
+        "af": 0.000887811152097601,
+        "af_exomes": 0.000493894,
+        "af_genomes": 0.00467056,
+        "af_pop": {
+          "afr": 0.01696926071076275,
+          "amr": 0.0009163306787511246,
+          "asj": 0.0,
+          "eas": 2.228759917981635e-05,
+          "nfe": 2.542329791020491e-05,
+          "sas": 0.00014273479874393378
+        },
+        "an": 1614082,
+        "an_exomes": 1461852,
+        "an_genomes": 152230,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr18",
+        "pos": 31598655,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "LMNA cardiolaminopathy (DCM/conduction disease)",
+      "exomes": {
+        "ac": 0,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 32940
+          },
+          "amr": {
+            "ac": 0,
+            "an": 41190
+          },
+          "asj": {
+            "ac": 0,
+            "an": 25814
+          },
+          "eas": {
+            "ac": 0,
+            "an": 38522
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 1102724
+          },
+          "sas": {
+            "ac": 0,
+            "an": 84402
+          }
+        },
+        "af": 0.0,
+        "an": 1441368,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": null,
+        "record_sha256": "f25102305406d0ef",
+        "rsid": null
+      },
+      "gene": "LMNA",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_170707.4:c.1357C>T",
+      "id": "SEED-005",
+      "merged": {
+        "ac": 0,
+        "af": 0.0,
+        "af_exomes": 0.0,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "an": 1441368,
+        "an_exomes": 1441368,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr1",
+        "pos": 156136413,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "LQT3/Brugada overlap (contested; ClinVar: Benign/Likely benign)",
+      "exomes": {
+        "ac": 4151,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 8,
+            "an": 33422
+          },
+          "amr": {
+            "ac": 18,
+            "an": 44156
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26036
+          },
+          "eas": {
+            "ac": 2417,
+            "an": 39544
+          },
+          "nfe": {
+            "ac": 1226,
+            "an": 1109974
+          },
+          "sas": {
+            "ac": 74,
+            "an": 85256
+          }
+        },
+        "af": 0.00284878,
+        "an": 1457116,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "c56a49d9ff924e23",
+        "rsid": "rs41261344"
+      },
+      "gene": "SCN5A",
+      "genomes": {
+        "ac": 435,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 5,
+            "an": 41560
+          },
+          "amr": {
+            "ac": 14,
+            "an": 15304
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 291,
+            "an": 5172
+          },
+          "nfe": {
+            "ac": 89,
+            "an": 68016
+          },
+          "sas": {
+            "ac": 12,
+            "an": 4828
+          }
+        },
+        "af": 0.0028565,
+        "an": 152284,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "fb67a7fe2dea8d50",
+        "rsid": "rs41261344"
+      },
+      "hgvs": "NM_000335.5:c.3575G>A",
+      "id": "SEED-006",
+      "merged": {
+        "ac": 4586,
+        "af": 0.0028495091338386976,
+        "af_exomes": 0.00284878,
+        "af_genomes": 0.0028565,
+        "af_pop": {
+          "afr": 0.00017337494331973007,
+          "amr": 0.0005381769256643121,
+          "asj": 0.0,
+          "eas": 0.06055997853117452,
+          "nfe": 0.0011163082878462465,
+          "sas": 0.0009546645353225878
+        },
+        "an": 1609400,
+        "an_exomes": 1457116,
+        "an_genomes": 152284,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr3",
+        "pos": 38575385,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "LQT2",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1112006
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86256
+          }
+        },
+        "af": 6.84054e-07,
+        "an": 1461872,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "47dfc55c279ba16d",
+        "rsid": "rs121912507"
+      },
+      "gene": "KCNH2",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000238.4:c.1882G>A",
+      "id": "SEED-007",
+      "merged": {
+        "ac": 1,
+        "af": 6.840544178970525e-07,
+        "af_exomes": 6.84054e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.992757233324281e-07,
+          "sas": 0.0
+        },
+        "an": 1461872,
+        "an_exomes": 1461872,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr7",
+        "pos": 150951511,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Fabry disease (cardiac variant)",
+      "exomes": {
+        "ac": 38,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 26246
+          },
+          "amr": {
+            "ac": 0,
+            "an": 35201
+          },
+          "asj": {
+            "ac": 0,
+            "an": 19318
+          },
+          "eas": {
+            "ac": 0,
+            "an": 30169
+          },
+          "nfe": {
+            "ac": 37,
+            "an": 835372
+          },
+          "sas": {
+            "ac": 0,
+            "an": 53877
+          }
+        },
+        "af": 3.48666e-05,
+        "an": 1089867,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "4bf6077d4ca02787",
+        "rsid": "rs28935197"
+      },
+      "gene": "GLA",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000169.3:c.644A>G",
+      "id": "SEED-008",
+      "merged": {
+        "ac": 38,
+        "af": 3.4866639690898066e-05,
+        "af_exomes": 3.48666e-05,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 4.429164491986804e-05,
+          "sas": 0.0
+        },
+        "an": 1089867,
+        "an_exomes": 1089867,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chrX",
+        "pos": 101398942,
+        "ref": "T"
+      }
+    },
+    {
+      "condition": "ARVC",
+      "exomes": {
+        "found": false
+      },
+      "gene": "PKP2",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_004572.4:c.2146-2A>G",
+      "id": "SEED-009",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chr12",
+        "coord_source": "vep",
+        "pos": 32802558,
+        "ref": "T"
+      }
+    },
+    {
+      "condition": "Marfan syndrome",
+      "exomes": {
+        "found": false
+      },
+      "gene": "FBN1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000138.5:c.5966G>T",
+      "id": "SEED-010",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr15",
+        "coord_source": "vep",
+        "pos": 48444612,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Likely pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "FBN1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000138.5:c.7409G>T",
+      "id": "CV-1098776",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr15",
+        "coord_source": "clinvar-spdi",
+        "pos": 48425413,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Likely benign",
+      "exomes": {
+        "ac": 763,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 4,
+            "an": 33460
+          },
+          "amr": {
+            "ac": 15,
+            "an": 44398
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26034
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39650
+          },
+          "nfe": {
+            "ac": 713,
+            "an": 1111204
+          },
+          "sas": {
+            "ac": 1,
+            "an": 85042
+          }
+        },
+        "af": 0.000522947,
+        "an": 1459038,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "0f042ba0f9d8044e",
+        "rsid": "rs121964857"
+      },
+      "gene": "TNNT2",
+      "genomes": {
+        "ac": 64,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 10,
+            "an": 41444
+          },
+          "amr": {
+            "ac": 6,
+            "an": 15274
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5188
+          },
+          "nfe": {
+            "ac": 45,
+            "an": 68030
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4832
+          }
+        },
+        "af": 0.000420577,
+        "an": 152172,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "d8dbad97e3c98e17",
+        "rsid": "rs121964857"
+      },
+      "hgvs": "NM_001276345.2:c.862C>T",
+      "id": "CV-12411",
+      "merged": {
+        "ac": 827,
+        "af": 0.0005132788401263647,
+        "af_exomes": 0.000522947,
+        "af_genomes": 0.000420577,
+        "af_pop": {
+          "afr": 0.00018690590622663677,
+          "amr": 0.0003519238503820888,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0006427901502161573,
+          "sas": 1.1126688474976078e-05
+        },
+        "an": 1611210,
+        "an_exomes": 1459038,
+        "an_genomes": 152172,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr1",
+        "pos": 201359245,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33478
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44720
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26130
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39680
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1111952
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86254
+          }
+        },
+        "af": 6.84095e-07,
+        "an": 1461786,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "9bf69bdbccd2e879",
+        "rsid": "rs104894729"
+      },
+      "gene": "TNNI3",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000363.5:c.575G>A",
+      "id": "CV-12424",
+      "merged": {
+        "ac": 1,
+        "af": 6.84094662282988e-07,
+        "af_exomes": 6.84095e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.993193950818021e-07,
+          "sas": 0.0
+        },
+        "an": 1461786,
+        "an_exomes": 1461786,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr19",
+        "pos": 55151892,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "FBN1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000138.5:c.4409G>A",
+      "id": "CV-1325422",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr15",
+        "coord_source": "clinvar-spdi",
+        "pos": 48470684,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "FBN1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000138.5:c.7383del",
+      "id": "CV-1325453",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "-",
+        "chrom": "chr15",
+        "coord_source": "clinvar-spdi",
+        "pos": 48425439,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 11,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33428
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44722
+          },
+          "asj": {
+            "ac": 2,
+            "an": 26122
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39690
+          },
+          "nfe": {
+            "ac": 4,
+            "an": 1110340
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86222
+          }
+        },
+        "af": 7.53407e-06,
+        "an": 1460034,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "4bc8e4c5ba31b67a",
+        "rsid": "rs28933386"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41442
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15274
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5194
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68026
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4824
+          }
+        },
+        "af": 6.57212e-06,
+        "an": 152158,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "0192e1fc9e59c482",
+        "rsid": "rs28933386"
+      },
+      "hgvs": "NM_002834.5:c.922A>G",
+      "id": "CV-13326",
+      "merged": {
+        "ac": 12,
+        "af": 7.443282189714377e-06,
+        "af_exomes": 7.53407e-06,
+        "af_genomes": 6.57212e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 6.75812664729337e-05,
+          "eas": 0.0,
+          "nfe": 4.243163838739407e-06,
+          "sas": 0.0
+        },
+        "an": 1612192,
+        "an_exomes": 1460034,
+        "an_genomes": 152158,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr12",
+        "pos": 112477719,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33310
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44704
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26106
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39658
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1105576
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86118
+          }
+        },
+        "af": 6.87525e-07,
+        "an": 1454492,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "22397bebd434b30a",
+        "rsid": "rs121918456"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002834.5:c.836A>G",
+      "id": "CV-13328",
+      "merged": {
+        "ac": 1,
+        "af": 6.875252665535458e-07,
+        "af_exomes": 6.87525e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 9.045058865243095e-07,
+          "sas": 0.0
+        },
+        "an": 1454492,
+        "an_exomes": 1454492,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr12",
+        "pos": 112473023,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33452
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44714
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26128
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39692
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1111246
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86218
+          }
+        },
+        "af": 6.84473e-07,
+        "an": 1460978,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "7bdfce129d666f71",
+        "rsid": null
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002834.5:c.184T>G",
+      "id": "CV-13329",
+      "merged": {
+        "ac": 1,
+        "af": 6.844730037002611e-07,
+        "af_exomes": 6.84473e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.998907532625539e-07,
+          "sas": 0.0
+        },
+        "an": 1460978,
+        "an_exomes": 1460978,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr12",
+        "pos": 112450364,
+        "ref": "T"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 7,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33446
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44714
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26124
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39692
+          },
+          "nfe": {
+            "ac": 7,
+            "an": 1110986
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86234
+          }
+        },
+        "af": 4.79215e-06,
+        "an": 1460722,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "336e6f92a926cce2",
+        "rsid": "rs121918457"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41392
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15262
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5196
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 68020
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4832
+          }
+        },
+        "af": 6.57575e-06,
+        "an": 152074,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": null,
+        "record_sha256": "00124cc17c216e28",
+        "rsid": "rs121918457"
+      },
+      "hgvs": "NM_002834.5:c.1403C>T",
+      "id": "CV-13331",
+      "merged": {
+        "ac": 8,
+        "af": 4.960329762722626e-06,
+        "af_exomes": 4.79215e-06,
+        "af_genomes": 6.57575e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 5.937204730086191e-06,
+          "sas": 0.0
+        },
+        "an": 1612796,
+        "an_exomes": 1460722,
+        "an_genomes": 152074,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr12",
+        "pos": 112488466,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 12,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33452
+          },
+          "amr": {
+            "ac": 1,
+            "an": 44712
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26128
+          },
+          "eas": {
+            "ac": 1,
+            "an": 39690
+          },
+          "nfe": {
+            "ac": 9,
+            "an": 1111222
+          },
+          "sas": {
+            "ac": 1,
+            "an": 86224
+          }
+        },
+        "af": 8.21378e-06,
+        "an": 1460960,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "e60153b82faabf64",
+        "rsid": "rs121918459"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "ac": 2,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41432
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15270
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5198
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68038
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4838
+          }
+        },
+        "af": 1.3142e-05,
+        "an": 152184,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "c20096f929b9c612",
+        "rsid": "rs121918459"
+      },
+      "hgvs": "NM_002834.5:c.188A>G",
+      "id": "CV-13333",
+      "merged": {
+        "ac": 14,
+        "af": 8.678704443000749e-06,
+        "af_exomes": 8.21378e-06,
+        "af_genomes": 1.3142e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 1.6671668167116803e-05,
+          "asj": 0.0,
+          "eas": 2.2277668864729994e-05,
+          "nfe": 8.479894170920747e-06,
+          "sas": 1.0981529068107443e-05
+        },
+        "an": 1613144,
+        "an_exomes": 1460960,
+        "an_genomes": 152184,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr12",
+        "pos": 112450368,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002834.5:c.1381G>A",
+      "id": "CV-13342",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr12",
+        "coord_source": "clinvar-spdi",
+        "pos": 112488444,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002834.5:c.1391G>C",
+      "id": "CV-13343",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chr12",
+        "coord_source": "clinvar-spdi",
+        "pos": 112488454,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 14,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 1,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 1,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 12,
+            "an": 1112004
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 9.57668e-06,
+        "an": 1461884,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "70a5379a518b8f1b",
+        "rsid": "rs121918470"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002834.5:c.1529A>C",
+      "id": "CV-13344",
+      "merged": {
+        "ac": 14,
+        "af": 9.576683238888995e-06,
+        "af_exomes": 9.57668e-06,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.2359359627940255e-05,
+          "asj": 0.0,
+          "eas": 2.5188916876574308e-05,
+          "nfe": 1.0791328088747882e-05,
+          "sas": 0.0
+        },
+        "an": 1461884,
+        "an_exomes": 1461884,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chr12",
+        "pos": 112489105,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Benign",
+      "exomes": {
+        "ac": 87,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33476
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44718
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26134
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39698
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 1111956
+          },
+          "sas": {
+            "ac": 84,
+            "an": 86254
+          }
+        },
+        "af": 5.95154e-05,
+        "an": 1461806,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "sas",
+        "record_sha256": "f940119ae57e896c",
+        "rsid": "rs587778635"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "ac": 3,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41546
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15282
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5184
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 68024
+          },
+          "sas": {
+            "ac": 3,
+            "an": 4828
+          }
+        },
+        "af": 1.97026e-05,
+        "an": 152264,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "sas",
+        "record_sha256": "f0d0c5a63c8f9be0",
+        "rsid": "rs587778635"
+      },
+      "hgvs": "NM_002834.5:c.53A>G",
+      "id": "CV-135112",
+      "merged": {
+        "ac": 90,
+        "af": 5.575966345945343e-05,
+        "af_exomes": 5.95154e-05,
+        "af_genomes": 1.97026e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0009551832414747151
+        },
+        "an": 1614070,
+        "an_exomes": 1461806,
+        "an_genomes": 152264,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr12",
+        "pos": 112446314,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Likely pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "FBN1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000138.5:c.199T>C",
+      "id": "CV-1380036",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr15",
+        "coord_source": "clinvar-spdi",
+        "pos": 48613058,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Benign",
+      "exomes": {
+        "ac": 71,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33442
+          },
+          "amr": {
+            "ac": 60,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 4,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 5,
+            "an": 1112002
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86202
+          }
+        },
+        "af": 4.8608e-05,
+        "an": 1460666,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "amr",
+        "record_sha256": "988915aaef0b01b4",
+        "rsid": "rs572672362"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 2,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 1,
+            "an": 41528
+          },
+          "amr": {
+            "ac": 1,
+            "an": 15288
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5172
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 68022
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4812
+          }
+        },
+        "af": 1.31392e-05,
+        "an": 152216,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "amr",
+        "record_sha256": "03fa8a81116f8976",
+        "rsid": "rs572672362"
+      },
+      "hgvs": "NM_000257.4:c.1119G>A",
+      "id": "CV-138391",
+      "merged": {
+        "ac": 73,
+        "af": 4.526059562943848e-05,
+        "af_exomes": 4.8608e-05,
+        "af_genomes": 1.31392e-05,
+        "af_pop": {
+          "afr": 1.3338668800853676e-05,
+          "amr": 0.0010164633739918683,
+          "asj": 0.0,
+          "eas": 8.914244963451596e-05,
+          "nfe": 4.23720195521447e-06,
+          "sas": 0.0
+        },
+        "an": 1612882,
+        "an_exomes": 1460666,
+        "an_genomes": 152216,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23429794,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Benign",
+      "exomes": {
+        "ac": 45,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33472
+          },
+          "amr": {
+            "ac": 34,
+            "an": 44712
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26132
+          },
+          "eas": {
+            "ac": 1,
+            "an": 39698
+          },
+          "nfe": {
+            "ac": 7,
+            "an": 1111812
+          },
+          "sas": {
+            "ac": 1,
+            "an": 86250
+          }
+        },
+        "af": 3.07875e-05,
+        "an": 1461632,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "amr",
+        "record_sha256": "e57ea497e23beca4",
+        "rsid": "rs374896287"
+      },
+      "gene": "PTPN11",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41408
+          },
+          "amr": {
+            "ac": 1,
+            "an": 15276
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5196
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 68034
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4820
+          }
+        },
+        "af": 6.5741e-06,
+        "an": 152112,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "amr",
+        "record_sha256": "fd8e6c112cebb050",
+        "rsid": "rs374896287"
+      },
+      "hgvs": "NM_002834.5:c.1650G>A",
+      "id": "CV-138843",
+      "merged": {
+        "ac": 46,
+        "af": 2.850514084018283e-05,
+        "af_exomes": 3.07875e-05,
+        "af_genomes": 6.5741e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0005834500233380009,
+          "asj": 0.0,
+          "eas": 2.2274691495522786e-05,
+          "nfe": 5.932977693699008e-06,
+          "sas": 1.0980564401010211e-05
+        },
+        "an": 1613744,
+        "an_exomes": 1461632,
+        "an_genomes": 152112,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr12",
+        "pos": 112502194,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "RAF1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002880.4:c.770C>T",
+      "id": "CV-13957",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr3",
+        "coord_source": "clinvar-spdi",
+        "pos": 12604200,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "RAF1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002880.4:c.781C>T",
+      "id": "CV-13958",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr3",
+        "coord_source": "clinvar-spdi",
+        "pos": 12604189,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "RAF1",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_002880.4:c.1837C>G",
+      "id": "CV-13960",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chr3",
+        "coord_source": "clinvar-spdi",
+        "pos": 12584624,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 6.84045e-07,
+        "an": 1461892,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "e7fbeb4a318f8262",
+        "rsid": "rs121913624"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.1208G>A",
+      "id": "CV-14087",
+      "merged": {
+        "ac": 1,
+        "af": 6.840450594161539e-07,
+        "af_exomes": 6.84045e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.992724885567576e-07,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "an_exomes": 1461892,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23429278,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 5,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 1,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 4,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 3.42023e-06,
+        "an": 1461892,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "5342d9c48e3f3d0b",
+        "rsid": "rs121913625"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41458
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15286
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5182
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68040
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4830
+          }
+        },
+        "af": 6.57004e-06,
+        "an": 152206,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "722fa23e211985b6",
+        "rsid": "rs121913625"
+      },
+      "hgvs": "NM_000257.4:c.1357C>T",
+      "id": "CV-14089",
+      "merged": {
+        "ac": 6,
+        "af": 3.717246412547441e-06,
+        "af_exomes": 3.42023e-06,
+        "af_genomes": 6.57004e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 2.228064702998975e-05,
+          "nfe": 4.237108597093343e-06,
+          "sas": 0.0
+        },
+        "an": 1614098,
+        "an_exomes": 1461892,
+        "an_genomes": 152206,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr14",
+        "pos": 23429005,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 7,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 7,
+            "an": 1112012
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 4.78831e-06,
+        "an": 1461894,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "4c8e14a7d5d1c37e",
+        "rsid": "rs121913626"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.1750G>C",
+      "id": "CV-14090",
+      "merged": {
+        "ac": 7,
+        "af": 4.7883088650750325e-06,
+        "af_exomes": 4.78831e-06,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 6.2948960982435445e-06,
+          "sas": 0.0
+        },
+        "an": 1461894,
+        "an_exomes": 1461894,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr14",
+        "pos": 23427723,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Likely pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1112012
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 6.84045e-07,
+        "an": 1461892,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "58b6b0cf5a334120",
+        "rsid": "rs121913629"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.2845G>A",
+      "id": "CV-14093",
+      "merged": {
+        "ac": 1,
+        "af": 6.840450594161539e-07,
+        "af_exomes": 6.84045e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.992708711776492e-07,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "an_exomes": 1461892,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23423984,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 33,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33472
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44716
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26132
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 31,
+            "an": 1111850
+          },
+          "sas": {
+            "ac": 1,
+            "an": 86250
+          }
+        },
+        "af": 2.25772e-05,
+        "an": 1461652,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "c63cbd1224950bb8",
+        "rsid": "rs121913630"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 3,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41436
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15282
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3468
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5194
+          },
+          "nfe": {
+            "ac": 3,
+            "an": 68032
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4832
+          }
+        },
+        "af": 1.97138e-05,
+        "an": 152178,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "5330b08e2dc3c3c6",
+        "rsid": "rs121913630"
+      },
+      "hgvs": "NM_000257.4:c.2167C>T",
+      "id": "CV-14095",
+      "merged": {
+        "ac": 36,
+        "af": 2.2307182293054412e-05,
+        "af_exomes": 2.25772e-05,
+        "af_genomes": 1.97138e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.8816440966130513e-05,
+          "sas": 1.0979117718100173e-05
+        },
+        "an": 1613830,
+        "an_exomes": 1461652,
+        "an_genomes": 152178,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr14",
+        "pos": 23425814,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 4,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 4,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 2.7362e-06,
+        "an": 1461882,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "e389e6a071db1183",
+        "rsid": "rs121913631"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 2,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41450
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15280
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5196
+          },
+          "nfe": {
+            "ac": 2,
+            "an": 68038
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4836
+          }
+        },
+        "af": 1.31387e-05,
+        "an": 152222,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "ae7fee3cb5c36e90",
+        "rsid": "rs121913631"
+      },
+      "hgvs": "NM_000257.4:c.2722C>G",
+      "id": "CV-14097",
+      "merged": {
+        "ac": 6,
+        "af": 3.7172325946779144e-06,
+        "af_exomes": 2.7362e-06,
+        "af_genomes": 1.31387e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 5.084538934009464e-06,
+          "sas": 0.0
+        },
+        "an": 1614104,
+        "an_exomes": 1461882,
+        "an_genomes": 152222,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chr14",
+        "pos": 23424107,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 2,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33472
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44716
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26132
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1111842
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86250
+          }
+        },
+        "af": 1.3683e-06,
+        "an": 1461672,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "105d54b8bf26c79b",
+        "rsid": "rs121913632"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.2221G>C",
+      "id": "CV-14098",
+      "merged": {
+        "ac": 2,
+        "af": 1.3682960335834579e-06,
+        "af_exomes": 1.3683e-06,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 8.994083691747569e-07,
+          "sas": 0.0
+        },
+        "an": 1461672,
+        "an_exomes": 1461672,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr14",
+        "pos": 23425760,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 5,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 5,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 3.42023e-06,
+        "an": 1461892,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "0c5552a2acfafc02",
+        "rsid": "rs3218714"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.1207C>T",
+      "id": "CV-14102",
+      "merged": {
+        "ac": 5,
+        "af": 3.4202252970807693e-06,
+        "af_exomes": 3.42023e-06,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 4.496362442783788e-06,
+          "sas": 0.0
+        },
+        "an": 1461892,
+        "an_exomes": 1461892,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr14",
+        "pos": 23429279,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 4,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 1,
+            "an": 33468
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 3,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86236
+          }
+        },
+        "af": 2.73691e-06,
+        "an": 1461500,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "afr",
+        "record_sha256": "1c07680d0b41b67c",
+        "rsid": "rs121913637"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41444
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15286
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5192
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68026
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4830
+          }
+        },
+        "af": 6.5703e-06,
+        "an": 152200,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "cfc2d6b312e4fad4",
+        "rsid": "rs121913637"
+      },
+      "hgvs": "NM_000257.4:c.2155C>T",
+      "id": "CV-14104",
+      "merged": {
+        "ac": 5,
+        "af": 3.098469356138068e-06,
+        "af_exomes": 2.73691e-06,
+        "af_genomes": 6.5703e-06,
+        "af_pop": {
+          "afr": 1.3348996155489107e-05,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 3.3897270930717368e-06,
+          "sas": 0.0
+        },
+        "an": 1613700,
+        "an_exomes": 1461500,
+        "an_genomes": 152200,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr14",
+        "pos": 23425971,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.2146G>A",
+      "id": "CV-14105",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "coord_source": "clinvar-spdi",
+        "pos": 23425980,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "found": false
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.2156G>A",
+      "id": "CV-14107",
+      "merged": {
+        "found": false,
+        "reason": "absent in both exomes and genomes"
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "coord_source": "clinvar-spdi",
+        "pos": 23425970,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 1,
+            "an": 44722
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 1112008
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 6.84053e-07,
+        "an": 1461874,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "amr",
+        "record_sha256": "f2fd9b0f03aeca1c",
+        "rsid": "rs121913642"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.1594T>C",
+      "id": "CV-14108",
+      "merged": {
+        "ac": 1,
+        "af": 6.840534820374396e-07,
+        "af_exomes": 6.84053e-07,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 2.2360359554581637e-05,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 0.0,
+          "sas": 0.0
+        },
+        "an": 1461874,
+        "an_exomes": 1461874,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr14",
+        "pos": 23427879,
+        "ref": "A"
+      }
+    },
+    {
+      "condition": "Likely pathogenic",
+      "exomes": {
+        "ac": 9,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33476
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 8,
+            "an": 1112000
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86256
+          }
+        },
+        "af": 6.15825e-06,
+        "an": 1461454,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "55821f170b252474",
+        "rsid": "rs121913650"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41450
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15280
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5188
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 68038
+          },
+          "sas": {
+            "ac": 1,
+            "an": 4824
+          }
+        },
+        "af": 6.57099e-06,
+        "an": 152184,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "sas",
+        "record_sha256": "47add7f2bc487822",
+        "rsid": "rs121913650"
+      },
+      "hgvs": "NM_000257.4:c.5134C>T",
+      "id": "CV-14118",
+      "merged": {
+        "ac": 10,
+        "af": 6.1971768141305546e-06,
+        "af_exomes": 6.15825e-06,
+        "af_genomes": 6.57099e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 6.779442695913182e-06,
+          "sas": 1.0979358805445763e-05
+        },
+        "an": 1613638,
+        "an_exomes": 1461454,
+        "an_genomes": 152184,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr14",
+        "pos": 23415652,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33478
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 6.84053e-07,
+        "an": 1461876,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "817d226ac2559fd5",
+        "rsid": "rs36211715"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 2,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41450
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15278
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5194
+          },
+          "nfe": {
+            "ac": 2,
+            "an": 68042
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4830
+          }
+        },
+        "af": 1.31397e-05,
+        "an": 152210,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "cf9cefbe4f111de5",
+        "rsid": "rs36211715"
+      },
+      "hgvs": "NM_000257.4:c.2609G>A",
+      "id": "CV-14120",
+      "merged": {
+        "ac": 3,
+        "af": 1.8586370242973424e-06,
+        "af_exomes": 6.84053e-07,
+        "af_genomes": 1.31397e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.5422608495218853e-06,
+          "sas": 0.0
+        },
+        "an": 1614086,
+        "an_exomes": 1461876,
+        "an_genomes": 152210,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23424839,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Benign",
+      "exomes": {
+        "ac": 97,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 1,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 51,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 38,
+            "an": 1112012
+          },
+          "sas": {
+            "ac": 3,
+            "an": 86258
+          }
+        },
+        "af": 6.63523e-05,
+        "an": 1461894,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "91ecd1a0d9e78da6",
+        "rsid": "rs121913653"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 10,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41450
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15288
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 8,
+            "an": 5186
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 68034
+          },
+          "sas": {
+            "ac": 1,
+            "an": 4830
+          }
+        },
+        "af": 6.57082e-05,
+        "an": 152188,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "bbce4a7f2fe1563c",
+        "rsid": "rs121913653"
+      },
+      "hgvs": "NM_000257.4:c.1322C>T",
+      "id": "CV-14122",
+      "merged": {
+        "ac": 107,
+        "af": 6.629155148251451e-05,
+        "af_exomes": 6.63523e-05,
+        "af_genomes": 6.57082e-05,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 1.6663333999866694e-05,
+          "asj": 0.0,
+          "eas": 0.0013144410283830146,
+          "nfe": 3.2202134493062135e-05,
+          "sas": 4.3913578078341826e-05
+        },
+        "an": 1614082,
+        "an_exomes": 1461894,
+        "an_genomes": 152188,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "A",
+        "chrom": "chr14",
+        "pos": 23429040,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 28,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 28,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 1.91534e-05,
+        "an": 1461882,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "ce9caa6eba89c327",
+        "rsid": "rs267606908"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "found": false
+      },
+      "hgvs": "NM_000257.4:c.2717A>G",
+      "id": "CV-14125",
+      "merged": {
+        "ac": 28,
+        "af": 1.9153392681488655e-05,
+        "af_exomes": 1.91534e-05,
+        "af_genomes": null,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.5179629679589212e-05,
+          "sas": 0.0
+        },
+        "an": 1461882,
+        "an_exomes": 1461882,
+        "an_genomes": null,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": false
+      },
+      "query": {
+        "alt": "C",
+        "chrom": "chr14",
+        "pos": 23424112,
+        "ref": "T"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 5,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33480
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 1,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 4,
+            "an": 1112010
+          },
+          "sas": {
+            "ac": 0,
+            "an": 86258
+          }
+        },
+        "af": 3.42023e-06,
+        "an": 1461892,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": "eas",
+        "record_sha256": "5342d9c48e3f3d0b",
+        "rsid": "rs121913625"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 1,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 41458
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15286
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5182
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68040
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4830
+          }
+        },
+        "af": 6.57004e-06,
+        "an": 152206,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "722fa23e211985b6",
+        "rsid": "rs121913625"
+      },
+      "hgvs": "NM_000257.4:c.1357C>A",
+      "id": "CV-14129",
+      "merged": {
+        "ac": 6,
+        "af": 3.717246412547441e-06,
+        "af_exomes": 3.42023e-06,
+        "af_genomes": 6.57004e-06,
+        "af_pop": {
+          "afr": 0.0,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 2.228064702998975e-05,
+          "nfe": 4.237108597093343e-06,
+          "sas": 0.0
+        },
+        "an": 1614098,
+        "an_exomes": 1461892,
+        "an_genomes": 152206,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23429005,
+        "ref": "G"
+      }
+    },
+    {
+      "condition": "Pathogenic",
+      "exomes": {
+        "ac": 22,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33478
+          },
+          "amr": {
+            "ac": 0,
+            "an": 44724
+          },
+          "asj": {
+            "ac": 0,
+            "an": 26136
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39700
+          },
+          "nfe": {
+            "ac": 2,
+            "an": 1111978
+          },
+          "sas": {
+            "ac": 1,
+            "an": 86258
+          }
+        },
+        "af": 1.50496e-05,
+        "an": 1461832,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "sas",
+        "record_sha256": "52405c02960ea230",
+        "rsid": "rs587782962"
+      },
+      "gene": "MYH7",
+      "genomes": {
+        "ac": 11,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 1,
+            "an": 41416
+          },
+          "amr": {
+            "ac": 0,
+            "an": 15280
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5182
+          },
+          "nfe": {
+            "ac": 1,
+            "an": 68038
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4828
+          }
+        },
+        "af": 7.22961e-05,
+        "an": 152152,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "afr",
+        "record_sha256": "89be840d781e4e6e",
+        "rsid": "rs587782962"
+      },
+      "hgvs": "NM_000257.4:c.3158G>A",
+      "id": "CV-155814",
+      "merged": {
+        "ac": 33,
+        "af": 2.044629934373575e-05,
+        "af_exomes": 1.50496e-05,
+        "af_genomes": 7.22961e-05,
+        "af_pop": {
+          "afr": 1.3352204448954523e-05,
+          "amr": 0.0,
+          "asj": 0.0,
+          "eas": 0.0,
+          "nfe": 2.5423384089707258e-06,
+          "sas": 1.0978635575170717e-05
+        },
+        "an": 1613984,
+        "an_exomes": 1461832,
+        "an_genomes": 152152,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr14",
+        "pos": 23422267,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Likely benign",
+      "exomes": {
+        "ac": 0,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 0,
+            "an": 33236
+          },
+          "amr": {
+            "ac": 0,
+            "an": 43094
+          },
+          "asj": {
+            "ac": 0,
+            "an": 25862
+          },
+          "eas": {
+            "ac": 0,
+            "an": 39064
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 1106668
+          },
+          "sas": {
+            "ac": 0,
+            "an": 83866
+          }
+        },
+        "af": 0.0,
+        "an": 1450042,
+        "complement_matched": true,
+        "found": true,
+        "grpmax": null,
+        "record_sha256": "7f6faab3ac5e0e84",
+        "rsid": null
+      },
+      "gene": "MYBPC3",
+      "genomes": {
+        "ac": 52,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 3,
+            "an": 41564
+          },
+          "amr": {
+            "ac": 8,
+            "an": 15302
+          },
+          "asj": {
+            "ac": 18,
+            "an": 3470
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5178
+          },
+          "nfe": {
+            "ac": 22,
+            "an": 68020
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4822
+          }
+        },
+        "af": 0.000341467,
+        "an": 152284,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "amr",
+        "record_sha256": "8ff639ab7fb7055b",
+        "rsid": "rs200352299"
+      },
+      "hgvs": "NM_000256.3:c.1855G>A",
+      "id": "CV-161303",
+      "merged": {
+        "ac": 52,
+        "af": 3.245282171043845e-05,
+        "af_exomes": 0.0,
+        "af_genomes": 0.000341467,
+        "af_pop": {
+          "afr": 4.0106951871657754e-05,
+          "amr": 0.00013699568463593396,
+          "asj": 0.0006136642574662485,
+          "eas": 0.0,
+          "nfe": 1.872837723718979e-05,
+          "sas": 0.0
+        },
+        "an": 1602326,
+        "an_exomes": 1450042,
+        "an_genomes": 152284,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "T",
+        "chrom": "chr11",
+        "pos": 47341180,
+        "ref": "C"
+      }
+    },
+    {
+      "condition": "Benign",
+      "exomes": {
+        "ac": 1254,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 7,
+            "an": 32362
+          },
+          "amr": {
+            "ac": 3,
+            "an": 42556
+          },
+          "asj": {
+            "ac": 2,
+            "an": 25606
+          },
+          "eas": {
+            "ac": 0,
+            "an": 37382
+          },
+          "nfe": {
+            "ac": 1184,
+            "an": 1103928
+          },
+          "sas": {
+            "ac": 0,
+            "an": 84340
+          }
+        },
+        "af": 0.000867999,
+        "an": 1444702,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "f342c29e139ffb7a",
+        "rsid": "rs201278114"
+      },
+      "gene": "MYBPC3",
+      "genomes": {
+        "ac": 79,
+        "ac_an_pop": {
+          "afr": {
+            "ac": 10,
+            "an": 41512
+          },
+          "amr": {
+            "ac": 2,
+            "an": 15294
+          },
+          "asj": {
+            "ac": 0,
+            "an": 3472
+          },
+          "eas": {
+            "ac": 0,
+            "an": 5160
+          },
+          "nfe": {
+            "ac": 67,
+            "an": 68006
+          },
+          "sas": {
+            "ac": 0,
+            "an": 4818
+          }
+        },
+        "af": 0.000519074,
+        "an": 152194,
+        "complement_matched": false,
+        "found": true,
+        "grpmax": "nfe",
+        "record_sha256": "73c6e1d2dd5c6f45",
+        "rsid": "rs201278114"
+      },
+      "hgvs": "NM_000256.3:c.13G>C",
+      "id": "CV-161305",
+      "merged": {
+        "ac": 1333,
+        "af": 0.0008347444041440394,
+        "af_exomes": 0.000867999,
+        "af_genomes": 0.000519074,
+        "af_pop": {
+          "afr": 0.00023012155832904675,
+          "amr": 8.643042350907519e-05,
+          "asj": 6.878052135635188e-05,
+          "eas": 0.0,
+          "nfe": 0.0010674662566321994,
+          "sas": 0.0
+        },
+        "an": 1596896,
+        "an_exomes": 1444702,
+        "an_genomes": 152194,
+        "exomes_found": true,
+        "found": true,
+        "genomes_found": true
+      },
+      "query": {
+        "alt": "G",
+        "chrom": "chr11",
+        "pos": 47352635,
+        "ref": "C"
+      }
+    }
+  ],
+  "source": {
+    "contig_index_sha256": {
+      "exomes:chr1": "72dc82083ae9debf754e61f7fd0328cfc1d6e2d4bb13be7c88cbef075a056a5b",
+      "exomes:chr11": "3ada2fdaf589b7802292d5e5d2f2a21ce9b041341a9bd44d004827326683d34c",
+      "exomes:chr12": "2928934e114d339ab17ac61dd30836c09a2b63a2d6583ca8d4367a6b05204686",
+      "exomes:chr14": "7c75afe0022a8635186c23c8a9ebebede521d56559e91a841861514dc71933c5",
+      "exomes:chr15": "66ffca01853781d34dad8ce331fc1cc4a368becdc989817c7a62bdcd3080430e",
+      "exomes:chr18": "0739529d1bded5db551dffe1ccaa157649bd5ab8b5614a70f602ab8745eb2ccf",
+      "exomes:chr19": "0b661c09e89355aa210e83e12db6d536aad855b15ba3b8e3c45b9bf2bf0b0d74",
+      "exomes:chr3": "1b2ebbd0c79f6b97b1408ca76c8e1abb80158d3bc1cba396a1b08479d9d3c69a",
+      "exomes:chr7": "11126f26ac8144cd8250530cb1ece359908c8dfa568d4d10ae091664ef4936da",
+      "exomes:chrX": "90d9d9684dde8f0c8982d314490d4e36b046d6b76ba4ce534685f0e0a4cbb0f7",
+      "genomes:chr1": "2db193d8be22bcc44ca4d362f972ddbd1ae2a2ff81641e78ea73df392cd8d474",
+      "genomes:chr11": "18cae79a76e05e1e65d10a61cb69f6ef164c21e25cfdba9c0a55661e2525355a",
+      "genomes:chr12": "73f9b9bbe4850b66c3bfcbd463c19346839ab6aae1d4f757145231ed30bc54ab",
+      "genomes:chr14": "34be74142170db2d22fd16f55cb7370e971578e2bf56737f30b6aedee9bb1dae",
+      "genomes:chr15": "9c0414bf543084cbb35288f7e5dc2ffcba4adf94094e1d8392367cfe0f1c020f",
+      "genomes:chr18": "a045cca8cf798762d596c5f16880df67eecc9b3c85cee94bc85bcf44f0374bc7",
+      "genomes:chr19": "a2972274207efc02da309b504719a85b56c8f779ffcb9974d3ec554ce63d1ae4",
+      "genomes:chr3": "003808ad80a124b47734968df15935d76ce38bfc18d774cb6d49bc9d01b421d3",
+      "genomes:chr7": "9f6982f126c022c8a99187db108ceb4d03c6f4840f82a60e86af5aa5e460eb37",
+      "genomes:chrX": "0025a339fccfa186a9f08f443285c9c0c455bd5ac6a1e987b36c95b8474a2562"
+    },
+    "datasets": [
+      "gnomAD v4.1 exomes sites (public GCS bucket)",
+      "gnomAD v4.1 genomes sites (public GCS bucket)"
+    ],
+    "license": "free for research; see docs/LICENSE_AUDIT.md",
+    "merged_rule": "site-level AC/AN union per variant (approximates official joint AF)",
+    "reader": "cgen_core.tabix_remote (pure Python, range requests)",
+    "v1_report_crosscheck": "exomes record_sha256 vs frozen v1 \u2014 drift rows below"
+  },
+  "suite": "golden_frequencies_v2_merged",
+  "ts": "2026-10-07T07:34:26+0000"
+}

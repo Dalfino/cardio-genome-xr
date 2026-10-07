@@ -143,3 +143,39 @@ class TestServiceApi:
         assert "RESEARCH USE ONLY" in decoded
         assert form["sha256"] == report_sha256(decoded)
         assert body["document_reference"]["resourceType"] == "DocumentReference"
+
+    def test_hl7v2_endpoint_message(self, client):
+        r = client.post("/v1/report/hl7v2", json=BUNDLE)
+        assert r.status_code == 200
+        body = r.json()
+        assert body["deterministic"] is True
+        assert body["content_type"] == "x-hl7-v2; charset=ascii"
+        assert len(body["sha256"]) == 64
+        msg = body["message"]
+        segs = msg.rstrip("\r").split("\r")
+        assert segs[0].startswith("MSH|^~\\&|")
+        assert segs[0].split("|")[8] == "ORU^R01^ORU_R01"
+        names = [s.split("|")[0] for s in segs]
+        assert names[:3] == ["MSH", "PID", "OBR"]
+        assert names.count("OBX") >= 3
+        assert names[-1] == "NTE"
+        assert "\n" not in msg and msg.endswith("\r")
+        # LOINC honesty: the only asserted code is 81247-9 at OBR-4
+        obr4 = segs[2].split("|")[4]
+        assert "81247-9" in obr4 and obr4.endswith("^LN")
+        # research-use banner carried as an OBX
+        assert any("Research use only" in s for s in segs if s.startswith("OBX"))
+
+    def test_hl7v2_content_deterministic_when_issued_stable(self, client):
+        r1 = client.post("/v1/report/hl7v2", json=BUNDLE)
+        m1 = r1.json()["message"]
+        # wall-clock is echoed into MSH-7 by the serving path, so the
+        # control ID (content-derived) must be stable while MSH-7 may vary:
+        ctrl1 = m1.split("\r")[0].split("|")[9]
+        r2 = client.post("/v1/report/hl7v2", json=BUNDLE)
+        m2 = r2.json()["message"]
+        ctrl2 = m2.split("\r")[0].split("|")[9]
+        assert ctrl1 == ctrl2  # content addressing, not randomness
+        assert [s for s in m1.rstrip("\r").split("\r")[1:]] == [
+            s for s in m2.rstrip("\r").split("\r")[1:]
+        ] or m1.split("\r")[0].split("|")[6] != m2.split("\r")[0].split("|")[6]

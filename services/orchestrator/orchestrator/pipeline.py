@@ -61,6 +61,7 @@ from build_feature_table import (  # noqa: E402
 from cgen_core.caching import DiskCache  # noqa: E402
 from cgen_core.config import Settings  # noqa: E402
 from cgen_core.fhir import build_bundle_document  # noqa: E402
+from cgen_core.hl7v2 import build_oru_r01, hl7_sha256  # noqa: E402
 from esm_scorer.scoring import (  # noqa: E402
     DeterministicStubBackend,
     ScoreCache,
@@ -139,9 +140,15 @@ class Orchestrator:
                     continue
                 if val.get("is_stub") is False and val.get("llr") is not None:
                     self.real_esm[(val["protein"], val["position"], val["wt"], val["mt"])] = val
-        freq_path = self.repo / "eval/reports/golden_frequencies.json"
-        if freq_path.exists():
-            doc = json.loads(freq_path.read_text(encoding="utf-8"))
+        # merged exomes+genomes cache (v2) when present; v1 (exomes-only)
+        # kept as fallback — same ids, different block layout.
+        freq_v2 = self.repo / "eval/reports/golden_frequencies_v2.json"
+        freq_v1 = self.repo / "eval/reports/golden_frequencies.json"
+        if freq_v2.exists():
+            doc = json.loads(freq_v2.read_text(encoding="utf-8"))
+            self.freq_by_id = {r["id"]: self._v2_frequency_entry(r) for r in doc.get("rows", [])}
+        elif freq_v1.exists():
+            doc = json.loads(freq_v1.read_text(encoding="utf-8"))
             self.freq_by_id = {r["id"]: r.get("gnomad") or {} for r in doc.get("rows", [])}
         try:
             self.tx_index = build_transcript_index(s)
@@ -151,6 +158,38 @@ class Orchestrator:
         self._loaded = True
 
     # -- frequency ------------------------------------------------------------
+
+    @staticmethod
+    def _v2_frequency_entry(row: dict) -> dict:
+        """Adapt a golden_frequencies_v2 row to the serving cache shape.
+
+        The merged block is the source of truth; exomes/genomes blocks ride
+        along as provenance (the serving dict's `genomes`/`joint_af` keys
+        existed as nulls since v1 — filled for real now).
+        """
+        merged = row.get("merged") or {}
+        if not merged.get("found"):
+            return {"found": False, "source": "gnomad v4.1 merged exomes+genomes"}
+        return {
+            "found": True,
+            "af": merged.get("af"),
+            "ac": merged.get("ac"),
+            "an": merged.get("an"),
+            "af_pop": merged.get("af_pop") or {},
+            "grpmax": None,
+            "genomes": {
+                "found": (row.get("genomes") or {}).get("found"),
+                "af": (row.get("genomes") or {}).get("af"),
+                "an": (row.get("genomes") or {}).get("an"),
+            },
+            "exomes": {
+                "found": (row.get("exomes") or {}).get("found"),
+                "af": (row.get("exomes") or {}).get("af"),
+                "an": (row.get("exomes") or {}).get("an"),
+            },
+            "joint_af": merged.get("af"),
+            "source": "gnomad v4.1 merged exomes+genomes (site-level AC/AN union)",
+        }
 
     def live_gnomad(self, coords: dict) -> dict:
         """Query a gnomAD v4.1 exomes slice for explicit GRCh38 coordinates.
@@ -523,6 +562,25 @@ class Orchestrator:
             html_sha256=report_sha256(html),
             # no `issued` -> byte-deterministic (the demo gate diffs these)
         )
+        hl7_message = build_oru_r01(
+            variant_key=bundle.get("hgvs_c") or bundle.get("gene") or "unknown",
+            gene=bundle.get("gene"),
+            hgvs_c=bundle.get("hgvs_c"),
+            evidence_codes=bundle.get("evidence") or [],
+            esm=bundle.get("esm") or {},
+            frequency=bundle.get("frequency") or {},
+            structure=bundle.get("structure") or {},
+            calibrated_probability=bundle.get("calibrated_probability"),
+            conclusions=[
+                "Advisory suggestion: "
+                + (bundle.get("classification_suggestion") or {}).get(
+                    "suggestion", "uncertain_significance"
+                )
+                + ".",
+                RUO_BANNER,
+            ],
+            # no `issued` -> byte-deterministic (A6.2, same demo-gate rule)
+        )
         return {
             "variant_id": row.get("id"),
             "sha256": report_sha256(html),
@@ -530,6 +588,11 @@ class Orchestrator:
             "ruo_banner": RUO_BANNER,
             "html": html,
             "fhir_bundle": fhir_bundle,
+            "hl7v2": {
+                "message": hl7_message,
+                "sha256": hl7_sha256(hl7_message),
+                "deterministic": True,
+            },
         }
 
     # -- top-level run ----------------------------------------------------------

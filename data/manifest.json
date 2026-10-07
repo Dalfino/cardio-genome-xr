@@ -1,4 +1,18 @@
 {
+  "datasets": {
+    "gnomad_v4_1_merged_slices": {
+      "buckets": {
+        "exomes": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/exomes",
+        "genomes": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/genomes"
+      },
+      "description": "golden-set merged exomes+genomes frequency slices (v2, serving source)",
+      "outputs": {
+        "data/gnomad/frequency_panel.tsv": "245383ccdf47ac735dcbf79655979ee5dbfcac4a0fa722ea4c246fa96ceec368",
+        "eval/reports/golden_frequencies_v2.json": "899ce2bf9a6ab0c413583cd424693da7284c65e87ce4478e74a91465fce00287"
+      },
+      "retrieved": "2026-10-07"
+    }
+  },
   "file_count": 118,
   "files": {
     "data/afdb/ACTA2_P62736.pdb": {

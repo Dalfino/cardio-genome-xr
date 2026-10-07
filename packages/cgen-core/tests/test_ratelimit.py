@@ -8,6 +8,10 @@ isolation, probe exemption, and the off switch.
 
 from __future__ import annotations
 
+import contextlib
+import tempfile
+from pathlib import Path
+
 import pytest
 from cgen_core.config import Settings
 from cgen_core.ratelimit import (
@@ -20,14 +24,22 @@ from fastapi.testclient import TestClient
 
 
 class FakeClock:
-    def __init__(self) -> None:
-        self.now = 1000.0
+    """Injected clock (deterministic tests). `advance` moves time forward."""
+
+    def __init__(self, start: float = 1_000_000.0):
+        self.now = start
 
     def __call__(self) -> float:
         return self.now
 
     def advance(self, seconds: float) -> None:
         self.now += seconds
+
+
+@contextlib.contextmanager
+def tmp_sqlite_path():
+    with tempfile.TemporaryDirectory() as d:
+        yield Path(d) / "rl.sqlite"
 
 
 def test_parse_spec_valid():
@@ -127,3 +139,145 @@ def test_middleware_off_disables():
 def test_wire_security_returns_attachment_state():
     assert wire_security(FastAPI(), Settings(rate_limit="120/60")) is True
     assert wire_security(FastAPI(), Settings(rate_limit="off")) is False
+
+
+# ---------------------------------------------------------------------------
+# SqliteFixedWindowLimiter (shared store across workers, 2026-10-07)
+# ---------------------------------------------------------------------------
+
+
+def test_sqlite_limiter_contract_matches_memory():
+    from cgen_core.ratelimit import SqliteFixedWindowLimiter
+
+    clock = FakeClock()
+    with tmp_sqlite_path() as path:
+        lim = SqliteFixedWindowLimiter(3, 60.0, path=path, clock=clock)
+        try:
+            results = [lim.check("1.2.3.4") for _ in range(5)]
+            allowed = [a for a, _, _ in results]
+            assert allowed == [True, True, True, False, False]
+            assert results[2][1] == 0  # remaining hits 0 exactly at the limit
+            assert results[3][2] > 0  # retry_after positive within the window
+            # a second key has its own window
+            assert lim.check("5.6.7.8")[0] is True
+        finally:
+            lim.close()
+
+
+def test_sqlite_window_resets_after_window_elapses():
+    from cgen_core.ratelimit import SqliteFixedWindowLimiter
+
+    clock = FakeClock()
+    with tmp_sqlite_path() as path:
+        lim = SqliteFixedWindowLimiter(2, 60.0, path=path, clock=clock)
+        try:
+            assert lim.check("k")[0] and lim.check("k")[0]
+            assert lim.check("k")[0] is False
+            clock.now += 61.0
+            assert lim.check("k")[0] is True  # fresh window
+        finally:
+            lim.close()
+
+
+def test_sqlite_two_instances_share_state_two_workers():
+    """Two limiter objects on the same file = two processes, one budget."""
+    from cgen_core.ratelimit import SqliteFixedWindowLimiter
+
+    clock = FakeClock()
+    with tmp_sqlite_path() as path:
+        a = SqliteFixedWindowLimiter(5, 60.0, path=path, clock=clock)
+        b = SqliteFixedWindowLimiter(5, 60.0, path=path, clock=clock)
+        try:
+            allowed = 0
+            for i in range(10):
+                worker = a if i % 2 == 0 else b
+                allowed += 1 if worker.check("9.9.9.9")[0] else 0
+            assert allowed == 5  # shared budget, not 2x5
+        finally:
+            a.close()
+            b.close()
+
+
+def _hammer(path: str, n: int, q) -> None:
+    """Module-level worker (spawn-picklable): n hits against one shared file."""
+    from cgen_core.ratelimit import SqliteFixedWindowLimiter
+
+    lim = SqliteFixedWindowLimiter(40, 60.0, path=path)
+    ok = sum(1 for _ in range(n) if lim.check("10.0.0.1")[0])
+    lim.close()
+    q.put(ok)
+
+
+def test_sqlite_multiprocess_global_budget_enforced():
+    """Real processes, one shared file: the global budget is never exceeded."""
+    import multiprocessing as mp
+
+    with tmp_sqlite_path() as path:
+        ctx = mp.get_context("spawn")
+        q = ctx.Queue()
+        procs = [ctx.Process(target=_hammer, args=(str(path), 10, q)) for _ in range(6)]
+        for p in procs:
+            p.start()
+        for p in procs:
+            p.join(timeout=60)
+        total = sum(q.get() for _ in procs)
+        assert all(p.exitcode == 0 for p in procs)
+        assert total == 40  # 6 workers x 10 hits, global limit 40
+
+
+def test_wire_security_sqlite_backend_selected():
+    from cgen_core.ratelimit import wire_security
+
+    with tmp_sqlite_path() as path:
+        app = FastAPI()
+        assert (
+            wire_security(
+                app,
+                Settings(
+                    rate_limit="10/60",
+                    rate_limit_store="sqlite",
+                    rate_limit_store_path=path,
+                ),
+            )
+            is True
+        )
+        mw = [m for m in app.user_middleware if "RateLimit" in str(m.cls)]
+        assert mw, "rate-limit middleware must be attached"
+        client = TestClient(app)
+        codes = [client.get("/x").status_code for _ in range(12)]
+        assert codes.count(429) == 2  # 10/60 -> exactly 2 rejections of 12
+
+
+def test_wire_security_rejects_unknown_store():
+    with pytest.raises(ValueError, match="CGX_RATE_LIMIT_STORE"):
+        wire_security(FastAPI(), Settings(rate_limit="10/60", rate_limit_store="redis"))
+
+
+def test_sqlite_persists_across_reclose_cycle():
+    from cgen_core.ratelimit import SqliteFixedWindowLimiter
+
+    clock = FakeClock()
+    with tmp_sqlite_path() as path:
+        lim = SqliteFixedWindowLimiter(2, 60.0, path=path, clock=clock)
+        lim.check("k")
+        lim.check("k")
+        lim.close()
+        lim2 = SqliteFixedWindowLimiter(2, 60.0, path=path, clock=clock)
+        try:
+            assert lim2.check("k")[0] is False  # window survived the restart
+        finally:
+            lim2.close()
+
+
+def test_sqlite_limiter_not_picklable():
+    import pickle
+
+    from cgen_core.ratelimit import SqliteFixedWindowLimiter
+
+    with tmp_sqlite_path() as path:
+        lim = SqliteFixedWindowLimiter(2, 60.0, path=path, clock=FakeClock())
+        try:
+            with pytest.raises(TypeError):
+                pickle.dumps(lim)
+        finally:
+            lim.close()
