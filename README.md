@@ -1,10 +1,13 @@
 # CardioGenome XR
 
+[![CI](https://github.com/Dalfino/cardio-genome-xr/actions/workflows/ci.yml/badge.svg)](https://github.com/Dalfino/cardio-genome-xr/actions/workflows/ci.yml)
+
 **Precision cardiology platform: structure-aware genomic variant evidence
 (Track A — "CardioVar") + hemodynamic digital twins (Track B — "CardioFlow Twin").**
 
-Status: **Phase 0–A1 in progress** (scaffold + data spine). Track B starts only
-after Track A v0 ships. See `STATE.md` for the current phase and blockers.
+Status: **v0.7.0 — 9 services shipped, CI green** (evidence gates in
+[`CHANGELOG.md`](CHANGELOG.md), session state in [`STATE.md`](STATE.md),
+paper-path blockers in `STATE.md` § next-actions).
 
 Research-use disclaimer: v1 outputs are advisory to credentialed clinicians
 and curation teams; **not for clinical decision-making**. Human experts sign
@@ -20,6 +23,22 @@ off. No patient data — public open databases only.
   pathogenicity call.
 - **Track B — CardioFlow Twin:** FNO surrogates over SimVascular CFD for
   near-real-time transvalvular hemodynamic screening (planned, Phase 18+).
+
+
+## Reported results (development records)
+
+Measured on the locked, leakage-safe time-split (train ≤ 2023 ClinVar releases,
+test 2024+); reported from the development records and the CI-gated pipeline in
+this repo — re-run via `make features` / `make eval-golden` and the Kaggle runbook
+(`docs/compute_runbook.md`):
+
+- ESM-2 (3B) as variant-pathogenicity feature backbone on the **7,934-variant** ClinVar
+  time-split: test **AUROC 0.8868** (AUPRC 0.9257, ECE 0.040, n = 4,682), pre-registered
+  analysis plan, 1,000-sample bootstrap CIs.
+- 0.642 GPU-hours for the full-cohort scoring run on a Kaggle T4.
+- Fairness stratification across 19 genes; AlphaMissense reported as the external baseline.
+- Test suite: 153 test functions (hundreds of collected cases incl. parametrization) across
+  `services/` + `packages/`, CI-green at v0.7.0 — per-release counts in `CHANGELOG.md`.
 
 ## Quickstart (all 9 services shipped)
 
