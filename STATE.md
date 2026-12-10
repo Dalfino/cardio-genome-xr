@@ -1,8 +1,7 @@
 # STATE.md — project anchor (update every session)
 
 > Protocol: git is the source of truth; commit and push everything except
-> secrets. New sessions read this file → last 2 `worklog.md` entries →
-> `CHANGELOG.md` before working.
+> secrets. New sessions read this file and `CHANGELOG.md` before working.
 
 | Field | Value |
 |---|---|
