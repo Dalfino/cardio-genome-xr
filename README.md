@@ -115,8 +115,7 @@ curl -s -XPOST localhost:8201/v1/ingest/hgvs \
 
 ## Conventions
 
-- `STATE.md` is the session anchor; 
-  log; `CHANGELOG.md` is the milestone ledger.
+- `STATE.md` is the session anchor; `CHANGELOG.md` is the milestone ledger.
 - Compute doctrine: free-tier fleet only (Kaggle/Codespaces/HF/Modal), jobs
   chunked + resumable, never start what can't finish in one session window.
   See `docs/compute_runbook.md`.
